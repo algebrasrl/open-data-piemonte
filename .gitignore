@@ -2,3 +2,7 @@
 data/
 __pycache__/
 *.pyc
+# Portale: dati e sito generati
+portal/public/
+portal/dist/
+portal/.vendor-cache/

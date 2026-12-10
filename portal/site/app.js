@@ -1,0 +1,244 @@
+/* Portale Open data Piemonte: elenco dei dataset + mappa Kepler.gl (build UMD). */
+(function () {
+  'use strict';
+
+  var CATEGORIE = {
+    ambiente: 'Ambiente',
+    uso_del_suolo: 'Uso del suolo',
+    impianti_produttivi: 'Impianti produttivi',
+    inquinamento: 'Inquinamento'
+  };
+  var STATI = {
+    mappa: 'Sulla mappa',
+    solo_wms: 'Solo WMS',
+    solo_link: 'Solo link',
+    raster: 'Raster',
+    tabellare: 'Tabellare',
+    errore: 'Non convertito',
+    non_elaborato: 'Non elaborato'
+  };
+  var MAP_ID = 'mappa';
+  var PIEMONTE = { latitude: 45.05, longitude: 7.95, zoom: 7 };
+
+  // ------------------------------------------------------------ Kepler.gl
+  var reducers = Redux.combineReducers({
+    keplerGl: KeplerGl.keplerGlReducer.initialState({
+      uiState: { readOnly: false, currentModal: null },
+      mapState: PIEMONTE
+    })
+  });
+  var store = Redux.createStore(
+    reducers, {}, Redux.compose(Redux.applyMiddleware.apply(null, KeplerGl.enhanceReduxMiddleware([])))
+  );
+
+  var mapEl = document.getElementById('map');
+
+  function MapApp() {
+    var size = React.useState({ width: mapEl.clientWidth, height: mapEl.clientHeight });
+    React.useEffect(function () {
+      var ro = new ResizeObserver(function () {
+        size[1]({ width: mapEl.clientWidth, height: mapEl.clientHeight });
+      });
+      ro.observe(mapEl);
+      return function () { ro.disconnect(); };
+    }, []);
+    return React.createElement(KeplerGl.KeplerGl, {
+      id: MAP_ID,
+      mapboxApiAccessToken: '',
+      width: size[0].width,
+      height: size[0].height
+    });
+  }
+
+  document.getElementById('loading').remove();
+  var root = document.createElement('div');
+  root.id = 'kepler-root';
+  mapEl.appendChild(root);
+  ReactDOM.createRoot(root).render(
+    React.createElement(ReactRedux.Provider, { store: store }, React.createElement(MapApp))
+  );
+
+  function loadedIds() {
+    var st = store.getState().keplerGl[MAP_ID];
+    return st ? Object.keys(st.visState.datasets) : [];
+  }
+
+  // ------------------------------------------------------------ catalogo
+  var state = { q: '', cats: new Set(), onlyMap: true, open: null, loading: new Set(), errors: {} };
+  var catalog = [];
+
+  function layerId(d, i) { return d.id + '#' + i; }
+
+  function addLayer(d, i) {
+    var l = d.layers[i];
+    var id = layerId(d, i);
+    state.loading.add(id);
+    delete state.errors[id];
+    render();
+    fetch(l.file)
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (geojson) {
+        var data = KeplerGl.processGeojson(geojson);
+        if (!data) throw new Error('GeoJSON non leggibile');
+        var label = d.layers.length > 1 ? d.titolo + ' – ' + l.nome : d.titolo;
+        store.dispatch(KeplerGl.wrapTo(MAP_ID, KeplerGl.addDataToMap({
+          datasets: { info: { id: id, label: label }, data: data },
+          options: { centerMap: true, keepExistingConfig: true }
+        })));
+      })
+      .catch(function (e) { state.errors[id] = String(e.message || e); })
+      .finally(function () { state.loading.delete(id); render(); });
+  }
+
+  function removeLayer(d, i) {
+    store.dispatch(KeplerGl.wrapTo(MAP_ID, KeplerGl.removeDataset(layerId(d, i))));
+  }
+
+  function matches(d) {
+    if (state.onlyMap && d.stato !== 'mappa') return false;
+    if (state.cats.size && !d.categorie.some(function (c) { return state.cats.has(c); })) return false;
+    if (state.q) {
+      var hay = (d.titolo + ' ' + d.titolare + ' ' + d.descrizione).toLowerCase();
+      return state.q.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+    }
+    return true;
+  }
+
+  function el(tag, attrs, children) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'text') e.textContent = attrs[k];
+      else if (k === 'onclick') e.addEventListener('click', attrs[k]);
+      else e.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) e.appendChild(c); });
+    return e;
+  }
+
+  function fmtBytes(b) {
+    return b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' kB';
+  }
+
+  function detail(d, loaded) {
+    var box = el('div', { class: 'detail' });
+    box.appendChild(el('p', { class: 'meta', text: [d.titolare, d.licenza, d.aggiornamento].filter(Boolean).join(' · ') }));
+    if (d.descrizione) box.appendChild(el('p', { class: 'desc', text: d.descrizione }));
+    if (d.layers.length) {
+      var ul = el('ul', { class: 'layers' });
+      d.layers.forEach(function (l, i) {
+        var id = layerId(d, i);
+        var on = loaded.indexOf(id) >= 0;
+        var busy = state.loading.has(id);
+        var btn = el('button', {
+          class: on ? 'btn off' : 'btn',
+          text: busy ? 'Carico…' : on ? 'Rimuovi' : 'Aggiungi',
+          onclick: function (ev) { ev.stopPropagation(); if (busy) return; on ? removeLayer(d, i) : addLayer(d, i); }
+        });
+        if (busy) btn.disabled = true;
+        var info = l.features.toLocaleString('it-IT') + (l.features === 1 ? ' elemento · ' : ' elementi · ') + fmtBytes(l.bytes) +
+          (l.nota ? ' · ' + l.nota : '');
+        ul.appendChild(el('li', null, [
+          btn,
+          el('span', { class: 'lname', text: l.nome }),
+          el('span', { class: 'linfo', text: info }),
+          state.errors[id] ? el('span', { class: 'err', text: 'Errore: ' + state.errors[id] }) : null
+        ]));
+      });
+      box.appendChild(ul);
+    } else {
+      var why = {
+        solo_wms: 'Questo dataset è pubblicato solo come servizio WMS (immagini), non come dati vettoriali.',
+        solo_link: 'Il catalogo ha solo link a pagine web per questo dataset.',
+        raster: 'Il download contiene dati raster, che il portale non converte.',
+        tabellare: 'È una tabella senza coordinate: non si può mettere sulla mappa.',
+        errore: 'Non è stato possibile convertirlo in automatico' + (d.errore ? ': ' + d.errore : '.'),
+        non_elaborato: 'I dati di questo dataset non sono ancora stati preparati.'
+      }[d.stato];
+      if (why) box.appendChild(el('p', { class: 'why', text: why }));
+    }
+    var links = el('ul', { class: 'links' });
+    if (d.url_portale) links.appendChild(el('li', null, [el('a', { href: d.url_portale, target: '_blank', rel: 'noopener', text: 'Scheda su dati.piemonte.it' })]));
+    d.risorse.forEach(function (r) {
+      links.appendChild(el('li', null, [
+        el('span', { class: 'fmt', text: r.formato }),
+        el('a', { href: r.url, target: '_blank', rel: 'noopener', text: r.url.replace(/^https?:\/\//, '').slice(0, 70) })
+      ]));
+    });
+    box.appendChild(links);
+    return box;
+  }
+
+  var listEl = document.getElementById('list');
+  var countEl = document.getElementById('count');
+
+  function render() {
+    var loaded = loadedIds();
+    var shown = catalog.filter(matches);
+    countEl.textContent = shown.length + ' dataset su ' + catalog.length +
+      (loaded.length ? ' · ' + loaded.length + ' layer sulla mappa' : '');
+    var frag = document.createDocumentFragment();
+    shown.forEach(function (d) {
+      var nOn = d.layers.filter(function (l, i) { return loaded.indexOf(layerId(d, i)) >= 0; }).length;
+      var isOpen = state.open === d.id;
+      var li = el('li', { class: 'item' + (isOpen ? ' open' : '') + (nOn ? ' active' : '') });
+      var head = el('div', { class: 'head', onclick: function () { state.open = isOpen ? null : d.id; render(); } }, [
+        el('div', { class: 'title', text: d.titolo }),
+        el('div', { class: 'tags' }, d.categorie.map(function (c) {
+          return el('span', { class: 'tag c-' + c, text: CATEGORIE[c] || c });
+        }).concat([el('span', { class: 'stato s-' + d.stato, text: STATI[d.stato] || d.stato })]))
+      ]);
+      li.appendChild(head);
+      if (isOpen) li.appendChild(detail(d, loaded));
+      frag.appendChild(li);
+    });
+    listEl.replaceChildren(frag);
+  }
+
+  // filtri
+  var catsEl = document.getElementById('cats');
+  Object.keys(CATEGORIE).forEach(function (c) {
+    var b = el('button', { class: 'chip c-' + c, text: CATEGORIE[c], onclick: function () {
+      state.cats.has(c) ? state.cats.delete(c) : state.cats.add(c);
+      b.classList.toggle('on');
+      render();
+    } });
+    catsEl.appendChild(b);
+  });
+  var qTimer;
+  document.getElementById('q').addEventListener('input', function (e) {
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function () { state.q = e.target.value.trim(); render(); }, 150);
+  });
+  document.getElementById('only-map').addEventListener('change', function (e) {
+    state.onlyMap = e.target.checked;
+    render();
+  });
+
+  // aggiorna i pulsanti quando l'utente rimuove dati dal pannello di Kepler
+  var lastLoaded = '';
+  store.subscribe(function () {
+    var k = loadedIds().join('|');
+    if (k !== lastLoaded) { lastLoaded = k; render(); }
+  });
+
+  fetch('catalog.json')
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      catalog = j.datasets;
+      var nMap = catalog.filter(function (d) { return d.stato === 'mappa'; }).length;
+      document.getElementById('foot').innerHTML = '';
+      document.getElementById('foot').appendChild(el('p', {
+        text: nMap + ' dataset su ' + catalog.length + ' convertiti per la mappa · dati aggiornati al ' +
+          new Date(j.generato_il).toLocaleDateString('it-IT') + ' · fonte: dati.piemonte.it e geoportali collegati'
+      }));
+      if (!nMap) {
+        state.onlyMap = false;
+        document.getElementById('only-map').checked = false;
+      }
+      render();
+    })
+    .catch(function (e) { countEl.textContent = 'Impossibile leggere catalog.json: ' + e.message; });
+})();

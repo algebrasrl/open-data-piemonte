@@ -1,0 +1,72 @@
+name: Portale Kepler.gl
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "catalog/**"
+      - "portal/site/**"
+      - "scripts/build_portal*.py"
+      - ".github/workflows/portale.yml"
+  pull_request:
+    paths:
+      - "catalog/**"
+      - "portal/site/**"
+      - "scripts/build_portal*.py"
+      - ".github/workflows/portale.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 1 * *" # il primo di ogni mese, per riscaricare i dati aggiornati
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portale-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Dipendenze Python
+        run: pip install geopandas pyogrio pyproj shapely pandas
+
+      - name: Scarica e converte i dataset in GeoJSON
+        run: python3 scripts/build_portal_data.py --processi 6
+
+      - name: Assembla il sito
+        run: python3 scripts/build_portal.py
+
+      - name: Report di conversione
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-conversione
+          path: portal/public/report.csv
+          if-no-files-found: ignore
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: portal/dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

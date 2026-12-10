@@ -18,6 +18,7 @@ si scaricano in locale nella cartella `data/` (esclusa da git).
 | [`config/categorie.json`](config/categorie.json) | Regole di classificazione per categoria |
 | [`scripts/build_catalog.py`](scripts/build_catalog.py) | Rigenera il catalogo dall'API del portale |
 | [`scripts/download.py`](scripts/download.py) | Scarica i file dei dataset in `data/` |
+| [`portal/`](portal/) | Portale web con mappa Kepler.gl (vedi sotto) |
 
 ## Fonti
 
@@ -77,6 +78,41 @@ python3 scripts/download.py --cerca "siti contaminati"
 servizi WMS/WFS e le API OData restano elencati in `catalog/risorse.csv`. Ogni
 download è registrato in `data/manifest.csv` con dimensione e SHA-256; i file già
 scaricati vengono saltati (usa `--forza` per riscaricarli).
+
+## Portale con mappa (Kepler.gl)
+
+In `portal/` c'è un piccolo sito statico: a sinistra l'elenco dei dataset (ricerca
+per testo, filtro per categoria), a destra una mappa [Kepler.gl](https://kepler.gl)
+in cui aggiungere e togliere i layer. Per ogni dataset mostra titolare, licenza,
+descrizione e link alle risorse originali.
+
+Kepler.gl lavora su dati vettoriali caricati nel browser, quindi i dataset vanno
+prima convertiti:
+
+- `scripts/build_portal_data.py` scarica i file (ZIP con shapefile/GeoPackage/KML,
+  servizi WFS, CSV con coordinate), li riproietta in WGS84 e li salva come GeoJSON in
+  `portal/public/data/`, semplificando le geometrie più pesanti (limite 40 MB per layer).
+  Scrive `portal/public/catalog.json` con lo stato di ogni dataset e
+  `portal/public/report.csv` con l'esito di ogni tentativo;
+- `scripts/build_portal.py` assembla il sito in `portal/dist/`, con Kepler.gl 3.2.6
+  e React 18 presi dal registro npm (build UMD, nessun bundler).
+
+I dataset pubblicati solo come WMS (immagini), raster o tabelle senza coordinate
+restano nell'elenco con i loro link, ma non si possono aggiungere alla mappa.
+
+Il workflow `.github/workflows/portale.yml` fa tutto questo su GitHub Actions (anche
+il primo di ogni mese, per aggiornare i dati) e pubblica il sito su GitHub Pages dal
+branch `main`. Serve attivare Pages nelle impostazioni del repository
+(Settings → Pages → Source: GitHub Actions); con un repository privato GitHub Pages
+richiede un piano a pagamento.
+
+In locale (serve `pip install geopandas pyogrio pyproj shapely pandas`):
+
+```bash
+python3 scripts/build_portal_data.py        # 30-60 minuti; --cerca/--categoria/--limite per provarne pochi
+python3 scripts/build_portal.py
+python3 -m http.server -d portal/dist 8000  # poi apri http://localhost:8000
+```
 
 ## Licenze
 
