@@ -91,7 +91,8 @@ prima convertiti:
 
 - `scripts/build_portal_data.py` scarica i file (ZIP con shapefile/GeoPackage/KML,
   servizi WFS, CSV con coordinate), li riproietta in WGS84 e li salva come GeoJSON in
-  `portal/public/data/`, semplificando le geometrie più pesanti (limite 40 MB per layer).
+  `portal/public/data/`, semplificando le geometrie più pesanti (limite 40 MB per layer) e
+  comprimendoli in gzip (`.geojson.gz`, GitHub Pages accetta al massimo 1 GB).
   Scrive `portal/public/catalog.json` con lo stato di ogni dataset e
   `portal/public/report.csv` con l'esito di ogni tentativo;
 - `scripts/build_portal.py` assembla il sito in `portal/dist/`, con Kepler.gl 3.2.6

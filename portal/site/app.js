@@ -78,8 +78,9 @@
     fetch(l.file)
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
+        return r.arrayBuffer();
       })
+      .then(readJson)
       .then(function (geojson) {
         var data = KeplerGl.processGeojson(geojson);
         if (!data) throw new Error('GeoJSON non leggibile');
@@ -91,6 +92,17 @@
       })
       .catch(function (e) { state.errors[id] = String(e.message || e); })
       .finally(function () { state.loading.delete(id); render(); });
+  }
+
+  // I GeoJSON sono salvati compressi (.geojson.gz). Se il server li ha già
+  // decompressi (Content-Encoding: gzip) arrivano in chiaro: controlla i byte iniziali.
+  function readJson(buf) {
+    var b = new Uint8Array(buf, 0, Math.min(2, buf.byteLength));
+    if (b[0] === 0x1f && b[1] === 0x8b) {
+      var stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return new Response(stream).json();
+    }
+    return JSON.parse(new TextDecoder().decode(buf));
   }
 
   function removeLayer(d, i) {

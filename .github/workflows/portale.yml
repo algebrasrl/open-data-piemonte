@@ -43,7 +43,11 @@ jobs:
         run: python3 scripts/build_portal_data.py --processi 6
 
       - name: Assembla il sito
-        run: python3 scripts/build_portal.py
+        run: |
+          python3 scripts/build_portal.py
+          MB=$(du -sm portal/dist | cut -f1)
+          echo "::notice title=Dimensione sito::${MB} MB"
+          if [ "$MB" -gt 1000 ]; then echo "::warning title=Sito troppo grande::${MB} MB, GitHub Pages accetta al massimo 1 GB"; fi
 
       - name: Report di conversione
         if: always()

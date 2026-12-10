@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import gzip
 import hashlib
 import io
 import json
@@ -32,6 +33,7 @@ import os
 import re
 import shutil
 import socket
+import subprocess
 import sys
 import tempfile
 import time
@@ -97,13 +99,23 @@ def extract_all(path: Path, dest: Path, depth: int = 0) -> list[Path]:
     if not zipfile.is_zipfile(path):
         return [path]
     out = dest / (path.stem + "_x")
-    with zipfile.ZipFile(path) as z:
-        for info in z.infolist():
-            # niente percorsi assoluti o con ..
-            target = (out / info.filename).resolve()
-            if not str(target).startswith(str(out.resolve())):
-                continue
-            z.extract(info, out)
+    try:
+        with zipfile.ZipFile(path) as z:
+            for info in z.infolist():
+                # niente percorsi assoluti o con ..
+                target = (out / info.filename).resolve()
+                if not str(target).startswith(str(out.resolve())):
+                    continue
+                z.extract(info, out)
+    except NotImplementedError:
+        # metodo di compressione non gestito da Python (es. Deflate64): prova 7z o unzip
+        shutil.rmtree(out, ignore_errors=True)
+        out.mkdir(parents=True)
+        for cmd in (["7z", "x", "-y", f"-o{out}", str(path)], ["unzip", "-o", "-q", str(path), "-d", str(out)]):
+            if shutil.which(cmd[0]) and subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+                break
+        else:
+            raise Skip("ZIP con compressione non supportata")
     files = [p for p in out.rglob("*") if p.is_file()]
     if depth < 1:
         nested = [p for p in files if p.suffix.lower() == ".zip"]
@@ -256,6 +268,36 @@ def wfs_base(url: str) -> str:
     return urllib.parse.urlunparse(p._replace(query=urllib.parse.urlencode(q)))
 
 
+def wfs_getfeature(url: str, typename: str, tmp: Path, max_bytes: int, max_features: int, first_error):
+    """Seconda via per i WFS che rifiutano le richieste di GDAL (paginazione, formati):
+    una GetFeature semplice in WFS 1.0.0/1.1.0, letta come GML."""
+    import pyogrio
+    base = wfs_base(url)
+    sep = "&" if "?" in base else "?"
+    last = first_error
+    for ver, extra in (("1.1.0", ""), ("1.0.0", ""), ("1.1.0", "&srsName=EPSG:4326")):
+        q = f"service=WFS&version={ver}&request=GetFeature&typeName={urllib.parse.quote(typename)}" \
+            f"&maxFeatures={max_features}{extra}"
+        d = tmp / f"gf_{abs(hash((typename, ver, extra)))}"
+        d.mkdir()
+        try:
+            path = http_get(base + sep + q, d, max_bytes)
+            head = path.read_bytes()[:2000]
+            if b"ExceptionReport" in head or b"ServiceException" in head:
+                last = Exception(re.sub(r"\s+", " ", head.decode("utf-8", "replace"))[-160:])
+                continue
+            gml = path.with_suffix(".gml")
+            path.rename(gml)
+            return pyogrio.read_dataframe(gml)
+        except urllib.error.HTTPError as e:
+            last = Exception(f"HTTP {e.code} anche con GetFeature diretta")
+        except Skip:
+            raise
+        except Exception as e:
+            last = e
+    raise last
+
+
 # --------------------------------------------------------- un dataset intero
 
 def process_dataset(d: dict, opts: dict) -> dict:
@@ -291,7 +333,12 @@ def process_dataset(d: dict, opts: dict) -> dict:
         i = len(layers)
         out = data_dir / f"{key}_{i}.geojson"
         meta = to_geojson(gdf, out, max_layer)
-        meta.update({"file": f"data/{out.name}", "nome": str(name), "fonte": fonte, "url": url})
+        gz = out.with_name(out.name + ".gz")
+        with open(out, "rb") as fi, gzip.open(gz, "wb", compresslevel=9) as fo:
+            shutil.copyfileobj(fi, fo)
+        out.unlink()
+        meta["bytes_gz"] = gz.stat().st_size
+        meta.update({"file": f"data/{gz.name}", "nome": str(name), "fonte": fonte, "url": url})
         if max_features and len(gdf) >= max_features:
             meta["nota"] = (meta["nota"] + "; " if meta["nota"] else "") + f"solo i primi {max_features} elementi"
         layers.append(meta)
@@ -301,6 +348,10 @@ def process_dataset(d: dict, opts: dict) -> dict:
             break
         t0 = time.time()
         err = ""
+        host = urllib.parse.urlparse(url).netloc
+        if host in opts["bad_hosts"]:
+            log.append({"tipo": kind, "url": url, "esito": f"rete: {host} non raggiungibile", "secondi": 0})
+            continue
         try:
             with tempfile.TemporaryDirectory() as tmp:
                 tmp = Path(tmp)
@@ -343,12 +394,15 @@ def process_dataset(d: dict, opts: dict) -> dict:
                     errors = []
                     for n in names[:max_layers]:
                         try:
-                            gdf = pyogrio.read_dataframe(src, layer=n, max_features=max_features)
+                            try:
+                                gdf = pyogrio.read_dataframe(src, layer=n, max_features=max_features)
+                            except Exception as e1:
+                                gdf = wfs_getfeature(url, n, tmp, max_dl, max_features, e1)
                             add_layer(n, gdf, kind, url)
                         except Skip as e:
                             errors.append(f"{n}: {e}")
                         except Exception as e:
-                            errors.append(f"{n}: {str(e)[:120]}")
+                            errors.append(f"{n}: {str(e)[:160]}")
                     if not layers:
                         raise Skip("; ".join(errors)[:300])
                 else:  # csv
@@ -379,6 +433,29 @@ def process_dataset(d: dict, opts: dict) -> dict:
 
 
 # ------------------------------------------------------------------- main
+
+def unreachable_hosts(datasets: list[dict]) -> set[str]:
+    """Host che non accettano connessioni (2 tentativi da 20 s): evita centinaia di timeout."""
+    hosts = {urllib.parse.urlparse(r["url"]).netloc for d in datasets for r in d.get("risorse", [])
+             if r.get("url", "").startswith(("http://", "https://"))}
+    bad = set()
+    for h in sorted(hosts):
+        p = urllib.parse.urlparse("//" + h)
+        port = p.port or 443
+        ok = False
+        for _ in range(2):
+            try:
+                with socket.create_connection((p.hostname, port), timeout=20):
+                    ok = True
+                    break
+            except OSError:
+                time.sleep(2)
+        if not ok:
+            bad.add(h)
+    if bad:
+        print("host non raggiungibili:", ", ".join(sorted(bad)), flush=True)
+    return bad
+
 
 def catalog_entry(d: dict) -> dict:
     desc = re.sub(r"\s+", " ", d.get("descrizione") or "").strip()
@@ -426,6 +503,7 @@ def main() -> None:
             shutil.rmtree(data_dir)
         data_dir.mkdir(parents=True)
         opts = {k: getattr(args, k) for k in ("max_layer_mb", "max_download_mb", "max_layers", "max_features")}
+        opts["bad_hosts"] = unreachable_hosts(todo)
         with ProcessPoolExecutor(max_workers=args.processi) as pool:
             futs = {pool.submit(process_dataset, d, opts): d for d in todo}
             for i, fut in enumerate(as_completed(futs), 1):
@@ -468,17 +546,17 @@ def main() -> None:
     from collections import Counter
     stati = Counter(e["stato"] for e in entries)
     n_layers = sum(len(e["layers"]) for e in entries)
-    mb = sum(l["bytes"] for e in entries for l in e["layers"]) / 1e6
+    mb = sum(l.get("bytes_gz", l["bytes"]) for e in entries for l in e["layers"]) / 1e6
     summary = ", ".join(f"{k}: {v}" for k, v in stati.most_common())
-    print(f"\n{len(entries)} dataset – {summary}\n{n_layers} layer GeoJSON, {mb:.0f} MB in totale")
+    print(f"\n{len(entries)} dataset – {summary}\n{n_layers} layer GeoJSON, {mb:.0f} MB compressi")
     if os.environ.get("GITHUB_ACTIONS"):
-        print(f"::notice title=Dati del portale::{summary} – {n_layers} layer, {mb:.0f} MB")
+        print(f"::notice title=Dati del portale::{summary} – {n_layers} layer, {mb:.0f} MB compressi")
         errs = Counter()
         for r in results.values():
             for a in r["tentativi"]:
                 if a["esito"] != "ok":
                     host = urllib.parse.urlparse(a["url"]).netloc
-                    errs[f"{host} – {re.sub(r'[0-9]+', '#', a['esito'])[:90]}"] += 1
+                    errs[f"{host} – {re.sub(r'[0-9]{4,}', '#', a['esito'])[:110]}"] += 1
         top = "; ".join(f"{k} ({v})" for k, v in errs.most_common(12))
         if top:
             print(f"::notice title=Errori più frequenti::{top}")
