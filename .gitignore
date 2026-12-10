@@ -1,0 +1,4 @@
+# File scaricati con scripts/download.py: non versionati (dimensioni)
+data/
+__pycache__/
+*.pyc

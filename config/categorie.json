@@ -1,0 +1,171 @@
+{
+  "_nota": "Regole di classificazione (espressioni regolari Python, case-insensitive). 'pattern' si applica a titolo + tag, 'pattern_titolo' solo al titolo, 'pattern_descrizione' alla descrizione; 'temi' sono i temi del portale. 'escludi' (su titolo + tag) scarta i falsi positivi della categoria. Un dataset entra nel catalogo se ricade in almeno una categoria.",
+  "categorie": {
+    "inquinamento": {
+      "titolo": "Inquinamento (aria, acqua, suolo, rumore, radiazioni)",
+      "pattern": [
+        "inquin",
+        "qualit[aà]'? dell'? ?aria",
+        "\\baria\\b",
+        "atmosfer",
+        "emission",
+        "\\bpm ?10\\b",
+        "\\bpm ?2[.,]?5\\b",
+        "ozono",
+        "biossido",
+        "benzene",
+        "siti? contaminat",
+        "contaminaz",
+        "\\bamianto",
+        "radon",
+        "radioattiv",
+        "elettromagnet",
+        "rumor",
+        "acustic",
+        "qualit[aà]'? delle acque",
+        "acque sotterranee",
+        "acque superficiali",
+        "nitrat",
+        "fitosanitar",
+        "pesticid",
+        "depurat",
+        "scarich",
+        "danno ambientale",
+        "metalli pesanti",
+        "cromo"
+      ],
+      "pattern_titolo": [
+        "\\bbonific",
+        "\\brifiut"
+      ],
+      "pattern_descrizione": [
+        "\\bE-?PRTR\\b",
+        "qualit[aà] dell'aria",
+        "inquinant"
+      ],
+      "escludi": [
+        "\\bscuol",
+        "dispersione scolastica",
+        "calendario",
+        "farmaci",
+        "batterie"
+      ]
+    },
+    "impianti_produttivi": {
+      "titolo": "Impianti produttivi e attività a impatto ambientale",
+      "pattern": [
+        "\\bAIA\\b",
+        "\\bIPPC\\b",
+        "autorizzazione integrata ambientale",
+        "\\bE-?PRTR\\b",
+        "\\bAUA\\b",
+        "autorizzazione unica ambientale",
+        "stabiliment",
+        "impiant[oi] (industrial|produttiv|di (trattamento|recupero|smaltimento|produzione|depurazione))",
+        "incidente rilevante",
+        "seveso",
+        "incident[ei] industrial",
+        "attivit[aà] produttiv",
+        "attivit[aà] estrattiv",
+        "\\bcav[ae]\\b",
+        "\\bPRAE\\b",
+        "discaric",
+        "emissioni in atmosfera autorizzat",
+        "impianti idroelettric",
+        "derivazion",
+        "impianti fotovoltaic",
+        "impianti a fonti rinnovabili",
+        "impianti eolic",
+        "termovalorizz",
+        "inceneritor"
+      ],
+      "pattern_titolo": [
+        "industrial",
+        "aree produttive",
+        "insediament[oi] produttiv"
+      ],
+      "pattern_descrizione": [
+        "\\bE-?PRTR\\b",
+        "\\bIPPC\\b",
+        "autorizzazione integrata ambientale"
+      ],
+      "escludi": [
+        "impianti sportivi",
+        "industria turistica",
+        "zone umide",
+        "veicoli"
+      ]
+    },
+    "uso_del_suolo": {
+      "titolo": "Uso, copertura e consumo del suolo",
+      "pattern": [
+        "uso del suolo",
+        "usi del suolo",
+        "copertura del suolo",
+        "consumo,? (di )?suolo",
+        "land ?cover",
+        "land ?use",
+        "corine",
+        "capacit[aà]'? d.?uso",
+        "impermeabilizz",
+        "urbanizzat"
+      ],
+      "pattern_titolo": [
+        "\\bsuol[oi]\\b",
+        "carta forestale",
+        "coperture del territorio",
+        "aree agricole",
+        "superfici agricol",
+        "pedolog",
+        "bosco in altra destinazione",
+        "aree dense, libere"
+      ],
+      "pattern_descrizione": [],
+      "escludi": [
+        "sottosuolo.*acque minerali"
+      ]
+    },
+    "ambiente": {
+      "titolo": "Ambiente, natura e territorio",
+      "temi": [
+        "Ambiente"
+      ],
+      "pattern": [
+        "ambient",
+        "aree protette",
+        "\\bpar(co|chi) natural",
+        "natura 2000",
+        "\\bSIC\\b",
+        "\\bZPS\\b",
+        "\\bZSC\\b",
+        "biodiversit",
+        "habitat",
+        "fauna",
+        "flora",
+        "forest",
+        "bosch",
+        "idrograf",
+        "corsi d.acqua",
+        "bacini idrografici",
+        "acque",
+        "dissesto",
+        "frane",
+        "alluvion",
+        "rischio idrogeologic",
+        "valanghe",
+        "ghiacciai",
+        "clima",
+        "meteo",
+        "paesaggi",
+        "verde urbano"
+      ],
+      "pattern_titolo": [],
+      "pattern_descrizione": [],
+      "escludi": [
+        "azienda sanitaria",
+        "ambiente di lavoro",
+        "\\bASL\\b"
+      ]
+    }
+  }
+}
