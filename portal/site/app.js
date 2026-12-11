@@ -34,13 +34,13 @@
   // ------------------------------------------------------------ stili mappa
   // Stili raster (ortofoto) aggiunti a quelli di base di Kepler.gl. Lo stile è
   // passato già pronto (campo `style`), quindi Kepler non scarica nulla.
-  function rasterStyle(id, tiles, attribution, maxzoom) {
+  function rasterStyle(id, tiles, attribution, maxzoom, extra) {
+    var source = { type: 'raster', tiles: tiles, tileSize: 256, maxzoom: maxzoom, attribution: attribution };
+    Object.keys(extra || {}).forEach(function (k) { source[k] = extra[k]; });
     return {
       version: 8,
       name: id,
-      sources: {
-        ortofoto: { type: 'raster', tiles: tiles, tileSize: 256, maxzoom: maxzoom, attribution: attribution }
-      },
+      sources: { ortofoto: source },
       layers: [
         { id: 'background', type: 'background', paint: { 'background-color': '#1d2329' } },
         { id: 'ortofoto', type: 'raster', source: 'ortofoto' }
@@ -64,7 +64,10 @@
         .replace('WIDTH=256&HEIGHT=256', 'WIDTH=128&HEIGHT=128'),
       layerGroups: [],
       style: rasterStyle('ortofoto_piemonte', [WMS_PIEMONTE],
-        'Ortofoto ICE 2009-2011 © Regione Piemonte (CC BY 4.0)', 19)
+        'Ortofoto ICE 2009-2011 © Regione Piemonte (CC BY 4.0)', 19,
+        // Solo il Piemonte: fuori il servizio restituisce tile bianche, e ai livelli
+        // 1-2 risponde con un errore XML invece che con un'immagine.
+        { bounds: [6.6, 43.9, 9.3, 46.5], minzoom: 3 })
     },
     ortofoto_esri: {
       id: 'ortofoto_esri',
