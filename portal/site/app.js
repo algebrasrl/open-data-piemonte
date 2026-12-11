@@ -82,6 +82,14 @@
     stiliAggiunti = true;
     unsubStili();
     store.dispatch(KeplerGl.wrapTo(MAP_ID, KeplerGl.loadMapStyles(STILI_ORTOFOTO)));
+    // Gli stili Mapbox (Satellite With Streets, Dark, Light, Muted…) richiedono un
+    // token Mapbox che il portale non ha: senza, danno errore 401 e mappa vuota.
+    var stili = store.getState().keplerGl[MAP_ID].mapStyle.mapStyles;
+    Object.keys(stili).forEach(function (id) {
+      if (/^mapbox:\/\//.test(stili[id].url || '')) {
+        store.dispatch(KeplerGl.wrapTo(MAP_ID, KeplerGl.removeCustomMapStyle({ id: id })));
+      }
+    });
   });
 
   var mapEl = document.getElementById('map');
