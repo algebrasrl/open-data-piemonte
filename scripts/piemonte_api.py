@@ -15,7 +15,7 @@ import urllib.error
 import urllib.request
 
 BASE_URL = "https://www.dati.piemonte.it"
-USER_AGENT = "open-data-piemonte-catalog/1.0 (+https://github.com/fl4tcircl3/open-data-piemonte)"
+USER_AGENT = "open-data-piemonte-catalog/1.0 (+https://github.com/algebrasrl/open-data-piemonte)"
 PAGE_SIZE = 200  # massimo accettato dal backend (verificato)
 
 
