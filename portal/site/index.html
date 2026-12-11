@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open data Piemonte – mappa</title>
+  <link rel="stylesheet" href="vendor/keplergl.min.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="layout">
+    <aside id="panel">
+      <header>
+        <h1>Open data Piemonte</h1>
+        <p class="sub">Ambiente, uso del suolo, impianti produttivi e inquinamento.
+          Scegli un dataset e aggiungilo alla mappa.</p>
+      </header>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Cerca nel titolo, titolare, descrizione…" autocomplete="off">
+        <div id="cats" class="chips"></div>
+        <label class="check"><input id="only-map" type="checkbox" checked> Solo dataset visualizzabili sulla mappa</label>
+      </div>
+      <div id="count" class="count"></div>
+      <ul id="list"></ul>
+      <footer id="foot"></footer>
+    </aside>
+    <main id="map"><div id="loading">Caricamento di Kepler.gl…</div></main>
+  </div>
+
+  <script src="vendor/react.production.min.js"></script>
+  <script src="vendor/react-dom.production.min.js"></script>
+  <script src="vendor/redux.min.js"></script>
+  <script src="vendor/react-redux.min.js"></script>
+  <script src="vendor/styled-components.min.js"></script>
+  <script src="vendor/keplergl.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
