@@ -275,10 +275,13 @@ def wfs_getfeature(url: str, typename: str, tmp: Path, max_bytes: int, max_featu
     base = wfs_base(url)
     sep = "&" if "?" in base else "?"
     last = first_error
-    for ver, extra in (("1.1.0", ""), ("1.0.0", ""), ("1.1.0", "&srsName=EPSG:4326")):
-        q = f"service=WFS&version={ver}&request=GetFeature&typeName={urllib.parse.quote(typename)}" \
-            f"&maxFeatures={max_features}{extra}"
-        d = tmp / f"gf_{abs(hash((typename, ver, extra)))}"
+    short = typename.split(":", 1)[-1]
+    variants = [(ver, tn, mf) for tn in dict.fromkeys([typename, short])
+                for ver in ("1.1.0", "1.0.0") for mf in (True, False)]
+    for ver, tn, mf in variants:
+        extra = f"&maxFeatures={max_features}" if mf else ""
+        q = f"service=WFS&version={ver}&request=GetFeature&typeName={urllib.parse.quote(tn)}{extra}"
+        d = tmp / f"gf_{abs(hash((tn, ver, extra)))}"
         d.mkdir()
         try:
             path = http_get(base + sep + q, d, max_bytes)
@@ -290,7 +293,8 @@ def wfs_getfeature(url: str, typename: str, tmp: Path, max_bytes: int, max_featu
             path.rename(gml)
             return pyogrio.read_dataframe(gml)
         except urllib.error.HTTPError as e:
-            last = Exception(f"HTTP {e.code} anche con GetFeature diretta")
+            body = re.sub(r"\s+", " ", e.read()[:600].decode("utf-8", "replace"))
+            last = Exception(f"HTTP {e.code} anche con GetFeature diretta: {body[-120:]}")
         except Skip:
             raise
         except Exception as e:
