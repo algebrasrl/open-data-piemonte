@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog" / "datasets.json"
 DATA = ROOT / "data"
 DOWNLOADABLE = {"CSV", "WWW:DOWNLOAD", "ZIP", "BINARY"}
-USER_AGENT = "open-data-piemonte-catalog/1.0 (+https://github.com/fl4tcircl3/open-data-piemonte)"
+USER_AGENT = "open-data-piemonte-catalog/1.0 (+https://github.com/algebrasrl/open-data-piemonte)"
 
 
 class TooLarge(Exception):

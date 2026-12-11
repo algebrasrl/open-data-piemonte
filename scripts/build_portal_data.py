@@ -48,7 +48,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog" / "datasets.json"
 OUT = ROOT / "portal" / "public"
-USER_AGENT = "open-data-piemonte-portal/1.0 (+https://github.com/fl4tcircl3/open-data-piemonte)"
+USER_AGENT = "open-data-piemonte-portal/1.0 (+https://github.com/algebrasrl/open-data-piemonte)"
 
 DOWNLOAD_FORMATS = {"WWW:DOWNLOAD", "ZIP", "BINARY", "GEOJSON", "SHP", "KML", "GPKG"}
 WFS_FORMATS = {"OGC:WFS", "WFS"}

@@ -31,6 +31,67 @@
     reducers, {}, Redux.compose(Redux.applyMiddleware.apply(null, KeplerGl.enhanceReduxMiddleware([])))
   );
 
+  // ------------------------------------------------------------ stili mappa
+  // Stili raster (ortofoto) aggiunti a quelli di base di Kepler.gl. Lo stile è
+  // passato già pronto (campo `style`), quindi Kepler non scarica nulla.
+  function rasterStyle(id, tiles, attribution, maxzoom) {
+    return {
+      version: 8,
+      name: id,
+      sources: {
+        ortofoto: { type: 'raster', tiles: tiles, tileSize: 256, maxzoom: maxzoom, attribution: attribution }
+      },
+      layers: [
+        { id: 'background', type: 'background', paint: { 'background-color': '#1d2329' } },
+        { id: 'ortofoto', type: 'raster', source: 'ortofoto' }
+      ]
+    };
+  }
+
+  // Regione Piemonte, volo ICE 2009-2011 (RGB), CC BY 4.0. Il geoservizio
+  // pubblica la WMTS solo in UTM 32N: si usa la WMS dello stesso MapProxy in EPSG:3857.
+  var WMS_PIEMONTE = 'https://geomap.reteunitaria.piemonte.it/mapproxy/service?SERVICE=WMS&VERSION=1.3.0' +
+    '&REQUEST=GetMap&LAYERS=rp_ortofoto_2010&STYLES=&CRS=EPSG:3857&BBOX={bbox-epsg-3857}' +
+    '&WIDTH=256&HEIGHT=256&FORMAT=image/jpeg';
+  var ESRI_IMAGERY = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+
+  var STILI_ORTOFOTO = {
+    ortofoto_piemonte: {
+      id: 'ortofoto_piemonte',
+      label: 'Ortofoto Piemonte 2010',
+      // anteprima: Torino, tile z12 (2135, 1472)
+      icon: WMS_PIEMONTE.replace('{bbox-epsg-3857}', '851202.7,5625765.3,860986.7,5635549.2')
+        .replace('WIDTH=256&HEIGHT=256', 'WIDTH=128&HEIGHT=128'),
+      layerGroups: [],
+      style: rasterStyle('ortofoto_piemonte', [WMS_PIEMONTE],
+        'Ortofoto ICE 2009-2011 © Regione Piemonte (CC BY 4.0)', 19)
+    },
+    ortofoto_esri: {
+      id: 'ortofoto_esri',
+      label: 'Esri World Imagery',
+      icon: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/12/1472/2135',
+      layerGroups: [],
+      style: rasterStyle('ortofoto_esri', [ESRI_IMAGERY],
+        'Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community', 19)
+    }
+  };
+  // L'istanza della mappa esiste solo dopo il mount del componente KeplerGl.
+  var stiliAggiunti = false;
+  var unsubStili = store.subscribe(function () {
+    if (stiliAggiunti || !store.getState().keplerGl[MAP_ID]) return;
+    stiliAggiunti = true;
+    unsubStili();
+    store.dispatch(KeplerGl.wrapTo(MAP_ID, KeplerGl.loadMapStyles(STILI_ORTOFOTO)));
+    // Gli stili Mapbox (Satellite With Streets, Dark, Light, Muted…) richiedono un
+    // token Mapbox che il portale non ha: senza, danno errore 401 e mappa vuota.
+    var stili = store.getState().keplerGl[MAP_ID].mapStyle.mapStyles;
+    Object.keys(stili).forEach(function (id) {
+      if (/^mapbox:\/\//.test(stili[id].url || '')) {
+        store.dispatch(KeplerGl.wrapTo(MAP_ID, KeplerGl.removeCustomMapStyle({ id: id })));
+      }
+    });
+  });
+
   var mapEl = document.getElementById('map');
 
   function MapApp() {
