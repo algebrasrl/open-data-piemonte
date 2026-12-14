@@ -1,0 +1,71 @@
+{
+ "_nota": "Confini amministrativi ISTAT (\"Confini delle unità amministrative a fini statistici\", versione generalizzata, al 1 gennaio 2026), pagina https://www.istat.it/it/archivio/222527. Il file ZIP copre tutta Italia: 'portale' dice a scripts/build_portal_data.py quale shapefile leggere ('layer', regex sul nome del file) e quali elementi tenere ('filtro', colonna = valore; 1 = Piemonte). 'categorie' forza la categoria senza passare dalle regole di config/categorie.json. Per aggiornare all'anno successivo basta cambiare le date negli URL e nei nomi dei layer.",
+ "datasets": [
+  {
+   "id": "istat_confini_comuni_piemonte",
+   "title": "Confini dei comuni del Piemonte (ISTAT, 1 gennaio 2026)",
+   "description": "Limiti dei comuni del Piemonte dai confini delle unità amministrative a fini statistici dell'ISTAT, versione generalizzata (adatta alla visualizzazione web), aggiornati al 1 gennaio 2026. Campi principali: PRO_COM_T (codice ISTAT del comune), COMUNE, COD_PROV, COD_UTS. Il file originale copre tutta Italia; sulla mappa ci sono solo i comuni del Piemonte (COD_REG = 1).",
+   "tags": ["confini amministrativi", "limiti amministrativi", "comuni", "ISTAT"],
+   "topics": [],
+   "constraints": ["CC BY 4.0"],
+   "resourceFormatUrls": [
+    "ZIP|https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+    "WWW:LINK|https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2026/Limiti01012026.zip"
+   ],
+   "owner": "ISTAT",
+   "organization": "ISTAT",
+   "updateRate": "annuale",
+   "metadataModified": "",
+   "dataModified": "2026-01-01",
+   "sourceFormatDialect": "ISTAT",
+   "sourceUrl": "https://www.istat.it/it/archivio/222527",
+   "portalUrl": "https://www.istat.it/it/archivio/222527",
+   "categorie": ["confini_amministrativi"],
+   "portale": {"layer": "^Com\\d{8}_g", "filtro": {"COD_REG": 1}, "nome": "Comuni"}
+  },
+  {
+   "id": "istat_confini_province_piemonte",
+   "title": "Confini delle province e della Città metropolitana di Torino (ISTAT, 1 gennaio 2026)",
+   "description": "Limiti delle province piemontesi e della Città metropolitana di Torino dai confini delle unità amministrative a fini statistici dell'ISTAT, versione generalizzata, aggiornati al 1 gennaio 2026. Campi principali: COD_UTS, DEN_UTS, SIGLA, TIPO_UTS. Il file originale copre tutta Italia; sulla mappa ci sono solo le province del Piemonte (COD_REG = 1).",
+   "tags": ["confini amministrativi", "limiti amministrativi", "province", "città metropolitana", "ISTAT"],
+   "topics": [],
+   "constraints": ["CC BY 4.0"],
+   "resourceFormatUrls": [
+    "ZIP|https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+    "WWW:LINK|https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2026/Limiti01012026.zip"
+   ],
+   "owner": "ISTAT",
+   "organization": "ISTAT",
+   "updateRate": "annuale",
+   "metadataModified": "",
+   "dataModified": "2026-01-01",
+   "sourceFormatDialect": "ISTAT",
+   "sourceUrl": "https://www.istat.it/it/archivio/222527",
+   "portalUrl": "https://www.istat.it/it/archivio/222527",
+   "categorie": ["confini_amministrativi"],
+   "portale": {"layer": "^ProvCM\\d{8}_g", "filtro": {"COD_REG": 1}, "nome": "Province"}
+  },
+  {
+   "id": "istat_confini_regione_piemonte",
+   "title": "Confine della Regione Piemonte (ISTAT, 1 gennaio 2026)",
+   "description": "Limite regionale del Piemonte dai confini delle unità amministrative a fini statistici dell'ISTAT, versione generalizzata, aggiornato al 1 gennaio 2026. Il file originale copre tutta Italia; sulla mappa c'è solo il Piemonte (COD_REG = 1).",
+   "tags": ["confini amministrativi", "limiti amministrativi", "regione", "ISTAT"],
+   "topics": [],
+   "constraints": ["CC BY 4.0"],
+   "resourceFormatUrls": [
+    "ZIP|https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+    "WWW:LINK|https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2026/Limiti01012026.zip"
+   ],
+   "owner": "ISTAT",
+   "organization": "ISTAT",
+   "updateRate": "annuale",
+   "metadataModified": "",
+   "dataModified": "2026-01-01",
+   "sourceFormatDialect": "ISTAT",
+   "sourceUrl": "https://www.istat.it/it/archivio/222527",
+   "portalUrl": "https://www.istat.it/it/archivio/222527",
+   "categorie": ["confini_amministrativi"],
+   "portale": {"layer": "^Reg\\d{8}_g", "filtro": {"COD_REG": 1}, "nome": "Regione"}
+  }
+ ]
+}

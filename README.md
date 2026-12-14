@@ -49,6 +49,18 @@ dei versanti, catasto valanghe SIVA, ...). L'app ARPA non ha un'API: legge l'ele
 ArcGIS di ARPA), quasi tutti già presenti nel catalogo CSW del Geoportale. Il file si
 aggiorna a mano.
 
+### Confini amministrativi (ISTAT)
+
+`config/confini_istat.json` aggiunge i confini di **comuni**, **province** (con la Città
+metropolitana di Torino) e **regione** dai
+[Confini delle unità amministrative a fini statistici](https://www.istat.it/it/archivio/222527)
+dell'ISTAT, versione generalizzata (più leggera, adatta al web) al 1 gennaio 2026, licenza
+CC BY 4.0. Il file ISTAT copre tutta Italia: nel portale si tengono solo gli elementi del
+Piemonte (`COD_REG = 1`), grazie alle opzioni `portale` (`layer`: quale shapefile leggere
+dallo ZIP; `filtro`: colonna = valore) lette da `scripts/build_portal_data.py`. Nella scheda
+c'è anche il link alla versione non generalizzata (più dettagliata). Quando l'ISTAT pubblica
+l'anno nuovo basta aggiornare date e URL nel file e rigenerare il catalogo.
+
 Tra i titolari ci sono Regione Piemonte, Città metropolitana di Torino, ARPA Piemonte,
 Province e Comuni. La colonna `titolare` permette di filtrare solo i dati regionali.
 
@@ -71,6 +83,7 @@ Un dataset entra nel catalogo se ricade in almeno una categoria (può stare in p
 | `impianti_produttivi` | AIA, AUA, emissioni autorizzate, stabilimenti Seveso, discariche, attività estrattive (PRAE), derivazioni |
 | `uso_del_suolo` | uso/copertura/consumo di suolo, land cover, carte dei suoli e forestali, aree urbanizzate |
 | `ambiente` | tutti i dataset del tema "Ambiente" del portale, più aree protette, natura, foreste, idrografia, dissesto, paesaggio |
+| `confini_amministrativi` | solo i confini ISTAT di `config/confini_istat.json` (nessuna regola automatica) |
 
 La classificazione è fatta con espressioni regolari su titolo e tag (vedi
 `config/categorie.json`): può contenere qualche falso positivo o perdere qualche

@@ -5,7 +5,8 @@ Scarica i metadati di tutto il catalogo regionale (dati.piemonte.it, che
 raccoglie anche i metadati del Geoportale della Regione Piemonte e del
 Geoportale di ARPA Piemonte) e aggiunge le schede del catalogo CSW del
 Geoportale che dati.piemonte.it non riprende (quelle senza la parola chiave
-"opendata") e i dataset aggiunti a mano in config/fonti_manuali.json.
+"opendata"), i dataset aggiunti a mano in config/fonti_manuali.json e i
+confini amministrativi ISTAT di config/confini_istat.json.
 Li classifica secondo config/categorie.json e scrive:
   catalog/datasets.json  metadati completi dei dataset selezionati
   catalog/datasets.csv   una riga per dataset
@@ -30,7 +31,9 @@ import piemonte_api  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config" / "categorie.json"
-MANUAL = ROOT / "config" / "fonti_manuali.json"
+# dataset aggiunti a mano (stessa forma di piemonte_api); possono avere "categorie"
+# (forzate, senza regole) e "portale" (opzioni per scripts/build_portal_data.py)
+MANUAL = [ROOT / "config" / "fonti_manuali.json", ROOT / "config" / "confini_istat.json"]
 OUT = ROOT / "catalog"
 PORTAL_DATASET_URL = "https://www.dati.piemonte.it/#/catalogodetail/{id}"
 
@@ -86,6 +89,7 @@ def source_of(ds: dict) -> str:
         "GEOPORTALE_ARPA_PIEMONTE": "Geoportale ARPA Piemonte",
         geoportale_api.DIALECT: "Geoportale Piemonte (non su dati.piemonte.it)",
         "GEOPORTALE_ARPA_APP": "Geoportale ARPA Piemonte (aggiunto a mano)",
+        "ISTAT": "ISTAT – Confini delle unità amministrative",
     }.get(ds.get("sourceFormatDialect", ""), ds.get("sourceFormatDialect", ""))
 
 
@@ -118,7 +122,7 @@ def main() -> None:
             print(f"Geoportale: {len(extra)} schede in più rispetto a dati.piemonte.it")
             all_ds += extra
     known = {d["id"] for d in all_ds}
-    manual = [d for d in json.loads(MANUAL.read_text(encoding="utf-8"))["datasets"] if d["id"] not in known]
+    manual = [d for f in MANUAL for d in json.loads(f.read_text(encoding="utf-8"))["datasets"] if d["id"] not in known]
     all_ds += manual
     if args.save_raw:
         Path(args.save_raw).write_text(json.dumps(all_ds, ensure_ascii=False), encoding="utf-8")
@@ -128,6 +132,7 @@ def main() -> None:
     selected = []
     for ds in all_ds:
         cats = classify(ds, rules)
+        cats += [c for c in ds.get("categorie", []) if c not in cats]
         if cats:
             selected.append({
                 "id": ds["id"],
@@ -147,6 +152,8 @@ def main() -> None:
                 "descrizione": (ds.get("description") or "").strip(),
                 "risorse": [dict(zip(("formato", "url"), split_resource(r))) for r in ds.get("resourceFormatUrls") or []],
             })
+            if ds.get("portale"):
+                selected[-1]["portale"] = ds["portale"]
     selected.sort(key=lambda d: (d["categorie"][0], d["titolare"], d["titolo"].lower()))
 
     OUT.mkdir(exist_ok=True)

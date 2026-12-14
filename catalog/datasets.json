@@ -1,6 +1,6 @@
 {
  "generato_il": "2026-12-14",
- "totale_catalogo": 2635,
+ "totale_catalogo": 2642,
  "datasets": [
   {
    "id": "geoportale_piemonte_csw_arlpa_to:07.09.02-D_2012-01-25-12:00",
@@ -303,6 +303,49 @@
     {
      "formato": "WWW:DOWNLOAD",
      "url": "https://webgis.arpa.piemonte.it/w-metadoc/Download/BDGeo100.zip"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_piemonte_csw_arlpa_to:11.01.06-D_2015-12-16-12:30",
+   "titolo": "Arpa Piemonte - Banca dati località e nomi geografici",
+   "categorie": [
+    "ambiente"
+   ],
+   "titolare": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
+   "organizzazione": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
+   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
+   "temi": [],
+   "tag": [
+    "Nomi geografici",
+    "nomi geografici",
+    "Regionale",
+    "EU",
+    "RNDT",
+    "toponimo",
+    "toponimi",
+    "geographical names",
+    "località geografica",
+    "orografia",
+    "idrografia",
+    "località abitate",
+    "idronimi"
+   ],
+   "licenza": "Nessuna Limitazione al Pubblico Accesso; http://webgis.arpa.piemonte.it/w-metadoc/_Licenze/Licenza_map_service.pdf",
+   "aggiornamento": "Continuo",
+   "metadati_modificati": "",
+   "dati_modificati": "",
+   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/arlpa_to:11.01.06-D_2015-12-16-12:30",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/arlpa_to:11.01.06-D_2015-12-16-12:30",
+   "descrizione": "La banca dati località e nomi geografici si compone di oltre 140.000 toponimi inerenti le Regioni Piemonte, Liguria, Valle d'Aosta, Region PACA, Regione Rhone Alpes. (euro regione transfrontaliera Alpi - Mediterraneo).La banca dati nasce con l'obiettivo di creare un dataset di riferimento regionale e  transfrontaliero sui toponimi o nomi dei luoghi geografici, a supporto delle attività di ricerca e  geolocalizzazione, di referenziazione univoca di misure o attività di rilevamento in campo e più in generale quale strumento primario di conoscenza e descrizione del territorio nella sua forma fisica, storica e culturale.Il dataset è stato realizzato da Arpa Piemonte attraverso un articolato processo di raccolta, selezione, confronto, verifica e  classificazione di numerose basi dati regionali, nazionali  e internazionali a cui è seguito un processo (tutt'ora in corso) di integrazione  e correzione puntuale dei dati sia per quanto concerne la georeferenziazione sa per la nomenclatura e classificazione dei nomi.I nomi geografici sono organizzati in un dataset di punti  organizzati in due livelli di raggruppamento tematico (categorie e classi) . Il primo livello comprende le categorie: orografia, idrografia, località abitate, aree geografiche, servizi. Ogni nome geografico in banca dati  riporta quindi: nome esteso, coordinate geografiche,  nome originario (nome o sigla abbreviata riportato nelle carte o fonti originali), font informativa, categoria , classe, ambito amministrativo di appartenenza (stato, regione, provincia, comune), quota (calcolata o attribuita da fonti ufficiali), prominenza  e ranking (indici  di rilevanza/ importanza del toponimo all¿interno della propria classe/categoria, utilizzati dai servizi di ricerca (gazetteer service) e per scopi di rappresentazione cartografica).A partire dal dataset geografico sono stati esposti i servizi di mappa  (REST, WMS) e servizi di ricerca geografica (Gazetteer service) utilizzati da diverse applicazioni tematiche del  Geoportale Arpa.",
+   "risorse": [
+    {
+     "formato": "WWW:LINK",
+     "url": "http://webgis.arpa.piemonte.it/ags/rest/services/topografia_dati_di_base/Baca_Dati_Localita/MapServer"
+    },
+    {
+     "formato": "OGC:WMS",
+     "url": "https://webgis.arpa.piemonte.it/ags/services/topografia_dati_di_base/Baca_Dati_Localita/MapServer/WMSServer?request=GetCapabilities&service=WMS"
     }
    ]
   },
@@ -9634,6 +9677,45 @@
     {
      "formato": "CSV",
      "url": "https://api.smartdatanet.it:443/api/RedditoImponibileMedioPerAreePsr20142022AI1922_29958/download/29958/all"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_piemonte_csw_p_bi:a3015da3-50d6-49a8-accd-750f74ec0707",
+   "titolo": "Provincia di Biella -  biopermeabilità",
+   "categorie": [
+    "ambiente"
+   ],
+   "titolare": "Provincia di Biella",
+   "organizzazione": "Provincia di Biella - Area Tecnica - Servizio Sistema Informativo Territoriale Ambientale (S.I.T.A.)",
+   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
+   "temi": [
+    "Ambiente"
+   ],
+   "tag": [
+    "tutela",
+    "Habitat e biotopi",
+    "Utilizzo del territorio",
+    "ecologica",
+    "RNDT",
+    "INSPIRE",
+    "Locale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Quando necessario",
+   "metadati_modificati": "",
+   "dati_modificati": "",
+   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/p_bi:a3015da3-50d6-49a8-accd-750f74ec0707",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/p_bi:a3015da3-50d6-49a8-accd-750f74ec0707",
+   "descrizione": "Clssificazione del territorio provinciale sulla base della sua capacità di assicurare funzioni di connessione ecologica a significativi gruppi di specie in tre livelli di biopermeabilità: elevata, media e nulla. Queste classi sono a loro volta articolate in 10 tipologie ambientali, a cui corrispondono specifici luoghi e diverse forme d'uso del territorio.",
+   "risorse": [
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.provincia.biella.it/servizi/sit-e-cartografia"
+    },
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.provincia.biella.it/sit-e-cartografia/repertorio/consultazione/at6-matrice-ambientale"
     }
    ]
   },
@@ -20546,6 +20628,130 @@
      "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/Aree_protette/zsc_sic_regione_piemonte_kml.zip"
     }
    ]
+  },
+  {
+   "id": "istat_confini_regione_piemonte",
+   "titolo": "Confine della Regione Piemonte (ISTAT, 1 gennaio 2026)",
+   "categorie": [
+    "confini_amministrativi"
+   ],
+   "titolare": "ISTAT",
+   "organizzazione": "ISTAT",
+   "fonte": "ISTAT – Confini delle unità amministrative",
+   "temi": [],
+   "tag": [
+    "confini amministrativi",
+    "limiti amministrativi",
+    "regione",
+    "ISTAT"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "annuale",
+   "metadati_modificati": "",
+   "dati_modificati": "2026-01-01",
+   "url_portale": "https://www.istat.it/it/archivio/222527",
+   "url_sorgente": "https://www.istat.it/it/archivio/222527",
+   "descrizione": "Limite regionale del Piemonte dai confini delle unità amministrative a fini statistici dell'ISTAT, versione generalizzata, aggiornato al 1 gennaio 2026. Il file originale copre tutta Italia; sulla mappa c'è solo il Piemonte (COD_REG = 1).",
+   "risorse": [
+    {
+     "formato": "ZIP",
+     "url": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip"
+    },
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2026/Limiti01012026.zip"
+    }
+   ],
+   "portale": {
+    "layer": "^Reg\\d{8}_g",
+    "filtro": {
+     "COD_REG": 1
+    },
+    "nome": "Regione"
+   }
+  },
+  {
+   "id": "istat_confini_comuni_piemonte",
+   "titolo": "Confini dei comuni del Piemonte (ISTAT, 1 gennaio 2026)",
+   "categorie": [
+    "confini_amministrativi"
+   ],
+   "titolare": "ISTAT",
+   "organizzazione": "ISTAT",
+   "fonte": "ISTAT – Confini delle unità amministrative",
+   "temi": [],
+   "tag": [
+    "confini amministrativi",
+    "limiti amministrativi",
+    "comuni",
+    "ISTAT"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "annuale",
+   "metadati_modificati": "",
+   "dati_modificati": "2026-01-01",
+   "url_portale": "https://www.istat.it/it/archivio/222527",
+   "url_sorgente": "https://www.istat.it/it/archivio/222527",
+   "descrizione": "Limiti dei comuni del Piemonte dai confini delle unità amministrative a fini statistici dell'ISTAT, versione generalizzata (adatta alla visualizzazione web), aggiornati al 1 gennaio 2026. Campi principali: PRO_COM_T (codice ISTAT del comune), COMUNE, COD_PROV, COD_UTS. Il file originale copre tutta Italia; sulla mappa ci sono solo i comuni del Piemonte (COD_REG = 1).",
+   "risorse": [
+    {
+     "formato": "ZIP",
+     "url": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip"
+    },
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2026/Limiti01012026.zip"
+    }
+   ],
+   "portale": {
+    "layer": "^Com\\d{8}_g",
+    "filtro": {
+     "COD_REG": 1
+    },
+    "nome": "Comuni"
+   }
+  },
+  {
+   "id": "istat_confini_province_piemonte",
+   "titolo": "Confini delle province e della Città metropolitana di Torino (ISTAT, 1 gennaio 2026)",
+   "categorie": [
+    "confini_amministrativi"
+   ],
+   "titolare": "ISTAT",
+   "organizzazione": "ISTAT",
+   "fonte": "ISTAT – Confini delle unità amministrative",
+   "temi": [],
+   "tag": [
+    "confini amministrativi",
+    "limiti amministrativi",
+    "province",
+    "città metropolitana",
+    "ISTAT"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "annuale",
+   "metadati_modificati": "",
+   "dati_modificati": "2026-01-01",
+   "url_portale": "https://www.istat.it/it/archivio/222527",
+   "url_sorgente": "https://www.istat.it/it/archivio/222527",
+   "descrizione": "Limiti delle province piemontesi e della Città metropolitana di Torino dai confini delle unità amministrative a fini statistici dell'ISTAT, versione generalizzata, aggiornati al 1 gennaio 2026. Campi principali: COD_UTS, DEN_UTS, SIGLA, TIPO_UTS. Il file originale copre tutta Italia; sulla mappa ci sono solo le province del Piemonte (COD_REG = 1).",
+   "risorse": [
+    {
+     "formato": "ZIP",
+     "url": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip"
+    },
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2026/Limiti01012026.zip"
+    }
+   ],
+   "portale": {
+    "layer": "^ProvCM\\d{8}_g",
+    "filtro": {
+     "COD_REG": 1
+    },
+    "nome": "Province"
+   }
   },
   {
    "id": "geoportale_piemonte_csw_arlpa_to:07.02.05-D_2011-06-27:15:23",
