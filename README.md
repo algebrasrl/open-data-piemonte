@@ -41,6 +41,14 @@ il consumo di suolo e l'uso del suolo agricolo. Molti file si scaricano da
 `www.datigeo-piem-download.it`. Per usare solo dati.piemonte.it:
 `python3 scripts/build_catalog.py --senza-geoportale`.
 
+Infine `config/fonti_manuali.json` contiene una manciata di dataset pubblici del
+[geoportale ARPA](https://geoportale.arpa.piemonte.it/app/public/) che non compaiono in
+nessuno dei due cataloghi (gradi giorno, indicatori di qualità delle acque, suscettibilità
+dei versanti, catasto valanghe SIVA, ...). L'app ARPA non ha un'API: legge l'elenco da
+`https://geoportale.arpa.piemonte.it/dati/itemsGalleria_union.json` (item del portale
+ArcGIS di ARPA), quasi tutti già presenti nel catalogo CSW del Geoportale. Il file si
+aggiorna a mano.
+
 Tra i titolari ci sono Regione Piemonte, Città metropolitana di Torino, ARPA Piemonte,
 Province e Comuni. La colonna `titolare` permette di filtrare solo i dati regionali.
 

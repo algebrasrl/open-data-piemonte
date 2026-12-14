@@ -5,7 +5,8 @@ Scarica i metadati di tutto il catalogo regionale (dati.piemonte.it, che
 raccoglie anche i metadati del Geoportale della Regione Piemonte e del
 Geoportale di ARPA Piemonte) e aggiunge le schede del catalogo CSW del
 Geoportale che dati.piemonte.it non riprende (quelle senza la parola chiave
-"opendata"). Li classifica secondo config/categorie.json e scrive:
+"opendata") e i dataset aggiunti a mano in config/fonti_manuali.json.
+Li classifica secondo config/categorie.json e scrive:
   catalog/datasets.json  metadati completi dei dataset selezionati
   catalog/datasets.csv   una riga per dataset
   catalog/risorse.csv    una riga per risorsa (formato + URL)
@@ -29,6 +30,7 @@ import piemonte_api  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config" / "categorie.json"
+MANUAL = ROOT / "config" / "fonti_manuali.json"
 OUT = ROOT / "catalog"
 PORTAL_DATASET_URL = "https://www.dati.piemonte.it/#/catalogodetail/{id}"
 
@@ -76,6 +78,7 @@ def source_of(ds: dict) -> str:
         "GEOPORTALE_REGIONE_PIEMONTE": "Geoportale Regione Piemonte",
         "GEOPORTALE_ARPA_PIEMONTE": "Geoportale ARPA Piemonte",
         geoportale_api.DIALECT: "Geoportale Piemonte (non su dati.piemonte.it)",
+        "GEOPORTALE_ARPA_APP": "Geoportale ARPA Piemonte (aggiunto a mano)",
     }.get(ds.get("sourceFormatDialect", ""), ds.get("sourceFormatDialect", ""))
 
 
@@ -107,6 +110,9 @@ def main() -> None:
             extra = geoportale_api.missing_from(all_ds, geoportale_api.all_records())
             print(f"Geoportale: {len(extra)} schede in più rispetto a dati.piemonte.it")
             all_ds += extra
+    known = {d["id"] for d in all_ds}
+    manual = [d for d in json.loads(MANUAL.read_text(encoding="utf-8"))["datasets"] if d["id"] not in known]
+    all_ds += manual
     if args.save_raw:
         Path(args.save_raw).write_text(json.dumps(all_ds, ensure_ascii=False), encoding="utf-8")
 

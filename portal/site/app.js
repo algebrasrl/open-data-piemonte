@@ -328,7 +328,7 @@
       if (why) box.appendChild(el('p', { class: 'why', text: why }));
     }
     var links = el('ul', { class: 'links' });
-    if (d.url_portale) links.appendChild(el('li', null, [el('a', { href: d.url_portale, target: '_blank', rel: 'noopener', text: d.url_portale.indexOf('geoportale.piemonte.it') >= 0 ? 'Scheda sul Geoportale Piemonte' : 'Scheda su dati.piemonte.it' })]));
+    if (d.url_portale) links.appendChild(el('li', null, [el('a', { href: d.url_portale, target: '_blank', rel: 'noopener', text: d.url_portale.indexOf('geoportale.piemonte.it') >= 0 ? 'Scheda sul Geoportale Piemonte' : d.url_portale.indexOf('arpa.piemonte.it') >= 0 ? 'Scheda sul geoportale ARPA' : 'Scheda su dati.piemonte.it' })]));
     d.risorse.forEach(function (r) {
       links.appendChild(el('li', null, [
         el('span', { class: 'fmt', text: r.formato }),

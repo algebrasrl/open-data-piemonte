@@ -1,0 +1,537 @@
+{
+ "_nota": "Dataset aggiunti a mano, non presenti né su dati.piemonte.it né nel catalogo CSW del Geoportale. Fonte: geoportale ARPA (https://geoportale.arpa.piemonte.it/app/public/), che legge l'elenco da https://geoportale.arpa.piemonte.it/dati/itemsGalleria_union.json (item del portale ArcGIS di ARPA). Selezionati il 14/12/2026: solo item pubblici, esclusi quelli riservati o intranet. Stessa forma dei dataset di scripts/piemonte_api.py; 'portalUrl' è il link alla scheda.",
+ "datasets": [
+  {
+   "id": "geoportale_arpa_app_2995c5fc6ecb4d2eb646130f3c7e4afc",
+   "title": "(Comune Torino) - alberate",
+   "description": "Dataset relativo alle Alberate di Torino realizzato e gestito da Comune di Torino, ente tirolare del dato Mappa delle alberate di Torino realizzata a partire dal dataset &quot;ALBERATE&quot; di titolarità del Comune di Torino reperito sul Geoportale del Comune di Torino&quot;. La mappa qui riportata è realizazta attraverso un semplice collegamento al servizio/dataset originale realizzato e gestito dall'ENTE titolare del dato , al quale si rimanda per tutti i riferimenti, vincoli d'uso e specifiche di utilizzo. Per informazioni si rimanda alla scheda metadati del dataset ufficiale",
+   "tags": [
+    "_topografia_dati_di_base",
+    "verde urbano"
+   ],
+   "topics": [],
+   "constraints": [
+    "La mappa qui riportata è realizzata attraverso un semplice collegamento al servizio/dataset originale realizzato e gestito dall'ENTE titolare del dato , al quale si rimanda per tutti i riferimenti, vi"
+   ],
+   "resourceFormatUrls": [
+    "ESRI:REST|https://webgis.arpa.piemonte.it/ags/rest/services/Hosted/alberate_geo/FeatureServer"
+   ],
+   "owner": "Comune di Torino",
+   "organization": "Arpa Piemonte",
+   "updateRate": "",
+   "metadataModified": "",
+   "dataModified": "",
+   "sourceFormatDialect": "GEOPORTALE_ARPA_APP",
+   "sourceUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=2995c5fc6ecb4d2eb646130f3c7e4afc",
+   "portalUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=2995c5fc6ecb4d2eb646130f3c7e4afc"
+  },
+  {
+   "id": "geoportale_arpa_app_4af688751c714a289d3f6d5262c1134a",
+   "title": "Carta geologica del comune di Torino",
+   "description": "Cartografia degli affioramenti ed interpretativa alla scala 1:10.000 relativa al territorio del Comune di Torino (intranet arpa) Informazioni litologiche alla scala 1:10.000 del Comune di Torino desunte dalla banca dati geologica del Progetto Carg (Legge 13 luglio 1999 n. 226) e relative note illustrative delle litologie presenti nel territorio comunale di Torino. In particolare la rielaborazione dei dati geologici deriva dai Fogli della Carta Geologica d’Italia alla scala 1:50.000 n. 155 “Torino Ovest” e n. 156 “Torino Est”, nei quali è interamente compreso il territorio comunale di Torino. Tali fogli sono stati realizzati da Arpa Piemonte nell’ambito del progetto di cartografia geologica nazionale (progetto CARG – carta geologica d’Italia alla scala 1:50.000). Per la descrizione completa si rimanda alla scheda metadati",
+   "tags": [
+    "Torino",
+    "_geologia",
+    "affiormenti geologici",
+    "elementi strutturali",
+    "geologia",
+    "geomorfologia",
+    "giaciture"
+   ],
+   "topics": [
+    "Ambiente"
+   ],
+   "constraints": [
+    "CC BY 4.0"
+   ],
+   "resourceFormatUrls": [
+    "ESRI:REST|https://webgis.arpa.piemonte.it/server/rest/services/geologia/geologia_comune_torino/MapServer",
+    "OGC:WMS|https://webgis.arpa.piemonte.it/server/services/geologia/geologia_comune_torino/MapServer/WMSServer"
+   ],
+   "owner": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
+   "organization": "Arpa Piemonte",
+   "updateRate": "",
+   "metadataModified": "",
+   "dataModified": "",
+   "sourceFormatDialect": "GEOPORTALE_ARPA_APP",
+   "sourceUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=4af688751c714a289d3f6d5262c1134a",
+   "portalUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=4af688751c714a289d3f6d5262c1134a"
+  },
+  {
+   "id": "geoportale_arpa_app_274670e6c6b14424a25060a1f9f9f8ab",
+   "title": "Gradi giorno di riscaldamento",
+   "description": "Gradi giorno quindicinali aggregati a livello comunale V alori dei gradi giorno quindicinali (dal giorno 1 al giorno 15 e dal giorno 16 a fine mese) stimati per ogni comune del territorio piemontese. Il punto su cui viene effettuata l’elaborazione corrisponde all’ubicazione dell’edificio municipale. Sono disponibili i valori degli ultimi 15 giorni. Per i mesi mesi pregressi consultare l' applicazione dedicata . I gradi giorno (GG) forniti sono il risultato di una interpolazione (vedi METODOLOGIA) a partire dalle temperature medie giornaliere misurate dagli strumenti della rete di monitoraggio meteorologico di ARPA Piemonte. Il dato fornito per ogni comune viene riportato assieme alle coordinate (quota, UTM X e UTM Y) del punto su cui viene effettuata l’interpolazione. Per la descrizione completa si rimanda alla scheda metadati",
+   "tags": [
+    "_meteorologia_clima",
+    "gradi giorno"
+   ],
+   "topics": [
+    "Ambiente"
+   ],
+   "constraints": [
+    "CC BY 4.0"
+   ],
+   "resourceFormatUrls": [
+    "ESRI:REST|https://webgis.arpa.piemonte.it/server/rest/services/meteorologia_clima/gradi_giorno_comuni/MapServer",
+    "OGC:WMS|https://webgis.arpa.piemonte.it/server/services/meteorologia_clima/gradi_giorno_comuni/MapServer/WMSServer"
+   ],
+   "owner": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
+   "organization": "Arpa Piemonte",
+   "updateRate": "",
+   "metadataModified": "",
+   "dataModified": "",
+   "sourceFormatDialect": "GEOPORTALE_ARPA_APP",
+   "sourceUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=274670e6c6b14424a25060a1f9f9f8ab",
+   "portalUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=274670e6c6b14424a25060a1f9f9f8ab"
+  },
+  {
+   "id": "geoportale_arpa_app_1e99e39101e94c83b248d44943c674ec",
+   "title": "Immagine radar multitemporale alluvione 2020/10/03",
+   "description": "Immagine radar multitemporale Sentinel 1 relativa all'evento alluvionale del 3 ottobre 2020. Contains modified Copernicus Sentinel data (2020) La mappa presenta le immagini elaborate da Arpa Piemonte, Nucleo Operativo Sistema Informativo Geografico, a partire dalle osservazioni Radar del satellite europeo Sentinel-1, effettuate in concomitanza dell'evento alluvionale che ha interessato il Piemonte il 3 ottobre 2020. L'immagine è il risultato della fusione di due acquisizioni Radar relative a due momenti diversi: una prima acquisizione di archivio, precedente all'evento alluvionale, ed una seconda acquisizione sin-evento o appena successiva a questo, detta di crisi. Il prodotto finale è un'immagine composita a colori in cui il nero indica corpi idrici permanenti, il rosso a ridosso delle aste fluviali individua le aree sommerse dall'acqua durante l'evento alluvionale, mentre le tonalità di grigio interessano le porzioni di territorio sostanzialmente immutate tra le due acquisizioni e i toni di ciano particolari condizioni di copertura del suolo non correlate all'evento. Interessante notare che le immagini di crisi acquisite durante l'evento restituiscono la situazione al suolo quando la copertura nuvolosa non avrebbe consentito riprese nelle bande del visibile. I satelliti delle costellazioni Sentinel sono sono stati realizzati nell'ambito del programma europeo Copernicus . Il servizio è disponibile in modalità interoperabile OGC WMTS al seguente indirizzo: https://webgis.arpa",
+   "tags": [
+    "2020",
+    "Piemonte",
+    "_OGC-WMS",
+    "_OGC-WMTS",
+    "_rischi_naturali",
+    "_topografia_dati_di_base",
+    "alluvione"
+   ],
+   "topics": [
+    "Ambiente"
+   ],
+   "constraints": [
+    "CC BY 4.0"
+   ],
+   "resourceFormatUrls": [
+    "ESRI:REST|https://webgis.arpa.piemonte.it/ags/rest/services/topografia_dati_di_base/alluvione_20201003_S1_RGB/ImageServer",
+    "OGC:WMS|https://webgis.arpa.piemonte.it/ags/services/topografia_dati_di_base/alluvione_20201003_S1_RGB/ImageServer/WMSServer",
+    "OGC:WMTS|https://webgis.arpa.piemonte.it/ags/rest/services/topografia_dati_di_base/alluvione_20201003_S1_RGB/ImageServer/WMTS"
+   ],
+   "owner": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
+   "organization": "Arpa Piemonte",
+   "updateRate": "",
+   "metadataModified": "",
+   "dataModified": "",
+   "sourceFormatDialect": "GEOPORTALE_ARPA_APP",
+   "sourceUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=1e99e39101e94c83b248d44943c674ec",
+   "portalUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=1e99e39101e94c83b248d44943c674ec"
+  },
+  {
+   "id": "geoportale_arpa_app_14e4576c66c44e03a1e5929dbd248c4b",
+   "title": "Immagine radar multitemporale alluvione 2021/10/04",
+   "description": "Immagine radar multitemporale Sentinel 1 relativa all'evento alluvionale del 4 ottobre 2021. Contains modified Copernicus Sentinel data (2021) La mappa presenta le immagini elaborate da Arpa Piemonte, Nucleo Operativo Sistema Informativo Geografico, a partire dalle osservazioni Radar del satellite europeo Sentinel-1, effettuate in concomitanza dell'evento alluvionale che ha interessato il Piemonte il 4 ottobre 2021. L'immagine è il risultato della fusione di due acquisizioni Radar relative a due momenti diversi: una prima acquisizione di archivio, precedente all'evento alluvionale, ed una seconda acquisizione sin-evento o appena successiva a questo, detta di crisi. Il prodotto finale è un'immagine composita a colori in cui il nero indica corpi idrici permanenti, il rosso a ridosso delle aste fluviali individua le aree sommerse dall'acqua durante l'evento alluvionale, mentre le tonalità di grigio interessano le porzioni di territorio sostanzialmente immutate tra le due acquisizioni e i toni di ciano particolari condizioni di copertura del suolo non correlate all'evento. Interessante notare che le immagini di crisi acquisite durante l'evento restituiscono la situazione al suolo quando la copertura nuvolosa non avrebbe consentito riprese nelle bande del visibile. I satelliti delle costellazioni Sentinel sono sono stati realizzati nell'ambito del programma europeo Copernicus . Il servizio è disponibile in modalità interoperabile OGC WMTS al seguente indirizzo: https://webgis.arpa",
+   "tags": [
+    "2021",
+    "Copernicus",
+    "Piemonte",
+    "Radar",
+    "Sentinel",
+    "_OGC-WMS",
+    "_OGC-WMTS",
+    "_rischi_naturali",
+    "_topografia_dati_di_base",
+    "alluvione"
+   ],
+   "topics": [
+    "Ambiente"
+   ],
+   "constraints": [
+    "CC BY 4.0"
+   ],
+   "resourceFormatUrls": [
+    "ESRI:REST|https://webgis.arpa.piemonte.it/ags/rest/services/topografia_dati_di_base/alluvione_20211004_S1_RGB/ImageServer",
+    "OGC:WMS|https://webgis.arpa.piemonte.it/ags/services/topografia_dati_di_base/alluvione_20211004_S1_RGB/ImageServer/WMSServer",
+    "OGC:WMTS|https://webgis.arpa.piemonte.it/ags/rest/services/topografia_dati_di_base/alluvione_20211004_S1_RGB/ImageServer/WMTS"
+   ],
+   "owner": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
+   "organization": "Arpa Piemonte",
+   "updateRate": "",
+   "metadataModified": "",
+   "dataModified": "",
+   "sourceFormatDialect": "GEOPORTALE_ARPA_APP",
+   "sourceUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=14e4576c66c44e03a1e5929dbd248c4b",
+   "portalUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=14e4576c66c44e03a1e5929dbd248c4b"
+  },
+  {
+   "id": "geoportale_arpa_app_f83a8be4035f485bb541591db2e2b364",
+   "title": "Incendi attivi MODIS",
+   "description": "Localizzazione degli incendi attivi nelle ultime 24 e 48 ore in Europa e Nord Africa Il servizio mostra le localizzazioni degli incendi attivi delle ultime 24 e 48 ore individuate dal sensore MODIS. Le localizzazioni vengono processate dal sistema LANCE usando il prodotto standard MODIS MOD14/MYD14 Fire and Thermal Anomalies. Ciascun incendio attivo rappresenta il centro di un pixel di 1 km di lato contrassegnato dall'algoritmo come contentente uno o più incendi. Per la descrizione completa si rimanda alla scheda metadati",
+   "tags": [
+    "Europa",
+    "Europe",
+    "MODIS",
+    "_OGC-WFS",
+    "_OGC-WMS",
+    "_rischi_naturali",
+    "fires",
+    "incendi"
+   ],
+   "topics": [
+    "Ambiente"
+   ],
+   "constraints": [
+    "CC BY 4.0"
+   ],
+   "resourceFormatUrls": [
+    "ESRI:REST|https://webgis.arpa.piemonte.it/ags/rest/services/rischi_naturali/incendi_modis_fires/FeatureServer",
+    "ESRI:REST|https://webgis.arpa.piemonte.it/ags/rest/services/rischi_naturali/incendi_modis_fires/MapServer",
+    "OGC:WFS|https://webgis.arpa.piemonte.it/ags/services/rischi_naturali/incendi_modis_fires/MapServer/WFSServer",
+    "OGC:WMS|https://webgis.arpa.piemonte.it/ags/services/rischi_naturali/incendi_modis_fires/MapServer/WMSServer"
+   ],
+   "owner": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
+   "organization": "Arpa Piemonte",
+   "updateRate": "",
+   "metadataModified": "",
+   "dataModified": "",
+   "sourceFormatDialect": "GEOPORTALE_ARPA_APP",
+   "sourceUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=f83a8be4035f485bb541591db2e2b364",
+   "portalUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=f83a8be4035f485bb541591db2e2b364"
+  },
+  {
+   "id": "geoportale_arpa_app_aa0987dcdee64eee95615164702e90d7",
+   "title": "Mappe di suscettibilita per fenomeni di versante",
+   "description": "Mappe di suscettibilità per fenomeni di versante Il servizio rende disponibile le mappe di suscettibilità per tre tipologie di fenomeni di versante in Piemonte: le frane superficiali diffuse, le colate detritiche e i fenomeni di crollo. Per la descrizione completa si rimanda alla scheda metadati .",
+   "tags": [
+    "_rischi_naturali"
+   ],
+   "topics": [
+    "Ambiente"
+   ],
+   "constraints": [
+    "CC BY 4.0"
+   ],
+   "resourceFormatUrls": [
+    "ESRI:REST|https://webgis.arpa.piemonte.it/server/rest/services/rischi_naturali/suscettibilita_fenomeni_versante/MapServer",
+    "OGC:WMS|https://webgis.arpa.piemonte.it/server/services/rischi_naturali/suscettibilita_fenomeni_versante/MapServer/WMSServer"
+   ],
+   "owner": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
+   "organization": "Arpa Piemonte",
+   "updateRate": "",
+   "metadataModified": "",
+   "dataModified": "",
+   "sourceFormatDialect": "GEOPORTALE_ARPA_APP",
+   "sourceUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=aa0987dcdee64eee95615164702e90d7",
+   "portalUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=aa0987dcdee64eee95615164702e90d7"
+  },
+  {
+   "id": "geoportale_arpa_app_62ddfe3a461a41138c1a78b0d04da2e3",
+   "title": "Monitoraggio qualità delle acque - Indicatori",
+   "description": "Indici di qualità delle acque superficiali e sotterranee, calcolati a partire dal 2009. Gli indici sono disponibili per la rete dei corpi idrici del Piemonte (fiumi, laghi e GWB) , per gli anni a partire dal 2009, per i trienni 2009-2011, 2012-2014, 2014-2016, 2017-2019 e per i sessenni 2009-2014 e 2014-2019. Gli indici sono calcolati annualmente Per la descrizione completa si rimanda all e seguenti schede metadati : - Monitoraggio della qualità delle acque sotterranee in Piemonte - Monitoraggio della qualità delle acque superficiali in Piemonte",
+   "tags": [
+    "3DGEO",
+    "GWB",
+    "Indici storici",
+    "_acqua",
+    "acque sotterranee",
+    "acque superficiali",
+    "corpi idrici",
+    "fiumi",
+    "laghi"
+   ],
+   "topics": [
+    "Ambiente"
+   ],
+   "constraints": [
+    "Il presente geoservizio è condiviso sulla base della Licenza CCBY 2.5 Italia (vedi licenza)Attribuzione: Arpa Piemonte - Geoportale"
+   ],
+   "resourceFormatUrls": [
+    "ESRI:REST|https://webgis.arpa.piemonte.it/ags/rest/services/acqua/Acqua_indicatori/MapServer",
+    "OGC:WMS|https://webgis.arpa.piemonte.it/ags/services/acqua/Acqua_indicatori/MapServer/WMSServer"
+   ],
+   "owner": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
+   "organization": "Arpa Piemonte",
+   "updateRate": "",
+   "metadataModified": "",
+   "dataModified": "",
+   "sourceFormatDialect": "GEOPORTALE_ARPA_APP",
+   "sourceUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=62ddfe3a461a41138c1a78b0d04da2e3",
+   "portalUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=62ddfe3a461a41138c1a78b0d04da2e3"
+  },
+  {
+   "id": "geoportale_arpa_app_f4b2022e56d049efb1232725a54d607e",
+   "title": "NUMERAZIONE CIVICA - Comune Torino",
+   "description": "Dataset relativo alla numerazione civica di Torino realizzato e gestito da Comune di Torino, ente tirolare del dato. Mappa della numerazione civica di Torino realizzata a partire dal dataset &quot;DATI DI BASE- CARTA DI SINTESI - NUMERAZIONE CIVICA&quot; di titolarità del Comune di Torino reperito sul Geoportale del Comune di Torino&quot;. La mappa qui riportata è realizazta attraverso un semplice collegamento al servizio/dataset originale realizzato e gestito dall'ENTE titolare del dato , al quale si rimanda per tutti i riferimenti, vincoli d'uso e specifiche di utilizzo. Per informazioni si rimanda alla scheda metadati del dataset ufficiale",
+   "tags": [
+    "_topografia_dati_di_base"
+   ],
+   "topics": [],
+   "constraints": [
+    "La mappa qui riportata è realizzata attraverso un semplice collegamento al servizio/dataset originale realizzato e gestito dall'ENTE titolare del dato , al quale si rimanda per tutti i riferimenti, vi"
+   ],
+   "resourceFormatUrls": [
+    "ESRI:REST|https://webgis.arpa.piemonte.it/ags/rest/services/Hosted/(Comune_Torino)_NUMERAZIONE_CIVICA/FeatureServer"
+   ],
+   "owner": "Comune di Torino",
+   "organization": "Arpa Piemonte",
+   "updateRate": "",
+   "metadataModified": "",
+   "dataModified": "",
+   "sourceFormatDialect": "GEOPORTALE_ARPA_APP",
+   "sourceUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=f4b2022e56d049efb1232725a54d607e",
+   "portalUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=f4b2022e56d049efb1232725a54d607e"
+  },
+  {
+   "id": "geoportale_arpa_app_31bc1a93138b43449ef5979d57f90f45",
+   "title": "Ortofoto 2000 CGR Piemonte",
+   "description": "Ortofoto 2000 CGR Terraitaly Piemonte Ortofoto digitali a colori denominate TerraItaly it2000 - © Compagnia Generale Ripreseaeree relative alle riprese aeree effettuate su tutto il territorio nazionale. Si tratta nello specifico delle ortofoto digitali relative al territorio regionale, prodotte nel periodo 1998 - 1999 alla scala nominale 1:10.000, con risoluzione al terreno 1 m. Qualsiasi elaborato cartografico realizzato a partire da tale servizio dovrà citare la seguente dicitura: TerraItaly it2000 - © Compagnia Generale Ripreseaeree (ora Blom CGR S.p.a. (Compagnia Generale Ripereseaeree)). Per la descrizione completa si rimanda alla scheda metadati . Il servizio è disponibile in modalità OGC - WMTS al seguente indirizzo: http s ://webgis.arpa.piemonte.it/ags/rest/services/topografia_dati_di_base/Ortofoto_2000_CGR_Piemonte/MapServer/WMTS/1.0.0/WMTSCapabilities.xml",
+   "tags": [
+    "2000",
+    "CGR",
+    "Ortofoto",
+    "Piemonte",
+    "_OGC-WMTS",
+    "_topografia_dati_di_base"
+   ],
+   "topics": [],
+   "constraints": [
+    "CC BY 4.0"
+   ],
+   "resourceFormatUrls": [
+    "OGC:WMTS|https://webgis.arpa.piemonte.it/ags/rest/services/topografia_dati_di_base/Ortofoto_2000_CGR_Piemonte/MapServer/WMTS"
+   ],
+   "owner": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
+   "organization": "Arpa Piemonte",
+   "updateRate": "",
+   "metadataModified": "",
+   "dataModified": "",
+   "sourceFormatDialect": "GEOPORTALE_ARPA_APP",
+   "sourceUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=31bc1a93138b43449ef5979d57f90f45",
+   "portalUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=31bc1a93138b43449ef5979d57f90f45"
+  },
+  {
+   "id": "geoportale_arpa_app_ed8cd931f7a24590ac23a3c47547932b",
+   "title": "Ortofoto 2007 CGR Piemonte",
+   "description": "Ortofoto 2007 CGR Piemonte Ortofoto digitali a colori denominate TerraItaly it2000 - aggiornamento 2007 - © Compagnia Generale Ripreseaeree relative alle riprese aeree effettuate su tutto il territorio nazionale. Si tratta nello specifico delle ortofoto digitali relative al territorio regionale, prodotte nell'Estate del 2007 alla scala nominale 1:10.000, con risoluzione al terreno 0.5 m. Qualsiasi elaborato cartografico realizzato a partire da tale servizio dovrà citare la seguente dicitura: TerraItaly it2000 - © Compagnia Generale Ripreseaeree (ora Blom CGR S.p.a. (Compagnia Generale Ripereseaeree)). Il servizio è disponibile in modalità OGC - WMTS al seguente indirizzo: https://webgis.arpa.piemonte.it/ags/rest/services/topografia_dati_di_base/Ortofoto_2007_CGR_Piemonte/MapServer/WMTS/1.0.0/WMTSCapabilities.xml Per la descrizione completa si rimanda alla scheda metadati .",
+   "tags": [
+    "2007",
+    "CGR",
+    "Ortofoto",
+    "Piemonte",
+    "_OGC-WMTS",
+    "_topografia_dati_di_base"
+   ],
+   "topics": [],
+   "constraints": [
+    "CC BY 4.0"
+   ],
+   "resourceFormatUrls": [
+    "OGC:WMTS|https://webgis.arpa.piemonte.it/ags/rest/services/topografia_dati_di_base/Ortofoto_2007_CGR_Piemonte/MapServer/WMTS"
+   ],
+   "owner": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
+   "organization": "Arpa Piemonte",
+   "updateRate": "",
+   "metadataModified": "",
+   "dataModified": "",
+   "sourceFormatDialect": "GEOPORTALE_ARPA_APP",
+   "sourceUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=ed8cd931f7a24590ac23a3c47547932b",
+   "portalUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=ed8cd931f7a24590ac23a3c47547932b"
+  },
+  {
+   "id": "geoportale_arpa_app_bac673ef76004739a97948c3b3786147",
+   "title": "Ortofoto 2010 ICE Piemonte",
+   "description": "Ortofoto 2010 ICE Piemonte Il presente servizio di mappa è stato realizzato da Arpa Piemonte - Sistema Informativo Ambientale Geografico a partire dalle ortimmagini del dataset originale: Ripresa aerea ICE 2009-2011 Ortoimmagini RGB di proprietà di Regione Piemonte - DB0830 - Infrastruttura geografica, strumenti e tecnologie per il governo del territorio. Il servizio è disponibile in modalità OGC-WMTS al seguente indirizzo: http://webgis.arpa.piemonte.it/ags/rest/services/topografia_dati_di_base/Ortofoto_2010_ICE_Piemonte/MapServer/WMTS/1.0.0/WMTSCapabilities.xml Il dato originale è di proprietà di Regione Piemonte: Ripresa aerea ICE 2009-2011 Ortoimmagini RGB Regione Piemonte - DB0830 - Infrastruttura geografica, strumenti e tecnologie per il governo del territorio. Per qualsiasi elaborato si dovrà citare come fonte e copyright per le ortofoto di proprietà Regione Piemonte la seguente dicitura: Ortofoto Regione Piemonte - Ripresa aerea ICE 2009 - 2011 - © Regione Piemonte - DB0830 - Infrastruttura geografica, strumenti e tecnologie per il governo del territorio. La duplicazione del dato e la cessione diretta ad enti terzi non sono consentite. Per i vincoli e le norme d'uso del dato si rimanda alla relativa licenza e metadocumentazione origiaria , predisposta da Regione Piemonte. Per la descrizione completa si rimanda alla scheda metadati .",
+   "tags": [
+    "2010",
+    "ICE",
+    "Ortofoto",
+    "Piemonte",
+    "_OGC-WMTS",
+    "_topografia_dati_di_base"
+   ],
+   "topics": [],
+   "constraints": [
+    "CC BY 4.0"
+   ],
+   "resourceFormatUrls": [
+    "OGC:WMTS|http://webgis.arpa.piemonte.it/ags/rest/services/topografia_dati_di_base/Ortofoto_2010_ICE_Piemonte/MapServer/WMTS"
+   ],
+   "owner": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
+   "organization": "Arpa Piemonte",
+   "updateRate": "",
+   "metadataModified": "",
+   "dataModified": "",
+   "sourceFormatDialect": "GEOPORTALE_ARPA_APP",
+   "sourceUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=bac673ef76004739a97948c3b3786147",
+   "portalUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=bac673ef76004739a97948c3b3786147"
+  },
+  {
+   "id": "geoportale_arpa_app_709bf4f069b74f8aa0997fedbb3d5f87",
+   "title": "Ortofoto 2015 AGEA Piemonte",
+   "description": "Ortofoto 2015 AGEA Piemonte Ortofoto digitali, con pixel di 20 centimetri, acquisite dall'Agenzia per l'Erogazioni in Agricoltura mediante l'impiego di camera digitale. La ripresa aerea, è stata effettuata nel periodo compreso tra il 2013 e il 2015 dall'Agenzia per le Erogazioni in Agricoltura. Il servizio è disponibile in modalità OGC - WMTS al seguente indirizzo: https://webgis.arpa.piemonte.it/ags/rest/services/topografia_dati_di_base/Ortofoto_2015_AGEA_Piemonte/MapServer/WMTS/1.0.0/WMTSCapabilities.xml Il dato originale è di proprietà di AGEA - Agenzia per le Erogazioni in Agricoltura. Per qualsiasi elaborato si dovrà citare come fonte e copyright per le ortofoto di proprietà AGEA la seguente dicitura: Ortofoto AGEA [citare anno di riferimento] © Agenzia per le Erogazioni in Agricoltura. La duplicazione del dato e la cessione diretta ad enti terzi non sono consentite. Per la descrizione completa si rimanda alla scheda dei metadati .",
+   "tags": [
+    "2015",
+    "AGEA",
+    "Ortofoto",
+    "Piemonte",
+    "_OGC-WMTS",
+    "_topografia_dati_di_base"
+   ],
+   "topics": [],
+   "constraints": [
+    "CC BY 4.0"
+   ],
+   "resourceFormatUrls": [
+    "OGC:WMTS|https://webgis.arpa.piemonte.it/ags/rest/services/topografia_dati_di_base/Ortofoto_2015_AGEA_Piemonte/MapServer/WMTS"
+   ],
+   "owner": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
+   "organization": "Arpa Piemonte",
+   "updateRate": "",
+   "metadataModified": "",
+   "dataModified": "",
+   "sourceFormatDialect": "GEOPORTALE_ARPA_APP",
+   "sourceUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=709bf4f069b74f8aa0997fedbb3d5f87",
+   "portalUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=709bf4f069b74f8aa0997fedbb3d5f87"
+  },
+  {
+   "id": "geoportale_arpa_app_a03cb6dbd2984aeb813d6efdff87302c",
+   "title": "Precipitazioni e portate - serie storica dal 2005",
+   "description": "Dati di precipitazione e portate registrate da alcune stazioni idrometriche della rete meteoidrografica di Arpa Piemonte dal 2006 in poi. Le mappe rappresentano la portata media annua e i dati di pioggia media annua. Per la descrizione completa si rimanda alla scheda metadati",
+   "tags": [
+    "Pioggia",
+    "Pluviometria",
+    "Pluviometrico",
+    "Scostamento",
+    "_meteorologia_clima"
+   ],
+   "topics": [
+    "Ambiente"
+   ],
+   "constraints": [
+    "CC BY 4.0"
+   ],
+   "resourceFormatUrls": [
+    "ESRI:REST|https://webgis.arpa.piemonte.it/server/rest/services/meteorologia_clima/Precipitazioni_portate/MapServer",
+    "OGC:WMS|https://webgis.arpa.piemonte.it/server/services/meteorologia_clima/Precipitazioni_portate/MapServer/WMSServer"
+   ],
+   "owner": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
+   "organization": "Arpa Piemonte",
+   "updateRate": "",
+   "metadataModified": "",
+   "dataModified": "",
+   "sourceFormatDialect": "GEOPORTALE_ARPA_APP",
+   "sourceUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=a03cb6dbd2984aeb813d6efdff87302c",
+   "portalUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=a03cb6dbd2984aeb813d6efdff87302c"
+  },
+  {
+   "id": "geoportale_arpa_app_8a016fb0c38b408ea6e63a631a19012f",
+   "title": "SIVA - Sistema Informativo Valanghe - CATASTO",
+   "description": "File zip in formato geopackage degli eventi valanghivi significativi segnalati a partire dal 2018 che costituiscono la struttura iniziale del catasto valanghe della regione Piemonte File zip in formato geopackage degli eventi valanghivi significativi segnalati a partire dal 2018 che costituiscono la struttura iniziale del catasto valanghe della regione Piemonte. SIVA-Catasto è un nuovo servizio che raccoglie tutti gli eventi valanghivi significativi, valanghe di dimensioni da grandi ad estreme del territorio montano piemontese che vengono segnalate all’ufficio nivologico di Arpa Piemonte, corredate di documentazione fotografica e di descrizione sintetica su dinamica, tempistica e danni associati. Viene rappresentato il primo livello informativo che corrisponde alla segnalazione puntuale. Il servizio non riporta il perimetro delle valanghe ma solo i punti di dove si sono verificate. Essi sono localizzati nel baricentro dei poligoni della Cartografia Valanghe s.l. (CLPV/CSV) che riporta i siti valanghivi massimi noti, le valanghe estreme o quanto meno quelle note alla data di redazione della carta. Il SIVA-Catasto è fruibile anche attraverso la web app &quot;il Portale delle valanghe in Piemonte&quot; . Utilizza i poligoni del SIVA-Cartografia, che evidenzia in base alla data di distacco della valanga osservata a cui sono associati una descrizione, fotografie ed eventualmente il MOD7AINEVA. I limiti del poligono potrebbero non corrispondere alla valanga realmente osservata, di ",
+   "tags": [
+    "MOD7AINEVA",
+    "SIVA",
+    "Sistema_ Informativo_ Valanghe",
+    "_rischi_naturali",
+    "danni da valanghe",
+    "opere_di_difesa",
+    "rischi_naturali",
+    "valanga",
+    "valanghe"
+   ],
+   "topics": [
+    "Ambiente"
+   ],
+   "constraints": [
+    "CC BY 4.0"
+   ],
+   "resourceFormatUrls": [
+    "WWW:DOWNLOAD|https://webgis.arpa.piemonte.it/w-metadoc/Download/valanghe/catastovalanghe.zip",
+    "ESRI:REST|https://webgis.arpa.piemonte.it/server/rest/services/rischi_naturali/SIVA_catasto/FeatureServer",
+    "OGC:WMS|https://webgis.arpa.piemonte.it/server/services/rischi_naturali/SIVA_catasto/MapServer/WMSServer",
+    "ESRI:REST|https://webgis.arpa.piemonte.it/server/rest/services/rischi_naturali/SIVA_catasto/MapServer"
+   ],
+   "owner": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
+   "organization": "Arpa Piemonte",
+   "updateRate": "",
+   "metadataModified": "",
+   "dataModified": "",
+   "sourceFormatDialect": "GEOPORTALE_ARPA_APP",
+   "sourceUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=8a016fb0c38b408ea6e63a631a19012f",
+   "portalUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=8a016fb0c38b408ea6e63a631a19012f"
+  },
+  {
+   "id": "geoportale_arpa_app_26b501cc47334728b79f82c545f3a831",
+   "title": "Sedi Arpa Piemonte",
+   "description": "Ubicazione delle sedi territoriali di Arpa e suddivisione dei comuni per dipartimento di competenza. Ubicazione delle sedi territoriali di Arpa e suddivisione dei comuni per dipartimento di competenza. Per la descrizione completa si rimanda alla scheda metadati",
+   "tags": [
+    "Dipartimenti",
+    "Dipartimento",
+    "Sede territoriale Arpa",
+    "Sedi territoriali",
+    "_topografia_dati_di_base",
+    "comune",
+    "comuni",
+    "confine amministrativo"
+   ],
+   "topics": [],
+   "constraints": [
+    "CC BY 4.0"
+   ],
+   "resourceFormatUrls": [
+    "ESRI:REST|https://webgis.arpa.piemonte.it/server/rest/services/topografia_dati_di_base/sedi_arpa/MapServer"
+   ],
+   "owner": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
+   "organization": "Arpa Piemonte",
+   "updateRate": "",
+   "metadataModified": "",
+   "dataModified": "",
+   "sourceFormatDialect": "GEOPORTALE_ARPA_APP",
+   "sourceUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=26b501cc47334728b79f82c545f3a831",
+   "portalUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=26b501cc47334728b79f82c545f3a831"
+  },
+  {
+   "id": "geoportale_arpa_app_f67538ba50e0454cae77ef8febf4b5eb",
+   "title": "Topografica Base Multiscala",
+   "description": "Topografica Base Multiscala La Base Topografica Multiscala Transfrontaliera - 2015 rappresenta l'aggiornamento e la naturale evoluzione della base realizzata da Arpa Piemonte nell'ambito dei progetti transfrontalieri RISKNAT e RiskNET nel periodo 2009-2014, al fine di disporre di una rappresentazione cartografica comune ed omogenea del territorio relativo all'area di cooperazione (Italia-Francia-Svizzera). La base dati ed il relativo map service multi scalare è stato realizzato da Arpa Piemonte a partire dai dati messi a disposizione dai singoli partner : Regione Piemonte, Regione Liguria, Regione Valle d'Aosta, Canton du Valais, Dreal e Region PACA e Dreal e Region Rhone Alpes. La versione 2015 della base topografica introduce nuove vestizioni cartografiche e numerosi aggiornamenti sui diversi livelli informativi. I principali livelli aggiunti o comunque integrati sono di seguito riportati con la relativa fonte dati originaria (se non specificato l'aggiornamento è relativo alla sola area piemontese): Toponimi. Fonte: Banca Dati Località, aggiornamento 2015 (area cooperazione transfrontaliera Italia-Francia-Svizzera), Arpa Piemonte Idrografia: Fonte: Grafo Idrografia, Elementi lineari e areali. BDTRE aggiornamento 2015, Regione Piemonte Vegetazione: Aree boscate. Fonte Piano Paesaggistico Regionale (2015), Regione Piemonte, Aree verdi urbane . Fonte Aree Verdi e aree alberate, aggiornamento 2015, Comune di Torino Limiti Amministrativi: Limiti comunali, e regionali. Fonte: IST",
+   "tags": [
+    "Piemonte",
+    "Topografica",
+    "Transfrontaliera",
+    "_OGC-WMTS",
+    "_topografia_dati_di_base"
+   ],
+   "topics": [],
+   "constraints": [
+    "CC BY 4.0"
+   ],
+   "resourceFormatUrls": [
+    "OGC:WMTS|https://webgis.arpa.piemonte.it/ags/rest/services/topografia_dati_di_base/Topografica_Base_Multiscala/MapServer/WMTS"
+   ],
+   "owner": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
+   "organization": "Arpa Piemonte",
+   "updateRate": "",
+   "metadataModified": "",
+   "dataModified": "",
+   "sourceFormatDialect": "GEOPORTALE_ARPA_APP",
+   "sourceUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=f67538ba50e0454cae77ef8febf4b5eb",
+   "portalUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=f67538ba50e0454cae77ef8febf4b5eb"
+  },
+  {
+   "id": "geoportale_arpa_app_afbfd51792d54977ad1d36d428c3ad69",
+   "title": "Topografica Base Multiscala 2014",
+   "description": "Topografica Base Multiscala 2014 Base topografica multiscala realizzata nell'ambito del progetto Risknat al fine di disporre di una rappresentazione cartografica comune ed omogenea del territorio relativo all'area di cooperazione transfrontaliera (Italia-Francia-Svizzera). La necessità di disporre di tale base topografica è uno degli elementi cardine del progetto strategico Risknat e dello sviluppo del Geoportale Risknat. Per quanto concerne l'area di cooperazione, le difficoltà di condivisione ed integrazione delle cartografie topografiche regionali o nazionali prodotte a livello francese, italiano e svizzero rappresentano un fattore limitante significativo per i processi di studio e analisi dell'ambiente e del territorio a scala sovra-regionale e transfrontaliera. Nell'ambito delle attività di sviluppo del Geoportale Risknat, Arpa Piemonte (Sistema Informativo Geografico Ambientale) in collaborazione con Regione Piemonte, Regione Liguria, Regione Valle d'Aosta, Canton du Valais, Dreal e Region PACA e Dreal e Region Rhone Alpes ha avviato un progetto sperimentale volto a creare una prima base dati transfrontaliera a supporto della rappresentazione dei dati geotematici condivisi nel Geoportale. Attraverso l'integrazione di tutte le informazioni topografiche vettoriali e raster messe a disposizione dai partner è stata realizzata una prima versione di base cartografica comune inter-regionale e transfrontaliera, completamente fruibile on line come map service multiscalare (tiled",
+   "tags": [
+    "Piemonte",
+    "Topografica",
+    "Transfrontaliera",
+    "_OGC-WMTS",
+    "_topografia_dati_di_base"
+   ],
+   "topics": [],
+   "constraints": [
+    "CC BY 4.0"
+   ],
+   "resourceFormatUrls": [
+    "OGC:WMTS|https://webgis.arpa.piemonte.it/ags/rest/services/topografia_dati_di_base/Topografica_Base_Multiscala_2014/MapServer/WMTS"
+   ],
+   "owner": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
+   "organization": "Arpa Piemonte",
+   "updateRate": "",
+   "metadataModified": "",
+   "dataModified": "",
+   "sourceFormatDialect": "GEOPORTALE_ARPA_APP",
+   "sourceUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=afbfd51792d54977ad1d36d428c3ad69",
+   "portalUrl": "https://webgis.arpa.piemonte.it/agportal/home/item.html?id=afbfd51792d54977ad1d36d428c3ad69"
+  }
+ ]
+}
