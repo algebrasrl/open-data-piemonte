@@ -128,29 +128,51 @@
   }
 
   // ------------------------------------------------------------ catalogo
-  var state = { q: '', cats: new Set(), onlyMap: true, open: null, loading: new Set(), errors: {} };
+  var state = { q: '', cats: new Set(), onlyMap: true, open: null, loading: new Set(), errors: {}, h3res: 7 };
   var catalog = [];
 
-  function layerId(d, i) { return d.id + '#' + i; }
+  // id del dataset Kepler: "<dataset>#<layer>" per il GeoJSON, "<dataset>#<layer>@h3r<ris>" per la griglia H3
+  function layerId(d, i, res) { return d.id + '#' + i + (res ? '@h3r' + res : ''); }
 
-  function addLayer(d, i) {
-    var l = d.layers[i];
-    var id = layerId(d, i);
-    state.loading.add(id);
-    delete state.errors[id];
-    render();
-    fetch(l.file)
+  function fetchGeojson(l) {
+    return fetch(l.file)
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.arrayBuffer();
       })
-      .then(readJson)
+      .then(readJson);
+  }
+
+  function layerLabel(d, l) {
+    return d.layers.length > 1 ? d.titolo + ' – ' + l.nome : d.titolo;
+  }
+
+  // Carica un layer sulla mappa: GeoJSON originale (res assente) o aggregato
+  // su griglia H3 alla risoluzione res.
+  function addLayer(d, i, res) {
+    var l = d.layers[i];
+    var id = layerId(d, i, res);
+    state.loading.add(id);
+    delete state.errors[id];
+    render();
+    fetchGeojson(l)
       .then(function (geojson) {
+        if (res) {
+          var agg = H3Grid.aggregate(geojson, res);
+          var label = layerLabel(d, l) + ' – H3 ris. ' + res;
+          store.dispatch(KeplerGl.wrapTo(MAP_ID, KeplerGl.addDataToMap({
+            datasets: { info: { id: id, label: label }, data: agg.data },
+            options: { centerMap: true, keepExistingConfig: true },
+            config: H3Grid.layerConfig(id, label)
+          })));
+          if (agg.troncato) state.errors[id] = 'griglia troncata a ' + H3Grid.MAX_CELLE.toLocaleString('it-IT') +
+            ' celle: usa una risoluzione più bassa';
+          return;
+        }
         var data = KeplerGl.processGeojson(geojson);
         if (!data) throw new Error('GeoJSON non leggibile');
-        var label = d.layers.length > 1 ? d.titolo + ' – ' + l.nome : d.titolo;
         store.dispatch(KeplerGl.wrapTo(MAP_ID, KeplerGl.addDataToMap({
-          datasets: { info: { id: id, label: label }, data: data },
+          datasets: { info: { id: id, label: layerLabel(d, l) }, data: data },
           options: { centerMap: true, keepExistingConfig: true }
         })));
       })
@@ -169,8 +191,8 @@
     return JSON.parse(new TextDecoder().decode(buf));
   }
 
-  function removeLayer(d, i) {
-    store.dispatch(KeplerGl.wrapTo(MAP_ID, KeplerGl.removeDataset(layerId(d, i))));
+  function removeLayer(d, i, res) {
+    store.dispatch(KeplerGl.wrapTo(MAP_ID, KeplerGl.removeDataset(layerId(d, i, res))));
   }
 
   function matches(d) {
@@ -198,29 +220,55 @@
     return b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' kB';
   }
 
+  function errorText(id) {
+    return state.errors[id] ? el('span', { class: 'err', text: (id.indexOf('@h3') > 0 ? 'H3: ' : 'Errore: ') + state.errors[id] }) : null;
+  }
+
+  // Pulsante Aggiungi/Rimuovi per il GeoJSON (res null) o per la griglia H3.
+  function layerButton(d, i, res, loaded) {
+    var id = layerId(d, i, res);
+    var on = loaded.indexOf(id) >= 0;
+    var busy = state.loading.has(id);
+    var text = busy ? 'Carico…' : res ? (on ? 'Togli H3' : 'H3') : on ? 'Rimuovi' : 'Aggiungi';
+    var btn = el('button', {
+      class: 'btn' + (res ? ' h3' : '') + (on ? ' off' : ''),
+      text: text,
+      title: res ? 'Aggrega gli elementi sulla griglia esagonale H3 (risoluzione ' + res + ')' : '',
+      onclick: function (ev) { ev.stopPropagation(); if (busy) return; on ? removeLayer(d, i, res) : addLayer(d, i, res); }
+    });
+    if (busy) btn.disabled = true;
+    return btn;
+  }
+
+  function h3Picker() {
+    var sel = el('select', { class: 'h3res', title: 'Risoluzione della griglia H3' });
+    H3Grid.RISOLUZIONI.forEach(function (r) {
+      var o = el('option', { value: String(r[0]), text: 'ris. ' + r[0] + ' · lato ~' + r[1] });
+      if (r[0] === state.h3res) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.addEventListener('click', function (ev) { ev.stopPropagation(); });
+    sel.addEventListener('change', function (ev) { state.h3res = Number(ev.target.value); render(); });
+    return el('label', { class: 'h3pick' }, [el('span', { text: 'Griglia H3 di Uber: ' }), sel]);
+  }
+
   function detail(d, loaded) {
     var box = el('div', { class: 'detail' });
     box.appendChild(el('p', { class: 'meta', text: [d.titolare, d.licenza, d.aggiornamento].filter(Boolean).join(' · ') }));
     if (d.descrizione) box.appendChild(el('p', { class: 'desc', text: d.descrizione }));
     if (d.layers.length) {
+      box.appendChild(h3Picker());
       var ul = el('ul', { class: 'layers' });
       d.layers.forEach(function (l, i) {
-        var id = layerId(d, i);
-        var on = loaded.indexOf(id) >= 0;
-        var busy = state.loading.has(id);
-        var btn = el('button', {
-          class: on ? 'btn off' : 'btn',
-          text: busy ? 'Carico…' : on ? 'Rimuovi' : 'Aggiungi',
-          onclick: function (ev) { ev.stopPropagation(); if (busy) return; on ? removeLayer(d, i) : addLayer(d, i); }
-        });
-        if (busy) btn.disabled = true;
         var info = l.features.toLocaleString('it-IT') + (l.features === 1 ? ' elemento · ' : ' elementi · ') + fmtBytes(l.bytes) +
           (l.nota ? ' · ' + l.nota : '');
+        var res = state.h3res;
         ul.appendChild(el('li', null, [
-          btn,
+          el('div', { class: 'btns' }, [layerButton(d, i, null, loaded), layerButton(d, i, res, loaded)]),
           el('span', { class: 'lname', text: l.nome }),
           el('span', { class: 'linfo', text: info }),
-          state.errors[id] ? el('span', { class: 'err', text: 'Errore: ' + state.errors[id] }) : null
+          errorText(layerId(d, i)),
+          errorText(layerId(d, i, res))
         ]));
       });
       box.appendChild(ul);
@@ -257,7 +305,7 @@
       (loaded.length ? ' · ' + loaded.length + ' layer sulla mappa' : '');
     var frag = document.createDocumentFragment();
     shown.forEach(function (d) {
-      var nOn = d.layers.filter(function (l, i) { return loaded.indexOf(layerId(d, i)) >= 0; }).length;
+      var nOn = loaded.filter(function (id) { return id.indexOf(d.id + '#') === 0; }).length;
       var isOpen = state.open === d.id;
       var li = el('li', { class: 'item' + (isOpen ? ' open' : '') + (nOn ? ' active' : '') });
       var head = el('div', { class: 'head', onclick: function () { state.open = isOpen ? null : d.id; render(); } }, [

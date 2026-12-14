@@ -98,6 +98,19 @@ prima convertiti:
 - `scripts/build_portal.py` assembla il sito in `portal/dist/`, con Kepler.gl 3.2.6
   e React 18 presi dal registro npm (build UMD, nessun bundler).
 
+### Griglia H3
+
+Accanto ad "Aggiungi", ogni layer ha il pulsante **H3**: aggrega gli elementi sulla
+griglia esagonale [H3 di Uber](https://h3geo.org) (libreria `h3-js` 4.5.0) alla
+risoluzione scelta nel menu (da 5, lato ~10 km, a 10, lato ~76 m; predefinita 7) e la
+aggiunge alla mappa come layer H3 di Kepler.gl, colorato per numero di elementi.
+Il calcolo avviene nel browser (`portal/site/h3grid.js`), quindi non aumenta i dati
+pubblicati. Ogni cella ha le colonne `h3` (indice), `conteggio` e `media_<campo>` per
+i campi numerici. I punti vanno nella cella che li contiene, le linee nelle celle che
+attraversano, i poligoni nelle celle con il centro all'interno (o in quella del
+baricentro se il poligono è più piccolo di una cella). Oltre 200.000 celle la griglia
+viene troncata: in quel caso conviene una risoluzione più bassa.
+
 I dataset pubblicati solo come WMS (immagini), raster o tabelle senza coordinate
 restano nell'elenco con i loro link, ma non si possono aggiungere alla mappa.
 
