@@ -157,7 +157,7 @@
     return { data: KeplerGl.processGeojson(fc), celle: cells.length };
   }
 
-  // Layer di soli contorni (larghezza in pixel), senza riempimento.
+  // Layer di contorni (larghezza in pixel) con riempimento trasparente.
   function emptyLayerConfig(dataId, label) {
     return {
       version: 'v1',
@@ -172,8 +172,10 @@
               columns: { geojson: '_geojson' },
               isVisible: true,
               color: [255, 203, 5],
-              visConfig: { opacity: 0.8, strokeOpacity: 0.8, thickness: 0.6, strokeColor: [255, 203, 5],
-                filled: false, stroked: true, enable3d: false }
+              // riempimento trasparente (opacità 0, ma la cella resta selezionabile): serve perché il tooltip con l'indice
+              // compaia passando sopra tutta la cella, non solo sui bordi
+              visConfig: { opacity: 0, strokeOpacity: 0.8, thickness: 0.6, strokeColor: [255, 203, 5],
+                filled: true, stroked: true, enable3d: false }
             },
             visualChannels: {}
           }]

@@ -113,7 +113,7 @@ viene troncata: in quel caso conviene una risoluzione più bassa.
 
 Sopra l'elenco, **Aggiungi griglia** crea invece una griglia H3 vuota sull'area
 visibile della mappa, alla risoluzione scelta: solo i contorni degli esagoni, con
-l'indice H3 esadecimale di ogni cella (colonna `h3`, visibile passando sopra una cella
+l'indice H3 esadecimale di ogni cella (colonna `h3`, visibile passando il cursore in un punto qualsiasi della cella
 e nella tabella dati di Kepler.gl). Si possono aggiungere più griglie a risoluzioni
 diverse; oltre 100.000 celle serve avvicinare la mappa o scendere di risoluzione.
 
