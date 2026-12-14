@@ -123,6 +123,9 @@
     React.createElement(ReactRedux.Provider, { store: store }, React.createElement(MapApp))
   );
 
+  // casella di ricerca indirizzi/luoghi sopra la mappa
+  Geocoder.mount(mapEl, { store: store, mapId: MAP_ID });
+
   function loadedIds() {
     var st = store.getState().keplerGl[MAP_ID];
     return st ? Object.keys(st.visState.datasets) : [];
