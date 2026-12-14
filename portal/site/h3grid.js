@@ -26,6 +26,17 @@
     return [r, km(h3.getHexagonEdgeLengthAvg(r, 'km'))];
   });
 
+  // Risoluzione automatica: la più fine con il lato dell'esagono di almeno PX_LATO pixel
+  // allo zoom dato (Web Mercator, tile da 512 px), tra 0 e 15.
+  var PX_LATO = 16;
+  function autoResolution(zoom, lat) {
+    var metriPerPx = 40075016.686 * Math.cos(lat * Math.PI / 180) / (512 * Math.pow(2, zoom));
+    for (var r = 15; r > 0; r--) {
+      if (h3.getHexagonEdgeLengthAvg(r, 'm') >= PX_LATO * metriPerPx) return r;
+    }
+    return 0;
+  }
+
   function ringCentroid(ring) {
     var x = 0, y = 0, n = ring.length > 1 ? ring.length - 1 : ring.length;
     for (var i = 0; i < n; i++) { x += ring[i][0]; y += ring[i][1]; }
@@ -210,5 +221,5 @@
     };
   }
 
-  window.H3Grid = { aggregate: aggregate, layerConfig: layerConfig, emptyGrid: emptyGrid, emptyLayerConfig: emptyLayerConfig, RISOLUZIONI: RISOLUZIONI, MAX_CELLE: MAX_CELLE };
+  window.H3Grid = { autoResolution: autoResolution, aggregate: aggregate, layerConfig: layerConfig, emptyGrid: emptyGrid, emptyLayerConfig: emptyLayerConfig, RISOLUZIONI: RISOLUZIONI, MAX_CELLE: MAX_CELLE };
 })();
