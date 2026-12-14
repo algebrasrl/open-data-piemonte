@@ -468,6 +468,7 @@ def catalog_entry(d: dict) -> dict:
         "titolo": d["titolo"],
         "categorie": d["categorie"],
         "titolare": d.get("titolare", ""),
+        "tag": [t for t in d.get("tag", []) if len(t) <= 40][:30],
         "fonte": d.get("fonte", ""),
         "licenza": d.get("licenza", ""),
         "aggiornamento": d.get("aggiornamento", ""),

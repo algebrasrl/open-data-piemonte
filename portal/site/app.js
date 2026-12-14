@@ -199,7 +199,7 @@
     if (state.onlyMap && d.stato !== 'mappa') return false;
     if (state.cats.size && !d.categorie.some(function (c) { return state.cats.has(c); })) return false;
     if (state.q) {
-      var hay = (d.titolo + ' ' + d.titolare + ' ' + d.descrizione).toLowerCase();
+      var hay = (d.titolo + ' ' + d.titolare + ' ' + d.descrizione + ' ' + (d.tag || []).join(' ')).toLowerCase();
       return state.q.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
     }
     return true;

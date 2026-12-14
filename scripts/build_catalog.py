@@ -67,6 +67,13 @@ def classify(ds: dict, rules: dict) -> list[str]:
     return cats
 
 
+def extra_tags(ds: dict, cfg: dict) -> list[str]:
+    """Tag aggiunti da config (tag_aggiuntivi), cercati in titolo, tag e descrizione."""
+    text = " ".join([ds.get("title", ""), ds.get("description") or ""] + (ds.get("tags") or []))
+    return [tag for tag, pats in cfg.get("tag_aggiuntivi", {}).items()
+            if any(re.search(p, text, re.I) for p in pats)]
+
+
 def split_resource(s: str) -> tuple[str, str]:
     fmt, _, url = s.partition("|")
     return fmt.strip(), url.strip()
@@ -116,7 +123,8 @@ def main() -> None:
     if args.save_raw:
         Path(args.save_raw).write_text(json.dumps(all_ds, ensure_ascii=False), encoding="utf-8")
 
-    rules = compile_rules(json.loads(CONFIG.read_text(encoding="utf-8")))
+    cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
+    rules = compile_rules(cfg)
     selected = []
     for ds in all_ds:
         cats = classify(ds, rules)
@@ -129,7 +137,7 @@ def main() -> None:
                 "organizzazione": ds.get("organization", ""),
                 "fonte": source_of(ds),
                 "temi": ds.get("topics") or [],
-                "tag": ds.get("tags") or [],
+                "tag": (ds.get("tags") or []) + [t for t in extra_tags(ds, cfg) if t not in (ds.get("tags") or [])],
                 "licenza": licence(ds),
                 "aggiornamento": ds.get("updateRate", ""),
                 "metadati_modificati": ds.get("metadataModified", ""),
