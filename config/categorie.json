@@ -167,6 +167,10 @@
         "ambiente di lavoro",
         "\\bASL\\b"
       ]
+    },
+    "confini_amministrativi": {
+      "titolo": "Confini amministrativi (comuni, province, regione)",
+      "_nota": "Nessuna regola: ci entrano solo i dataset che la indicano in 'categorie' (config/confini_istat.json)."
     }
   },
   "tag_aggiuntivi": {

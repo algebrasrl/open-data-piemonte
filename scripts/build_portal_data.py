@@ -302,6 +302,24 @@ def wfs_getfeature(url: str, typename: str, tmp: Path, max_bytes: int, max_featu
     raise last
 
 
+def apply_filter(gdf, filtro: dict):
+    """Tiene solo gli elementi con colonna == valore (confronto numerico se possibile)."""
+    import pandas as pd
+    for col, val in filtro.items():
+        match = {c.lower(): c for c in gdf.columns}.get(col.lower())
+        if match is None:
+            raise Skip(f"manca la colonna {col} per il filtro")
+        s = gdf[match]
+        if isinstance(val, (int, float)):
+            s = pd.to_numeric(s, errors="coerce")
+        else:
+            s = s.astype(str)
+        gdf = gdf[s == val]
+    if gdf.empty:
+        raise Skip(f"nessun elemento con {filtro}")
+    return gdf
+
+
 # --------------------------------------------------------- un dataset intero
 
 def process_dataset(d: dict, opts: dict) -> dict:
@@ -329,6 +347,8 @@ def process_dataset(d: dict, opts: dict) -> dict:
     attempts = [("download", u) for u in dict.fromkeys(downloads)] + \
                [("wfs", u) for u in dict.fromkeys(wfs)] + \
                [("csv", u) for u in dict.fromkeys(csvs)]
+    # opzioni per i file che coprono più del Piemonte (es. confini ISTAT di tutta Italia)
+    portale = d.get("portale") or {}
     log: list[dict] = []
     layers: list[dict] = []
     raster_only = False
@@ -362,6 +382,10 @@ def process_dataset(d: dict, opts: dict) -> dict:
                 if kind == "download":
                     files = extract_all(http_get(url, tmp, max_dl), tmp)
                     vec = [p for p in files if p.suffix.lower() in VECTOR_EXT]
+                    if portale.get("layer"):
+                        vec = [p for p in vec if re.search(portale["layer"], p.stem)]
+                        if not vec:
+                            raise Skip(f"nel download non c'è il file {portale['layer']}")
                     # i .json dentro una cartella shapefile sono spesso metadati: provali per ultimi
                     vec.sort(key=lambda p: (p.suffix.lower() == ".json", str(p)))
                     if not vec:
@@ -383,7 +407,9 @@ def process_dataset(d: dict, opts: dict) -> dict:
                                 if len(layers) >= max_layers:
                                     break
                                 try:
-                                    add_layer(name if name != p.stem else p.stem, gdf, kind, url)
+                                    if portale.get("filtro"):
+                                        gdf = apply_filter(gdf, portale["filtro"])
+                                    add_layer(portale.get("nome") or name, gdf, kind, url)
                                 except Skip as e:
                                     errors.append(f"{p.name}: {e}")
                         except Exception as e:  # file non leggibile

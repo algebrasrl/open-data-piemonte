@@ -1,11 +1,12 @@
 # Catalogo dataset ambientali – Regione Piemonte
 
-Generato il 2026-12-14 da [dati.piemonte.it](https://www.dati.piemonte.it) e dal [catalogo del Geoportale Piemonte](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search) con `scripts/build_catalog.py`. Selezionati 895 dataset su 2635 del catalogo regionale. Un dataset può comparire in più categorie. Non modificare a mano: rigenerarlo con lo script.
+Generato il 2026-12-14 da [dati.piemonte.it](https://www.dati.piemonte.it) e dal [catalogo del Geoportale Piemonte](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search) con `scripts/build_catalog.py`. Selezionati 900 dataset su 2642 del catalogo regionale. Un dataset può comparire in più categorie. Non modificare a mano: rigenerarlo con lo script.
 
 - [Inquinamento (aria, acqua, suolo, rumore, radiazioni)](#inquinamento) – 140 dataset
 - [Impianti produttivi e attività a impatto ambientale](#impianti-produttivi) – 77 dataset
 - [Uso, copertura e consumo del suolo](#uso-del-suolo) – 233 dataset
-- [Ambiente, natura e territorio](#ambiente) – 705 dataset
+- [Ambiente, natura e territorio](#ambiente) – 707 dataset
+- [Confini amministrativi (comuni, province, regione)](#confini-amministrativi) – 3 dataset
 
 <a id="inquinamento"></a>
 ## Inquinamento (aria, acqua, suolo, rumore, radiazioni)
@@ -486,6 +487,7 @@ Generato il 2026-12-14 da [dati.piemonte.it](https://www.dati.piemonte.it) e dal
 | [Arpa Piemonte - Bacini idrografici](https://www.dati.piemonte.it/#/catalogodetail/geoportale_arpa_csw_isotc211_geoportale_arpa_piemonte_arlpa_to:12.01.01-D_2011-06-21-11:30) | Agenzia Regionale per la Protezione dell'Ambiente del Piemonte | Geoportale ARPA Piemonte | WMS, WWW:DOWNLOAD, WWW:LINK | CC BY 4.0 | Non pianificato |
 | [Arpa Piemonte - Balneazione in Piemonte - bollettino (15 maggio-30 settembre)](https://www.dati.piemonte.it/#/catalogodetail/geoportale_arpa_csw_isotc211_geoportale_arpa_piemonte_arlpa_to:01.02.12-D_2011-06-21-16:23) | Agenzia Regionale per la Protezione dell'Ambiente del Piemonte | Geoportale ARPA Piemonte | WMS, WWW:DOWNLOAD, WWW:LINK | CC BY 4.0 | Settimanale |
 | [Arpa Piemonte - Banca Dati dei Processi Geologici (BDGeo100)](https://www.dati.piemonte.it/#/catalogodetail/geoportale_arpa_csw_isotc211_geoportale_arpa_piemonte_arlpa_to:07-03-01_bdg-D_2025-04-10:16:20) | Agenzia Regionale per la Protezione dell'Ambiente del Piemonte | Geoportale ARPA Piemonte | WMS, WWW:DOWNLOAD, WWW:LINK | CC BY 4.0 | Non pianificato |
+| [Arpa Piemonte - Banca dati località e nomi geografici](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/arlpa_to:11.01.06-D_2015-12-16-12:30) | Agenzia Regionale per la Protezione dell'Ambiente del Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | OGC:WMS, WWW:LINK | Nessuna Limitazione al Pubblico Accesso; | Continuo |
 | [Arpa Piemonte - Base dati transfrontaliera delle frane sullo spazio Alcotra (ADVITAM)](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/arlpa_to:07.04.04-D_2020-05-01-12:00) | Agenzia Regionale per la Protezione dell'Ambiente del Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | OGC:WMS, WWW:LINK | CC BY 4.0 | Quando necessario |
 | [Arpa Piemonte - BDGeo100 - Alveo tipi e portate](https://www.dati.piemonte.it/#/catalogodetail/geoportale_arpa_csw_isotc211_geoportale_arpa_piemonte_arlpa_to:07-03-01_atp-D_2013-10-21:16:00) | Agenzia Regionale per la Protezione dell'Ambiente del Piemonte | Geoportale ARPA Piemonte | WMS, WWW:DOWNLOAD, WWW:LINK | CC BY 4.0 | Non pianificato |
 | [Arpa Piemonte - BDGeo100 - Aree instabili](https://www.dati.piemonte.it/#/catalogodetail/geoportale_arpa_csw_isotc211_geoportale_arpa_piemonte_arlpa_to:07-04-01_ai-D_2013-11-20:09:30) | Agenzia Regionale per la Protezione dell'Ambiente del Piemonte | Geoportale ARPA Piemonte | WFS, WMS, WWW:DOWNLOAD, WWW:LINK | CC BY 4.0 | Non pianificato |
@@ -799,6 +801,7 @@ Generato il 2026-12-14 da [dati.piemonte.it](https://www.dati.piemonte.it) e dal
 | [Composizione reddito per fonte e aree PSR 14-22 (anno imposta 2023)](https://www.dati.piemonte.it/#/catalogodetail/ires_piemonte_ckan_ckan2_yucca_sdp_smartdatanet.it_ComposizioneRedditoPerFonteEAreePsr1422AnnoImposta2023_32650) | IRES Piemonte | Smart Data Platform (Yucca) | CSV, ODATA | CC BY 4.0 | Mai |
 | [Crescita cumulativa popolazione aree PSR Piemonte](https://www.dati.piemonte.it/#/catalogodetail/ires_piemonte_ckan_ckan2_yucca_sdp_smartdatanet.it_CrescitaCumulativaPopolazioneAreePsrPiemonte_32649) | IRES Piemonte | Smart Data Platform (Yucca) | CSV, ODATA | CC BY 4.0 | Mai |
 | [Reddito imponibile medio per aree PSR 2014 - 2022 A.I. 19-22](https://www.dati.piemonte.it/#/catalogodetail/ires_piemonte_ckan_ckan2_yucca_sdp_smartdatanet.it_RedditoImponibileMedioPerAreePsr20142022AI1922_29958) | IRES Piemonte | Smart Data Platform (Yucca) | CSV, ODATA | CC BY 4.0 | Irregolare |
+| [Provincia di Biella -  biopermeabilità](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/p_bi:a3015da3-50d6-49a8-accd-750f74ec0707) | Provincia di Biella | Geoportale Piemonte (non su dati.piemonte.it) | WWW:DOWNLOAD, WWW:LINK | CC BY 4.0 | Quando necessario |
 | [Provincia di Biella - alpeggi e tramuti](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/p_bi:193eb7f0-372f-4665-83ad-bdf6bfac1707) | Provincia di Biella | Geoportale Piemonte (non su dati.piemonte.it) | WWW:DOWNLOAD, WWW:LINK | CC BY 4.0 | Non pianificato |
 | [Provincia di Biella - articolazione territoriale](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/p_bi:445c3441-5230-4c01-8e12-8022b55fa506) | Provincia di Biella | Geoportale Piemonte (non su dati.piemonte.it) | WWW:DOWNLOAD, WWW:LINK | CC BY 4.0 | Quando necessario |
 | [Provincia di Biella - BDG Ambiti gestione idrologica](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/p_bi:3d82144b-45d0-4f12-a2c7-62c35301510e) | Provincia di Biella | Geoportale Piemonte (non su dati.piemonte.it) | WWW:DOWNLOAD, WWW:LINK | CC BY 4.0 | Quando necessario |
@@ -1185,3 +1188,12 @@ Generato il 2026-12-14 da [dati.piemonte.it](https://www.dati.piemonte.it) e dal
 | [Zonizzazione Qualità dell'Aria Vigente (DGR n. 24-903 del 30/12/2019)](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:165076ca-6692-4233-9b89-e08e7ba16ad7) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | OGC:WFS, OGC:WMS, WWW:LINK | CC BY 4.0 | Quando necessario |
 | [Zonizzazioni Qualità dell'Aria - Storiche](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:2960581e-9d30-4a8d-ac9a-d2dd009c883f) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | OGC:WFS, OGC:WMS, WWW:LINK | CC BY 4.0 | Quando necessario |
 | [ZSC/SIC - Zone Speciali di Conservazione / Siti di Importanza Comunitaria](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:b5cd9a2d-68a1-41a1-a1bc-ad6243308bc2) | Regione Piemonte | Geoportale Regione Piemonte | OGC:WMS, WWW:DOWNLOAD | CC BY 4.0 | Quando necessario |
+
+<a id="confini-amministrativi"></a>
+## Confini amministrativi (comuni, province, regione)
+
+| Dataset | Titolare | Fonte | Formati | Licenza | Aggiornamento |
+|---|---|---|---|---|---|
+| [Confine della Regione Piemonte (ISTAT, 1 gennaio 2026)](https://www.istat.it/it/archivio/222527) | ISTAT | ISTAT – Confini delle unità amministrative | WWW:LINK, ZIP | CC BY 4.0 | annuale |
+| [Confini dei comuni del Piemonte (ISTAT, 1 gennaio 2026)](https://www.istat.it/it/archivio/222527) | ISTAT | ISTAT – Confini delle unità amministrative | WWW:LINK, ZIP | CC BY 4.0 | annuale |
+| [Confini delle province e della Città metropolitana di Torino (ISTAT, 1 gennaio 2026)](https://www.istat.it/it/archivio/222527) | ISTAT | ISTAT – Confini delle unità amministrative | WWW:LINK, ZIP | CC BY 4.0 | annuale |
