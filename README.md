@@ -150,6 +150,24 @@ l'indice H3 esadecimale di ogni cella (colonna `h3`, visibile passando il cursor
 e nella tabella dati di Kepler.gl). Si possono aggiungere più griglie a risoluzioni
 diverse; oltre 100.000 celle serve avvicinare la mappa o scendere di risoluzione.
 
+### Ricerca di indirizzi e luoghi (geocoding)
+
+In alto a destra sulla mappa c'è una casella di ricerca: si scrive un indirizzo, un
+comune o un luogo, si preme **Invio** (o **Cerca**) e si sceglie tra i risultati. La
+mappa si sposta sul risultato e aggiunge il layer "Luogo cercato", con il punto e,
+per comuni, vie e aree, il contorno; la **×** lo toglie. Con "solo in Piemonte"
+(attivo di default) si cercano solo luoghi nel rettangolo del Piemonte, altrimenti in
+tutta Italia. Si possono scrivere anche coordinate in gradi decimali, latitudine prima
+(`45.0703, 7.6869` oppure `45,0703; 7,6869`): in quel caso non si interroga nessun servizio.
+
+La ricerca usa il servizio pubblico [Nominatim](https://nominatim.org) di
+OpenStreetMap (codice in `portal/site/geocoder.js`). Le sue
+[regole d'uso](https://operations.osmfoundation.org/policies/nominatim/) chiedono al
+massimo una richiesta al secondo e vietano la ricerca mentre si scrive: per questo la
+ricerca parte solo con Invio, le richieste sono distanziate di almeno 1,1 secondi e le
+risposte già avute restano in memoria. I risultati vengono da OpenStreetMap (ODbL),
+attribuzione indicata sotto l'elenco.
+
 I dataset pubblicati solo come WMS (immagini), raster o tabelle senza coordinate
 restano nell'elenco con i loro link, ma non si possono aggiungere alla mappa.
 
