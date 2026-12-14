@@ -148,6 +148,34 @@
     return d.layers.length > 1 ? d.titolo + ' – ' + l.nome : d.titolo;
   }
 
+  // Kepler.gl mostra nel tooltip solo i primi 5 campi, spesso codici (OBJECTID,
+  // COD_REG, ...). Qui si mettono prima i campi con il nome (comune, denominazione,
+  // ragione sociale, ...), poi gli altri, senza i campi tecnici, fino a TOOLTIP_MAX.
+  // L'utente può comunque cambiarli dal pannello "Interazioni" di Kepler.gl.
+  var TOOLTIP_MAX = 10;
+  var CAMPO_NOME = /(^|_)(nome|name|den|denom|denominazione|comune|provincia|regione|ragione|rag_?soc|ditta|impresa|azienda|stabilimento|impianto|titolo|toponimo|localita|indirizzo|sigla|tipo|descr\w*)($|_)/i;
+  var CAMPO_TECNICO = /^(objectid|fid|ogc_fid|gid|id|globalid|shape_(leng|length|area)|shape__(length|area)|st_(area|length)\w*|area|perimeter|perimetro)$/i;
+
+  function tooltipFields(names) {
+    names = names.filter(function (n) { return n !== '_geojson' && n !== 'geometry'; });
+    var nomi = names.filter(function (n) { return CAMPO_NOME.test(n); });
+    var altri = names.filter(function (n) { return !CAMPO_NOME.test(n) && !CAMPO_TECNICO.test(n); });
+    var tecnici = names.filter(function (n) { return !CAMPO_NOME.test(n) && CAMPO_TECNICO.test(n); });
+    return nomi.concat(altri, tecnici).slice(0, TOOLTIP_MAX);
+  }
+
+  function setTooltip(id, names) {
+    var st = store.getState().keplerGl[MAP_ID];
+    var tooltip = st && st.visState.interactionConfig.tooltip;
+    if (!tooltip) return;
+    var fields = {};
+    Object.keys(tooltip.config.fieldsToShow).forEach(function (k) { fields[k] = tooltip.config.fieldsToShow[k]; });
+    fields[id] = tooltipFields(names).map(function (n) { return { name: n, format: null }; });
+    var config = Object.assign({}, tooltip.config, { fieldsToShow: fields });
+    store.dispatch(KeplerGl.wrapTo(MAP_ID, KeplerGl.interactionConfigChange(
+      Object.assign({}, tooltip, { config: config }))));
+  }
+
   // Carica un layer sulla mappa: GeoJSON originale (res assente) o aggregato
   // su griglia H3 alla risoluzione res.
   function addLayer(d, i, res) {
@@ -176,6 +204,7 @@
           datasets: { info: { id: id, label: layerLabel(d, l) }, data: data },
           options: { centerMap: true, keepExistingConfig: true }
         })));
+        setTooltip(id, data.fields.map(function (f) { return f.name; }));
       })
       .catch(function (e) { state.errors[id] = String(e.message || e); })
       .finally(function () { state.loading.delete(id); render(); });
@@ -329,7 +358,7 @@
       if (why) box.appendChild(el('p', { class: 'why', text: why }));
     }
     var links = el('ul', { class: 'links' });
-    if (d.url_portale) links.appendChild(el('li', null, [el('a', { href: d.url_portale, target: '_blank', rel: 'noopener', text: d.url_portale.indexOf('geoportale.piemonte.it') >= 0 ? 'Scheda sul Geoportale Piemonte' : d.url_portale.indexOf('arpa.piemonte.it') >= 0 ? 'Scheda sul geoportale ARPA' : 'Scheda su dati.piemonte.it' })]));
+    if (d.url_portale) links.appendChild(el('li', null, [el('a', { href: d.url_portale, target: '_blank', rel: 'noopener', text: d.url_portale.indexOf('geoportale.piemonte.it') >= 0 ? 'Scheda sul Geoportale Piemonte' : d.url_portale.indexOf('arpa.piemonte.it') >= 0 ? 'Scheda sul geoportale ARPA' : d.url_portale.indexOf('istat.it') >= 0 ? 'Pagina ISTAT dei confini' : 'Scheda su dati.piemonte.it' })]));
     d.risorse.forEach(function (r) {
       links.appendChild(el('li', null, [
         el('span', { class: 'fmt', text: r.formato }),
