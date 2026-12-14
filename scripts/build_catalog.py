@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Genera il catalogo dei dataset ambientali di dati.piemonte.it.
+"""Genera il catalogo dei dataset ambientali della Regione Piemonte.
 
 Scarica i metadati di tutto il catalogo regionale (dati.piemonte.it, che
 raccoglie anche i metadati del Geoportale della Regione Piemonte e del
-Geoportale di ARPA Piemonte), li classifica secondo config/categorie.json e
-scrive:
+Geoportale di ARPA Piemonte) e aggiunge le schede del catalogo CSW del
+Geoportale che dati.piemonte.it non riprende (quelle senza la parola chiave
+"opendata"). Li classifica secondo config/categorie.json e scrive:
   catalog/datasets.json  metadati completi dei dataset selezionati
   catalog/datasets.csv   una riga per dataset
   catalog/risorse.csv    una riga per risorsa (formato + URL)
   catalog/CATALOGO.md    indice leggibile, diviso per categoria
 
-Uso: python3 scripts/build_catalog.py [--raw catalog/raw.json]
+Uso: python3 scripts/build_catalog.py [--raw catalog/raw.json] [--senza-geoportale]
 """
 from __future__ import annotations
 
@@ -23,6 +24,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import geoportale_api  # noqa: E402
 import piemonte_api  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -73,6 +75,7 @@ def source_of(ds: dict) -> str:
         "YUCCA_SDP": "Smart Data Platform (Yucca)",
         "GEOPORTALE_REGIONE_PIEMONTE": "Geoportale Regione Piemonte",
         "GEOPORTALE_ARPA_PIEMONTE": "Geoportale ARPA Piemonte",
+        geoportale_api.DIALECT: "Geoportale Piemonte (non su dati.piemonte.it)",
     }.get(ds.get("sourceFormatDialect", ""), ds.get("sourceFormatDialect", ""))
 
 
@@ -92,12 +95,18 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--raw", help="usa un dump JSON già scaricato invece di interrogare l'API")
     ap.add_argument("--save-raw", help="salva il dump completo del catalogo in questo file")
+    ap.add_argument("--senza-geoportale", action="store_true",
+                    help="usa solo dati.piemonte.it, senza le schede aggiuntive del Geoportale")
     args = ap.parse_args()
 
     if args.raw:
         all_ds = json.loads(Path(args.raw).read_text(encoding="utf-8"))
     else:
         all_ds = piemonte_api.all_datasets()
+        if not args.senza_geoportale:
+            extra = geoportale_api.missing_from(all_ds, geoportale_api.all_records())
+            print(f"Geoportale: {len(extra)} schede in più rispetto a dati.piemonte.it")
+            all_ds += extra
     if args.save_raw:
         Path(args.save_raw).write_text(json.dumps(all_ds, ensure_ascii=False), encoding="utf-8")
 
@@ -119,7 +128,7 @@ def main() -> None:
                 "aggiornamento": ds.get("updateRate", ""),
                 "metadati_modificati": ds.get("metadataModified", ""),
                 "dati_modificati": ds.get("dataModified", ""),
-                "url_portale": PORTAL_DATASET_URL.format(id=ds["id"]),
+                "url_portale": ds.get("portalUrl") or PORTAL_DATASET_URL.format(id=ds["id"]),
                 "url_sorgente": ds.get("sourceUrl", ""),
                 "descrizione": (ds.get("description") or "").strip(),
                 "risorse": [dict(zip(("formato", "url"), split_resource(r))) for r in ds.get("resourceFormatUrls") or []],
@@ -151,7 +160,9 @@ def main() -> None:
     lines = [
         "# Catalogo dataset ambientali – Regione Piemonte",
         "",
-        f"Generato il {generated} da [dati.piemonte.it](https://www.dati.piemonte.it) con `scripts/build_catalog.py`. "
+        f"Generato il {generated} da [dati.piemonte.it](https://www.dati.piemonte.it) e dal "
+        "[catalogo del Geoportale Piemonte](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search) "
+        "con `scripts/build_catalog.py`. "
         f"Selezionati {len(selected)} dataset su {len(all_ds)} del catalogo regionale. "
         "Un dataset può comparire in più categorie. Non modificare a mano: rigenerarlo con lo script.",
         "",
