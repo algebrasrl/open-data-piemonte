@@ -131,6 +131,14 @@ prima convertiti:
 - `scripts/build_portal.py` assembla il sito in `portal/dist/`, con Kepler.gl 3.2.6
   e React 18 presi dal registro npm (build UMD, nessun bundler).
 
+### Tooltip
+
+Kepler.gl di suo mostra nel tooltip solo i primi 5 campi di un layer, spesso codici
+(`OBJECTID`, `COD_REG`, ...). Il portale mette prima i campi che contengono un nome
+(comune, denominazione, ragione sociale, impianto, indirizzo, tipo, ...), poi gli altri e
+in fondo quelli tecnici (`OBJECTID`, `Shape_Area`, ...), fino a 10 campi. Si possono
+comunque cambiare dal pannello "Interazioni" di Kepler.gl.
+
 ### Griglia H3
 
 Accanto ad "Aggiungi", ogni layer ha il pulsante **H3**: aggrega gli elementi sulla
