@@ -32,6 +32,7 @@ VENDOR = [
     ("react-redux", "8.1.3", "dist/react-redux.min.js"),
     ("styled-components", "6.1.8", "dist/styled-components.min.js"),
     ("kepler.gl", "3.2.6", "umd/keplergl.min.js"),
+    ("h3-js", "4.5.0", "dist/h3-js.umd.js"),
     ("kepler.gl", "3.2.6", "umd/keplergl.min.css"),
 ]
 
