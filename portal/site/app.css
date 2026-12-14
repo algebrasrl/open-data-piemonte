@@ -66,3 +66,6 @@ html, body { margin: 0; height: 100%; font-family: system-ui, -apple-system, "Se
 .btn.h3.off { background: #777; }
 .h3pick { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #444; margin: 0 0 6px; }
 .h3pick select { font-size: 12px; padding: 2px 4px; }
+.h3grid { padding: 8px 16px; border-top: 1px solid #eee; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.h3grid .h3pick { margin: 0; }
+.h3grid .err { flex-basis: 100%; font-size: 12px; }
