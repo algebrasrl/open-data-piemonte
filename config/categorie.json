@@ -1,5 +1,6 @@
 {
   "_nota": "Regole di classificazione (espressioni regolari Python, case-insensitive). 'pattern' si applica a titolo + tag, 'pattern_titolo' solo al titolo, 'pattern_descrizione' alla descrizione; 'temi' sono i temi del portale. 'escludi' (su titolo + tag) scarta i falsi positivi della categoria. Un dataset entra nel catalogo se ricade in almeno una categoria.",
+  "_nota_tag": "'tag_aggiuntivi': tag aggiunti al dataset se un pattern (case-insensitive, salvo (?-i:...)) trova titolo, tag o descrizione. Servono a far trovare i dataset con la ricerca del portale anche quando la sigla non è nel titolo.",
   "categorie": {
     "inquinamento": {
       "titolo": "Inquinamento (aria, acqua, suolo, rumore, radiazioni)",
@@ -167,5 +168,13 @@
         "\\bASL\\b"
       ]
     }
+  },
+  "tag_aggiuntivi": {
+    "AUA": [
+      "autorizzazion[ei] unic[ah] ambiental",
+      "(?-i:\\bA\\.?U\\.?A\\b)",
+      "D\\.? ?P\\.? ?R\\.?[^0-9]{0,25}59 ?/ ?2013",
+      "\\b59/2013\\b"
+    ]
   }
 }

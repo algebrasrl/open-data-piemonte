@@ -16,7 +16,7 @@ si scaricano in locale nella cartella `data/` (esclusa da git).
 | [`catalog/risorse.csv`](catalog/risorse.csv) | Una riga per risorsa (formato + URL: CSV, ZIP, WMS, WFS, …) |
 | [`catalog/datasets.json`](catalog/datasets.json) | Metadati completi, incluse descrizioni e tag |
 | [`config/categorie.json`](config/categorie.json) | Regole di classificazione per categoria |
-| [`scripts/build_catalog.py`](scripts/build_catalog.py) | Rigenera il catalogo dall'API del portale |
+| [`scripts/build_catalog.py`](scripts/build_catalog.py) | Rigenera il catalogo da dati.piemonte.it e dal Geoportale |
 | [`scripts/download.py`](scripts/download.py) | Scarica i file dei dataset in `data/` |
 | [`portal/`](portal/) | Portale web con mappa Kepler.gl (vedi sotto) |
 
@@ -28,6 +28,26 @@ open data regionale (1.833 dataset al 10/12/2026). Il portale raccoglie già i m
 - **Smart Data Platform / Yucca** (CSI Piemonte): dataset tabellari, scaricabili in CSV o via OData;
 - **Geoportale della Regione Piemonte**: dati geografici (shapefile/zip, WMS, WFS);
 - **Geoportale di ARPA Piemonte**: dati geografici ambientali di ARPA (zip, WMS).
+
+dati.piemonte.it però riprende dal Geoportale solo le schede con la parola chiave
+"opendata". Le altre (circa 780 dataset al 14/12/2026, in gran parte comunque in CC BY 4.0)
+si leggono direttamente dal **catalogo CSW del Geoportale Piemonte**
+(`https://www.geoportale.piemonte.it/geonetwork/srv/ita/csw`, client in
+`scripts/geoportale_api.py`). Nel catalogo hanno fonte
+"Geoportale Piemonte (non su dati.piemonte.it)" e il link alla scheda del Geoportale.
+Tra queste ci sono l'inventario delle emissioni IREA, gli impianti soggetti ad
+autorizzazione ambientale, gli impianti di gestione rifiuti, i dati Seveso storici,
+il consumo di suolo e l'uso del suolo agricolo. Molti file si scaricano da
+`www.datigeo-piem-download.it`. Per usare solo dati.piemonte.it:
+`python3 scripts/build_catalog.py --senza-geoportale`.
+
+Infine `config/fonti_manuali.json` contiene una manciata di dataset pubblici del
+[geoportale ARPA](https://geoportale.arpa.piemonte.it/app/public/) che non compaiono in
+nessuno dei due cataloghi (gradi giorno, indicatori di qualità delle acque, suscettibilità
+dei versanti, catasto valanghe SIVA, ...). L'app ARPA non ha un'API: legge l'elenco da
+`https://geoportale.arpa.piemonte.it/dati/itemsGalleria_union.json` (item del portale
+ArcGIS di ARPA), quasi tutti già presenti nel catalogo CSW del Geoportale. Il file si
+aggiorna a mano.
 
 Tra i titolari ci sono Regione Piemonte, Città metropolitana di Torino, ARPA Piemonte,
 Province e Comuni. La colonna `titolare` permette di filtrare solo i dati regionali.
@@ -61,7 +81,7 @@ dataset. Per correggerla basta modificare le regole e rigenerare il catalogo.
 Servono solo Python 3.9+ e la libreria standard.
 
 ```bash
-# Rigenera il catalogo (circa 1 minuto)
+# Rigenera il catalogo (circa 5 minuti, il Geoportale è lento)
 python3 scripts/build_catalog.py
 
 # Vedi cosa verrebbe scaricato

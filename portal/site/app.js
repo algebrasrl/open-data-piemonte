@@ -199,7 +199,7 @@
     if (state.onlyMap && d.stato !== 'mappa') return false;
     if (state.cats.size && !d.categorie.some(function (c) { return state.cats.has(c); })) return false;
     if (state.q) {
-      var hay = (d.titolo + ' ' + d.titolare + ' ' + d.descrizione).toLowerCase();
+      var hay = (d.titolo + ' ' + d.titolare + ' ' + d.descrizione + ' ' + (d.tag || []).join(' ')).toLowerCase();
       return state.q.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
     }
     return true;
@@ -328,7 +328,7 @@
       if (why) box.appendChild(el('p', { class: 'why', text: why }));
     }
     var links = el('ul', { class: 'links' });
-    if (d.url_portale) links.appendChild(el('li', null, [el('a', { href: d.url_portale, target: '_blank', rel: 'noopener', text: 'Scheda su dati.piemonte.it' })]));
+    if (d.url_portale) links.appendChild(el('li', null, [el('a', { href: d.url_portale, target: '_blank', rel: 'noopener', text: d.url_portale.indexOf('geoportale.piemonte.it') >= 0 ? 'Scheda sul Geoportale Piemonte' : d.url_portale.indexOf('arpa.piemonte.it') >= 0 ? 'Scheda sul geoportale ARPA' : 'Scheda su dati.piemonte.it' })]));
     d.risorse.forEach(function (r) {
       links.appendChild(el('li', null, [
         el('span', { class: 'fmt', text: r.formato }),
@@ -400,7 +400,7 @@
       document.getElementById('foot').innerHTML = '';
       document.getElementById('foot').appendChild(el('p', {
         text: nMap + ' dataset su ' + catalog.length + ' convertiti per la mappa · dati aggiornati al ' +
-          new Date(j.generato_il).toLocaleDateString('it-IT') + ' · fonte: dati.piemonte.it e geoportali collegati'
+          new Date(j.generato_il).toLocaleDateString('it-IT') + ' · fonte: dati.piemonte.it e Geoportale Piemonte'
       }));
       if (!nMap) {
         state.onlyMap = false;
