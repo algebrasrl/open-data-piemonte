@@ -111,6 +111,12 @@ attraversano, i poligoni nelle celle con il centro all'interno (o in quella del
 baricentro se il poligono è più piccolo di una cella). Oltre 200.000 celle la griglia
 viene troncata: in quel caso conviene una risoluzione più bassa.
 
+Sopra l'elenco, **Aggiungi griglia** crea invece una griglia H3 vuota sull'area
+visibile della mappa, alla risoluzione scelta: solo i contorni degli esagoni, con
+l'indice H3 esadecimale di ogni cella (colonna `h3`, visibile passando sopra una cella
+e nella tabella dati di Kepler.gl). Si possono aggiungere più griglie a risoluzioni
+diverse; oltre 100.000 celle serve avvicinare la mappa o scendere di risoluzione.
+
 I dataset pubblicati solo come WMS (immagini), raster o tabelle senza coordinate
 restano nell'elenco con i loro link, ma non si possono aggiungere alla mappa.
 

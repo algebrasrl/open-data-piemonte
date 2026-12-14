@@ -240,7 +240,7 @@
     return btn;
   }
 
-  function h3Picker() {
+  function h3Picker(testo) {
     var sel = el('select', { class: 'h3res', title: 'Risoluzione della griglia H3' });
     H3Grid.RISOLUZIONI.forEach(function (r) {
       var o = el('option', { value: String(r[0]), text: 'ris. ' + r[0] + ' · lato ~' + r[1] });
@@ -248,9 +248,53 @@
       sel.appendChild(o);
     });
     sel.addEventListener('click', function (ev) { ev.stopPropagation(); });
-    sel.addEventListener('change', function (ev) { state.h3res = Number(ev.target.value); render(); });
-    return el('label', { class: 'h3pick' }, [el('span', { text: 'Griglia H3 di Uber: ' }), sel]);
+    sel.addEventListener('change', function (ev) { state.h3res = Number(ev.target.value); render(); renderGrid(); });
+    return el('label', { class: 'h3pick' }, [el('span', { text: testo || 'Griglia H3 di Uber: ' }), sel]);
   }
+
+  // ------------------------------------------------------------ griglia H3 vuota
+  // Rettangolo [ovest, sud, est, nord] visibile sulla mappa (viewport Web Mercator, tile da 512 px).
+  function viewBounds() {
+    var m = store.getState().keplerGl[MAP_ID].mapState;
+    var scale = 512 * Math.pow(2, m.zoom);
+    var x = (m.longitude + 180) / 360 * scale;
+    var y = (1 - Math.log(Math.tan(Math.PI / 4 + m.latitude * Math.PI / 360)) / Math.PI) / 2 * scale;
+    function lng(px) { return px / scale * 360 - 180; }
+    function lat(py) { return Math.atan(Math.sinh(Math.PI * (1 - 2 * py / scale))) * 180 / Math.PI; }
+    return [
+      Math.max(-180, lng(x - m.width / 2)), Math.max(-85, lat(y + m.height / 2)),
+      Math.min(180, lng(x + m.width / 2)), Math.min(85, lat(y - m.height / 2))
+    ];
+  }
+
+  var nGriglie = 0;
+  function addEmptyGrid() {
+    var res = state.h3res;
+    var id = 'griglia-h3-' + (++nGriglie) + '@h3r' + res;
+    state.gridError = '';
+    try {
+      var g = H3Grid.emptyGrid(viewBounds(), res);
+      var label = 'Griglia H3 ris. ' + res + ' (' + g.celle.toLocaleString('it-IT') + ' celle)';
+      store.dispatch(KeplerGl.wrapTo(MAP_ID, KeplerGl.addDataToMap({
+        datasets: { info: { id: id, label: label }, data: g.data },
+        options: { centerMap: false, keepExistingConfig: true, autoCreateLayers: false },
+        config: H3Grid.emptyLayerConfig(id, label)
+      })));
+    } catch (e) {
+      state.gridError = String(e.message || e);
+    }
+    renderGrid();
+  }
+
+  var gridEl = document.getElementById('h3grid');
+  function renderGrid() {
+    gridEl.replaceChildren.apply(gridEl, [
+      h3Picker('Griglia H3 vuota sull\'area visibile: '),
+      el('button', { class: 'btn h3', text: 'Aggiungi griglia', onclick: addEmptyGrid }),
+      state.gridError ? el('div', { class: 'err', text: state.gridError }) : null
+    ].filter(Boolean));
+  }
+  renderGrid();
 
   function detail(d, loaded) {
     var box = el('div', { class: 'detail' });

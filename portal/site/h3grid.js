@@ -7,6 +7,8 @@
  *     è più piccolo di una cella, la cella del suo baricentro.
  * Per ogni cella il risultato ha: indice H3 (colonna "h3", letta da Kepler.gl come layer H3),
  * numero di elementi ("conteggio") e la media dei campi numerici degli elementi.
+ *
+ * emptyGrid() produce invece la griglia vuota di un'area: solo l'indice H3 di ogni cella.
  */
 (function () {
   'use strict';
@@ -14,6 +16,7 @@
   var MAX_CELLE = 200000;      // oltre, la griglia viene troncata (il browser rallenta troppo)
   var MAX_CELLE_ELEMENTO = 50000; // poligoni enormi ad alta risoluzione: si usa il baricentro
   var MAX_CAMPI_NUMERICI = 8;
+  var MAX_CELLE_GRIGLIA = 100000; // griglia vuota: poligoni disegnati uno per uno
 
   function km(v) {
     return v >= 1 ? v.toFixed(1).replace('.', ',') + ' km' : Math.round(v * 1000) + ' m';
@@ -124,6 +127,61 @@
     return { data: KeplerGl.processRowObject(rows), celle: rows.length, troncato: troncato };
   }
 
+  // Griglia vuota: tutte le celle H3 di risoluzione res con il centro nel rettangolo
+  // bbox [ovest, sud, est, nord], come poligoni GeoJSON con una sola proprietà,
+  // "h3", l'indice esadecimale della cella. (Il layer H3 di Kepler.gl non disegna
+  // i soli contorni: le linee sono in metri e spariscono a scala regionale.)
+  function emptyGrid(bbox, res) {
+    var w = bbox[0], s = bbox[1], e = bbox[2], n = bbox[3];
+    // stima delle celle prima di calcolarle (area del rettangolo / area media di una cella)
+    var kmLat = 111.32, kmLng = 111.32 * Math.cos((s + n) / 2 * Math.PI / 180);
+    var stima = (e - w) * kmLng * (n - s) * kmLat / h3.getHexagonAreaAvg(res, 'km2');
+    if (stima > MAX_CELLE_GRIGLIA) {
+      throw new Error('servirebbero circa ' + Math.round(stima).toLocaleString('it-IT') +
+        ' celle (massimo ' + MAX_CELLE_GRIGLIA.toLocaleString('it-IT') +
+        '): avvicina la mappa o scegli una risoluzione più bassa');
+    }
+    var ring = [[w, s], [e, s], [e, n], [w, n], [w, s]];
+    var cells = h3.polygonToCells([ring], res, true);
+    if (!cells.length) throw new Error('nessuna cella nell\'area visibile');
+    var fc = {
+      type: 'FeatureCollection',
+      features: cells.map(function (c) {
+        return {
+          type: 'Feature',
+          properties: { h3: c },
+          geometry: { type: 'Polygon', coordinates: h3.cellsToMultiPolygon([c], true)[0] }
+        };
+      })
+    };
+    return { data: KeplerGl.processGeojson(fc), celle: cells.length };
+  }
+
+  // Layer di soli contorni (larghezza in pixel), senza riempimento.
+  function emptyLayerConfig(dataId, label) {
+    return {
+      version: 'v1',
+      config: {
+        visState: {
+          layers: [{
+            id: 'griglia_' + dataId.replace(/[^A-Za-z0-9_-]/g, '_'),
+            type: 'geojson',
+            config: {
+              dataId: dataId,
+              label: label,
+              columns: { geojson: '_geojson' },
+              isVisible: true,
+              color: [255, 203, 5],
+              visConfig: { opacity: 0.8, strokeOpacity: 0.8, thickness: 0.6, strokeColor: [255, 203, 5],
+                filled: false, stroked: true, enable3d: false }
+            },
+            visualChannels: {}
+          }]
+        }
+      }
+    };
+  }
+
   // Layer H3 colorato per numero di elementi.
   function layerConfig(dataId, label) {
     return {
@@ -150,5 +208,5 @@
     };
   }
 
-  window.H3Grid = { aggregate: aggregate, layerConfig: layerConfig, RISOLUZIONI: RISOLUZIONI, MAX_CELLE: MAX_CELLE };
+  window.H3Grid = { aggregate: aggregate, layerConfig: layerConfig, emptyGrid: emptyGrid, emptyLayerConfig: emptyLayerConfig, RISOLUZIONI: RISOLUZIONI, MAX_CELLE: MAX_CELLE };
 })();
