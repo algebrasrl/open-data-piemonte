@@ -80,7 +80,7 @@ Un dataset entra nel catalogo se ricade in almeno una categoria (può stare in p
 | Categoria | Criterio principale |
 |---|---|
 | `inquinamento` | aria, emissioni, qualità delle acque, siti contaminati, amianto, rumore, radon, rifiuti, nitrati |
-| `impianti_produttivi` | AIA, AUA, emissioni autorizzate, stabilimenti Seveso, discariche, attività estrattive (PRAE), derivazioni |
+| `impianti_produttivi` | AIA/IPPC, AUA, emissioni autorizzate, stabilimenti Seveso, discariche, attività estrattive (PRAE), derivazioni, allevamenti e impianti di biogas |
 | `uso_del_suolo` | uso/copertura/consumo di suolo, land cover, carte dei suoli e forestali, aree urbanizzate |
 | `ambiente` | tutti i dataset del tema "Ambiente" del portale, più aree protette, natura, foreste, idrografia, dissesto, paesaggio |
 | `confini_amministrativi` | solo i confini ISTAT di `config/confini_istat.json` (nessuna regola automatica) |
@@ -88,6 +88,10 @@ Un dataset entra nel catalogo se ricade in almeno una categoria (può stare in p
 La classificazione è fatta con espressioni regolari su titolo e tag (vedi
 `config/categorie.json`): può contenere qualche falso positivo o perdere qualche
 dataset. Per correggerla basta modificare le regole e rigenerare il catalogo.
+
+La chiave `tag_aggiuntivi` dello stesso file aggiunge ai dataset i tag `AUA`, `AIA`, `IPPC` e
+`allevamenti` quando titolo, tag o descrizione ne parlano, così la ricerca del portale li trova
+anche se la sigla non è nel titolo.
 
 ## Uso
 
