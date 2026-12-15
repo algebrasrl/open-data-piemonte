@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-14",
+ "generato_il": "2026-12-15",
  "totale_catalogo": 2642,
  "datasets": [
   {
@@ -14376,7 +14376,7 @@
    "licenza": "CC BY 4.0",
    "aggiornamento": "Quotidiano",
    "metadati_modificati": "2024-12-04T23:00:00.000+0000",
-   "dati_modificati": "2026-12-13T23:00:00.000+0000",
+   "dati_modificati": "2026-12-14T23:00:00.000+0000",
    "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:040307ac-86dc-4f67-b6a5-1063107431a7",
    "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:040307ac-86dc-4f67-b6a5-1063107431a7",
    "descrizione": "Il dataset rappresenta le fasi operative relative ai Comuni e agli Enti di Area vasta, ossia la risposta data dall'insieme delle azioni e contromisure messe in atto da Soggetti Istituzionali e non, appartenenti ad un Sistema di Protezione Civile, per fronteggiare gli eventi e contrastarne gli effetti negativi su un territorio.\n\nLe Fasi Operative indicate nei Piani di Protezione Civile sono:\n\n- FASE DI ATTENZIONE\n- FASE DI PREALLARME\n- FASE DI ALLARME\n\nPer ciascuna delle Fasi Operative si definisce il quadro procedurale di riferimento esplicitando per le Amministrazioni interessate:\n\n-\tuna indicazione relativa alla comunicazione tra Enti;\n-\tuna classe di azione principale che riassume la “natura” delle attività svolte nella fase;\n-\tla declinazione dell’azione principale sull’ambito operativo e su quello delle risorse.\n\nLe Fasi Operative sono disposte, dichiarate ed attivate dall’Autorità di Protezione Civile competente per territorio e, seppur collegate ai livelli di allerta, non ne discendono automaticamente e consequenzialmente.\nEsse, infatti, sono strettamente collegate ai dati di monitoraggio e sorveglianza in tempo reale osservati sul territorio ed alla situazione contingente in essere.",
@@ -18953,7 +18953,7 @@
    "licenza": "CC BY 4.0",
    "aggiornamento": "Continuo",
    "metadati_modificati": "2026-11-05T23:00:00.000+0000",
-   "dati_modificati": "2026-12-13T23:00:00.000+0000",
+   "dati_modificati": "2026-12-14T23:00:00.000+0000",
    "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:5202db04-0c5f-4417-b9af-de3949066860",
    "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:5202db04-0c5f-4417-b9af-de3949066860",
    "descrizione": "Rete del Patrimonio Escursionistico del Piemonte (RPE): itinerari. \nLa Regione Piemonte, con la Legge Regionale 12/2010 e il relativo regolamento del 2012, ha istituito la Rete Regionale dei Percorsi Escursionistici (RPE), un fondamentale strumento di pianificazione territoriale sviluppato in collaborazione con Province ed enti locali. La creazione e gestione della rete si basano su un ampio lavoro di coordinamento, con il contributo del Club Alpino Italiano (CAI), e il coordinamento e la validazione dell’istituto per le Piante da Legno e l’Ambiente (IPLA).\nIl sistema informativo RPE (Rete del Patrimonio Escursionistico del Piemonte) è stato sviluppato per centralizzare e semplificare le richieste di accatastamento dei percorsi e la registrazione degli itinerari da parte dei vari enti richiedenti. Attraverso il sistema, è possibile mantenere aggiornate le informazioni sulla rete escursionistica, facilitando la gestione e l’aggiornamento continuo del patrimonio di percorsi e itinerari disponibili.\nL'accesso al sistema è esclusivamente dedicato agli enti e ai tecnici abilitati o delegati.",
@@ -19022,7 +19022,7 @@
    "licenza": "CC BY 4.0",
    "aggiornamento": "Continuo",
    "metadati_modificati": "2026-11-05T23:00:00.000+0000",
-   "dati_modificati": "2026-12-13T23:00:00.000+0000",
+   "dati_modificati": "2026-12-14T23:00:00.000+0000",
    "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:3e4d855e-bf70-4a85-a77a-ea8731ed9fd8",
    "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:3e4d855e-bf70-4a85-a77a-ea8731ed9fd8",
    "descrizione": "Rete del Patrimonio Escursionistico del Piemonte (RPE): segnalazioni RPE pervenute. \n\nLa Regione Piemonte, con la Legge Regionale 12/2010 e il relativo regolamento del 2012, ha istituito la Rete Regionale dei Percorsi Escursionistici (RPE), un fondamentale strumento di pianificazione territoriale sviluppato in collaborazione con Province ed enti locali. La creazione e gestione della rete si basano su un ampio lavoro di coordinamento, con il contributo del Club Alpino Italiano (CAI), e il coordinamento e la validazione dell’istituto per le Piante da Legno e l’Ambiente (IPLA).\nIl sistema informativo RPE (Rete del Patrimonio Escursionistico del Piemonte) è stato sviluppato per centralizzare e semplificare le richieste di accatastamento dei percorsi e la registrazione degli itinerari da parte dei vari enti richiedenti. \nL'accesso al sistema è unicamente dedicato agli enti o ai tecnici abilitati o delegati.\n\n\nIl livello informativo contiene le segnalazioni relative ai percorsi e agli itinerari della Rete Escursionistica del Piemonte corredate da punti foto georiferiti che individuano la problematica, oggetto della segnalazione.",
@@ -20800,6 +20800,53 @@
    ]
   },
   {
+   "id": "geoportale_piemonte_csw_arlpa_to:09.05.02-D_2013-12-17-14:45",
+   "titolo": "Arpa Piemonte - localizzazione degli impianti di digestione anaerobica (biogas)",
+   "categorie": [
+    "impianti_produttivi"
+   ],
+   "titolare": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
+   "organizzazione": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
+   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
+   "temi": [],
+   "tag": [
+    "Risorse energetiche",
+    "rifiuti",
+    "energia",
+    "agricoltura",
+    "Regionale",
+    "EU",
+    "RNDT",
+    "Italia",
+    "Piemonte",
+    "allevamenti",
+    "rinnovabili",
+    "aziende",
+    "biogas"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Irregolare",
+   "metadati_modificati": "",
+   "dati_modificati": "",
+   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/arlpa_to:09.05.02-D_2013-12-17-14:45",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/arlpa_to:09.05.02-D_2013-12-17-14:45",
+   "descrizione": "Localizzazione degli impianti di digestione anaerobica, con particolare attenzione al settore zootecnico e agricolo. Gli impianti sono stati suddivisi in impianti in esercizio, in costruzione e in fase di autorizzazione. Per ciascun impianto è stata riportata l'azienda presso cui è realizzato, l'anno di autorizzazione, l'anno di messa in esercizio, la fonte di materiale utilizzata per l'alimentazione, la potenza elettrica e la potenza termica.",
+   "risorse": [
+    {
+     "formato": "WWW:LINK",
+     "url": "http://webgis.arpa.piemonte.it"
+    },
+    {
+     "formato": "WWW:LINK",
+     "url": "https://webgis.arpa.piemonte.it/server/rest/services/energia/impianti_biogas/MapServer"
+    },
+    {
+     "formato": "OGC:WMS",
+     "url": "https://webgis.arpa.piemonte.it/server/services/energia/impianti_biogas/MapServer/WMSServer?request=GetCapabilities&service=WMS"
+    }
+   ]
+  },
+  {
    "id": "geoportale_piemonte_csw_cmto:d7c0991c-e1c4-45d9-915d-f41378492c63",
    "titolo": "Aree produttive dismesse",
    "categorie": [
@@ -20865,7 +20912,9 @@
     "Zone sottoposte a gestione/limitazioni/regolamentazione e unità con obbligo di comunicare dati",
     "provincia",
     "aziende",
-    "autorizzazione integrata ambientale"
+    "autorizzazione integrata ambientale",
+    "AIA",
+    "IPPC"
    ],
    "licenza": "no limitations to public access; Condizioni sconosciute",
    "aggiornamento": "Continuo",
@@ -21383,6 +21432,193 @@
    ]
   },
   {
+   "id": "regpie_ckan_ckan2_yucca_sdp_smartdatanet.it_Censagri2010_allevamenti_12120",
+   "titolo": "Allevamenti - Censimento agricoltura 2010",
+   "categorie": [
+    "impianti_produttivi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "CSI-Piemonte",
+   "fonte": "Smart Data Platform (Yucca)",
+   "temi": [
+    "Agricoltura, pesca, silvicoltura e prodotti alimentari"
+   ],
+   "tag": [
+    "Agricoltura",
+    "Allevamento",
+    "allevamenti"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Mai",
+   "metadati_modificati": "2020-09-22T10:25:24.787+0000",
+   "dati_modificati": "",
+   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/regpie_ckan_ckan2_yucca_sdp_smartdatanet.it_Censagri2010_allevamenti_12120",
+   "url_sorgente": "https://userportal.smartdatanet.it/userportal/#/dataexplorer/dataset/regpie/Censagri2010_allevamenti_12120",
+   "descrizione": "Numero di aziende, di capi e di UBA (Unità di bestiame adulto) per categoria di bestiame allevata e per territorio di ubicazione del centro aziendale. Il Censimento agricoltura 2010 ha rilevato tutte le aziende zootecniche le cui dimensioni in termini di consistenza del bestiame allevato fossero uguali o superiori alle soglie previste dal Reg. (CE) n.1166/2008; le consistenze degli allevamenti sono riferite al 24 ottobre 2010.",
+   "risorse": [
+    {
+     "formato": "ODATA",
+     "url": "https://api.smartdatanet.it:443/api/Censagri2010_allevamenti_12120/"
+    },
+    {
+     "formato": "CSV",
+     "url": "https://api.smartdatanet.it:443/api/Censagri2010_allevamenti_12120/download/12120/all"
+    }
+   ]
+  },
+  {
+   "id": "regpie_ckan_ckan2_yucca_sdp_smartdatanet.it_Cens2020_allevamenti_od_30148",
+   "titolo": "Allevamenti - Censimento Agricoltura 2020",
+   "categorie": [
+    "impianti_produttivi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "CSI-Piemonte",
+   "fonte": "Smart Data Platform (Yucca)",
+   "temi": [
+    "Agricoltura, pesca, silvicoltura e prodotti alimentari"
+   ],
+   "tag": [
+    "Agricoltura",
+    "Censimento ",
+    "allevamenti"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Mai",
+   "metadati_modificati": "2025-03-11T14:00:24.002+0000",
+   "dati_modificati": "",
+   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/regpie_ckan_ckan2_yucca_sdp_smartdatanet.it_Cens2020_allevamenti_od_30148",
+   "url_sorgente": "https://userportal.smartdatanet.it/userportal/#/dataexplorer/dataset/regpie/Cens2020_allevamenti_od_30148",
+   "descrizione": "Dati di sintesi sugli allevamenti praticati dalle aziende rilevate dal Censimento Agricoltura 2020. I dati si riferiscono al comune del centro aziendale e all'annata agraria 2019/2020.",
+   "risorse": [
+    {
+     "formato": "ODATA",
+     "url": "https://api.smartdatanet.it:443/api/Cens2020_allevamenti_od_30148/"
+    },
+    {
+     "formato": "CSV",
+     "url": "https://api.smartdatanet.it:443/api/Cens2020_allevamenti_od_30148/download/30148/all"
+    }
+   ]
+  },
+  {
+   "id": "regpie_ckan_ckan2_yucca_sdp_smartdatanet.it_Od_allevamenti_34377",
+   "titolo": "Anagrafe Agricola Piemonte - Allevamenti per anno (dettaglio Comune)",
+   "categorie": [
+    "impianti_produttivi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "CSI-Piemonte",
+   "fonte": "Smart Data Platform (Yucca)",
+   "temi": [
+    "Agricoltura, pesca, silvicoltura e prodotti alimentari"
+   ],
+   "tag": [
+    "Agricoltura",
+    "Allevamento",
+    "Agroalimentare",
+    "Anagrafe",
+    "Statistica",
+    "allevamenti"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Annuale",
+   "metadati_modificati": "2026-10-28T11:27:43.215+0000",
+   "dati_modificati": "2025-12-31T00:00:00.000+0000",
+   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/regpie_ckan_ckan2_yucca_sdp_smartdatanet.it_Od_allevamenti_34377",
+   "url_sorgente": "https://userportal.smartdatanet.it/userportal/#/dataexplorer/dataset/regpie/Od_allevamenti_34377",
+   "descrizione": "Numero di capi bestiame allevati per specie e categoria e per Comune di ubicazione dell'allevamento.\nI dati provengono dal servizio informativo decisionale “Anagrafe agricola del Piemonte – dati di sintesi” che rende disponibili in forma aggregata i dati delle imprese agricole e degli altri operatori del settore contenuti nel database operazionale dell'Anagrafe Agricola del Piemonte. \nI dati vengono organizzati per anno a partire dal 2015 e aggiornati in maniera incrementale con quelli relativi all’anno appena concluso.",
+   "risorse": [
+    {
+     "formato": "ODATA",
+     "url": "https://api.smartdatanet.it:443/api/Od_allevamenti_34377/"
+    },
+    {
+     "formato": "CSV",
+     "url": "https://api.smartdatanet.it:443/api/Od_allevamenti_34377/download/34377/all"
+    }
+   ]
+  },
+  {
+   "id": "regpie_ckan_ckan2_yucca_sdp_smartdatanet.it_Od_aziende_34376",
+   "titolo": "Anagrafe Agricola Piemonte - Aziende per anno (dettaglio Comune)",
+   "categorie": [
+    "impianti_produttivi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "CSI-Piemonte",
+   "fonte": "Smart Data Platform (Yucca)",
+   "temi": [
+    "Agricoltura, pesca, silvicoltura e prodotti alimentari"
+   ],
+   "tag": [
+    "Agricoltura",
+    "Allevamento",
+    "Azienda",
+    "Agroalimentare",
+    "Anagrafe",
+    "Statistica",
+    "allevamenti"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Annuale",
+   "metadati_modificati": "2026-10-28T10:36:06.386+0000",
+   "dati_modificati": "2025-12-30T00:00:00.000+0000",
+   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/regpie_ckan_ckan2_yucca_sdp_smartdatanet.it_Od_aziende_34376",
+   "url_sorgente": "https://userportal.smartdatanet.it/userportal/#/dataexplorer/dataset/regpie/Od_aziende_34376",
+   "descrizione": "Numero aziende per Comune di ubicazione del centro aziendale e relativi terreni e allevamenti.\nI dati provengono dal servizio informativo decisionale “Anagrafe agricola del Piemonte – dati di sintesi” che rende disponibili in forma aggregata i dati delle imprese agricole e degli altri operatori del settore contenuti nel database operazionale dell'Anagrafe Agricola del Piemonte. \nI dati vengono organizzati per anno a partire dal 2015 e aggiornati in maniera incrementale con quelli relativi all’anno appena concluso.",
+   "risorse": [
+    {
+     "formato": "ODATA",
+     "url": "https://api.smartdatanet.it:443/api/Od_aziende_34376/"
+    },
+    {
+     "formato": "CSV",
+     "url": "https://api.smartdatanet.it:443/api/Od_aziende_34376/download/34376/all"
+    }
+   ]
+  },
+  {
+   "id": "regpie_ckan_ckan2_yucca_sdp_smartdatanet.it_Od_operatori_biologici_34384",
+   "titolo": "Anagrafe Agricola Piemonte - Statistica operatori biologici per anno e attività (dettaglio Comune)",
+   "categorie": [
+    "impianti_produttivi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "CSI-Piemonte",
+   "fonte": "Smart Data Platform (Yucca)",
+   "temi": [
+    "Agricoltura, pesca, silvicoltura e prodotti alimentari"
+   ],
+   "tag": [
+    "Agricoltura",
+    "Biologico ",
+    "Allevamento",
+    "Azienda",
+    "Agroalimentare",
+    "Anagrafe",
+    "Statistica",
+    "allevamenti"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Annuale",
+   "metadati_modificati": "2026-10-28T12:08:29.716+0000",
+   "dati_modificati": "2025-12-31T00:00:00.000+0000",
+   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/regpie_ckan_ckan2_yucca_sdp_smartdatanet.it_Od_operatori_biologici_34384",
+   "url_sorgente": "https://userportal.smartdatanet.it/userportal/#/dataexplorer/dataset/regpie/Od_operatori_biologici_34384",
+   "descrizione": "Numero di operatori biologici per Comune di ubicazione del centro aziendale con indicazione del tipo di attività e del tipo di produzione biologica.\nI dati provengono dal servizio informativo decisionale “Anagrafe agricola del Piemonte – dati di sintesi” che rende disponibili in forma aggregata i dati delle imprese agricole e degli altri operatori del settore contenuti nel database operazionale dell'Anagrafe Agricola del Piemonte. \nI dati vengono organizzati per anno a partire dal 2020 e aggiornati in maniera incrementale con quelli relativi all’anno appena concluso.",
+   "risorse": [
+    {
+     "formato": "ODATA",
+     "url": "https://api.smartdatanet.it:443/api/Od_operatori_biologici_34384/"
+    },
+    {
+     "formato": "CSV",
+     "url": "https://api.smartdatanet.it:443/api/Od_operatori_biologici_34384/download/34384/all"
+    }
+   ]
+  },
+  {
    "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:801d885f-79ae-4272-ae3f-f756e2cb20f0",
    "titolo": "BDTRE - Area di scavo o discarica (SC_DIS)",
    "categorie": [
@@ -21653,6 +21889,44 @@
     {
      "formato": "OGC:WFS",
      "url": "https://geoservices.csi.it/ms/wfs/taims/rp-01/taimswfs/bdtre_oro?service=WFS&version=1.0.0&request=getCapabilities"
+    }
+   ]
+  },
+  {
+   "id": "regpie_ckan_ckan2_yucca_sdp_smartdatanet.it_DwanauDwAnag_2010",
+   "titolo": "DWANAU - DW Anagrafe Agricola Unica",
+   "categorie": [
+    "impianti_produttivi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "CSI-Piemonte",
+   "fonte": "Smart Data Platform (Yucca)",
+   "temi": [
+    "Agricoltura, pesca, silvicoltura e prodotti alimentari"
+   ],
+   "tag": [
+    "Agricoltura",
+    "Allevamento",
+    "Agroalimentare",
+    "Anagrafe",
+    "Statistica",
+    "allevamenti"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Irregolare",
+   "metadati_modificati": "2023-07-21T16:10:45.757+0000",
+   "dati_modificati": "",
+   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/regpie_ckan_ckan2_yucca_sdp_smartdatanet.it_DwanauDwAnag_2010",
+   "url_sorgente": "https://userportal.smartdatanet.it/userportal/#/dataexplorer/dataset/regpie/DwanauDwAnag_2010",
+   "descrizione": "La base dati del servizio informativo decisionale Anagrafe Agricola Unica rende disponibili i dati per statistiche provenienti dal database operazionale dell'Anagrafe Unica delle Imprese Agricole ed Agro-Alimentari; esso mette a disposizione degli Enti Pubblici piemontesi e/o degli altri utenti di Sistema Piemonte informazioni statistiche di carattere strutturale riguardanti tre aree tematiche: terreni, allevamenti, informazioni sulle aziende, vite ed altre arboree specializzate, zone vulnerabili da nitrati, eccetera. I dati sono disponibili dal 2006.",
+   "risorse": [
+    {
+     "formato": "ODATA",
+     "url": "https://api.smartdatanet.it:443/api/DwanauDwAnag_2010/"
+    },
+    {
+     "formato": "CSV",
+     "url": "https://api.smartdatanet.it:443/api/DwanauDwAnag_2010/download/2010/all"
     }
    ]
   },
@@ -22814,7 +23088,7 @@
    "licenza": "CC BY 4.0",
    "aggiornamento": "Continuo",
    "metadati_modificati": "2025-03-05T23:00:00.000+0000",
-   "dati_modificati": "2026-12-13T23:00:00.000+0000",
+   "dati_modificati": "2026-12-14T23:00:00.000+0000",
    "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_arpa_csw_isotc211_geoportale_arpa_piemonte_arlpa_to:16.01.01-D_2015-05-19:13:20",
    "url_sorgente": "https://webgis.arpa.piemonte.it/gpserver_arpa/catalog/search/resource/details.page?uuid=arlpa_to:16.01.01-D_2015-05-19:13:20",
    "descrizione": "L'indagine sulle coperture degli edifici potenzialmente contenenti amianto rientra nel quadro del \"Progetto regionale di protezione, decontaminazione, smaltimento e bonifica dell'ambiente ai fini della difesa dai pericoli derivanti dall'amianto\" 2010-2014.Il progetto è stato avviato sperimentalmente da Arpa Piemonte nel 2012 ed è entrato nella fase operativa ad inizio 2013 attraverso la collaborazione fra la Struttura Sistema Informativo Geografico Ambientale che cura da diversi anni lo sviluppo di metodologie e modelli di telerilevamento e classificazione di immagini aerofotografiche e satellitari, il Polo regionale Amianto e i Dipartimenti provinciali dell'Agenzia. Il progetto di mappatura è basato su tecniche di telerilevamento e GIS (Sistemi Informativi Geografici) e sull'impiego di una metodologia di indagine speditiva, applicabile su area vasta e basata esclusivamente sull'utilizzo di dati già esistenti ed in particolare dei dati derivanti dalla ripresa aerea fotogrammetrica realizzata dalla Regione Piemonte nel 2009-2010 (ortoimmagini con riprese nelle bande del visibile e dell'infrarosso vicino con risoluzione al suolo di 40 cm). \nIn questa fase, la mappatura è stata effettuata utilizzando una serie di criteri, che hanno consentito di selezionare le aree prioritarie e più significative del territorio: in particolare sono stati presi in considerazione i comuni più densamente abitati mentre sono state escluse le zone a quote superiori ai 1000 m, in quanto scarsamente antropizzate e comunque povere di insediamenti industriali rilevanti.A tale scopo sono stati presi in considerazione i comuni piemontesi con più di 10.000 abitanti, in base ai dati del censimento ISTAT 2011.L'area complessiva di indagine ha incluso anche molti altri comuni minori limitrofi a quelli principali. In questa prima fase sono stati indagati 9.200 kmq per 3.200.000 abitanti pari al 75% della popolazione regionale.La metodologia si è orientata sull'utilizzo di tecniche di analisi e di classificazione automatica di tipo \"object oriented\" per estrarre dalle ortofoto un livello di 'possibile presenza di cemento amianto' secondo la risposta spettrale degli oggetti territoriali ed in una successiva elaborazione in ambiente GIS per la definizione puntuale degli edificati implicati.Dall'indagine è derivata una banca dati georeferenziata degli edifici (residenziali, industriali, agricoli e di servizi) con coperture potenzialmente contenenti amianto. A partire dal 2014 i dati derivanti dalla fase di telerilevamento sono stati messi a disposizione dei tecnici dei dipartimenti di Arpa per le successive fasi di verifica in campo, attraverso un'applicazione webgis. Nel mese di febbraio 2018 i dati tabellari pubblicati sono stati integrati delle informazioni sulla tipologia dell'edificio e della quantità stimata di amianto.Nel 2019 è stata avviata un¿attività sperimentale finalizzata allo studio e messa a punto di nuove tecniche di analisi di immagine basate su deep learning con reti neurali per il riconoscimento e la classificazione delle coperture in cemento amianto. La sperimentazione è stata condotta al fine di realizzare la mappatura a scala regionale, estendendo lo studio a tutti i territori non inclusi nella prima area di studio prioritaria (circa 15.000 kmq) e di monitorare nel tempo le trasformazioni delle coperture in amianto già oggetto di verifica con sopralluogo all¿interno dell¿area prioritaria.Per l¿addestramento del modello su base multitemporale sono state utilizzate tutte le ortoimmagini disponibili su scala regionale nel periodo di riferimento ed in particolare le riprese del volo regionale ICE del 2010, le riprese AGEA 2015, 2018 e le più recenti immagini disponibili sul territorio regionale del servizio Google Maps (date variabili 2018-2020, \"Map data  © 2018,2019,2020 Google\").Per approfondire, si rimanda all'articolo pubblicato su Geomedia https://mediageo.it/ojs/index.php/GEOmedia/article/view/1832/1675). La mappatura è in costante aggiornamento da parte dei tecnici Arpa: i punti delle coperture (o porzioni di coperture) identificate tramite telerilevamento sono successivamente verificati in campo e classificati con \"potenziale presenza di amianto\" o come \"bonificati\", sulla base degli esiti del sopralluogo.La fase di verifica ed integrazione dei risultati attraverso fotointerpretazione tradizionale e, ove possibile, attraverso i rilievi in campo ha consentito di definire un geodatabase finale sufficientemente collaudato.\nA giugno 2024, per fornire il quadro regionale più esaustivo possibile sulle coperture potenzialmente contenenti amianto, il dataset si è arricchito dei punti individuati da telerilevamento e tecniche di analisi di immagine basate su deep learning con reti neurali, ma ancora da sottoporre a verifica in situ. Per questi punti, si fa presente che si riferiscono allo stato di fatto del 2018 (anche se alcune aree, già disponibili attraverso il sevizio di Google Map al momento dell'analisi, sono aggiornate al 2020) pertanto alcuni punti potrebbero oggi ricadere su casi successivamente bonificati. Si precisa che la mappatura speditiva dei punti da verificare ricopre l'ambito territoriale dei Comuni sino ad oggi non riguardati da verifiche e sopralluoghi. Inoltre si segnala che le informazioni relative alle coperture verificate si riferiscono alla data del sopralluogo condotto dai tecnici di Arpa Piemonte. Il geodatabase concorre anche alla costituzione del quadro nazionale della mappatura amianto cosiddetto \"Info Amianto PA\" coordinato dal Ministero dell'Ambiente e della Sicurezza Energetica (MITE), per il quale la Regione Piemonte con il supporto dell'Arpa effettuata una consegna annuale sullo stato della mappatura piemontese. Il presente geoservizio è aggiornato quotidianamente, man mano che le attività di verifica e sopralluogo procedono, mentre il dataset disponibile in download è aggiornato settimanalmente.",
@@ -22927,7 +23201,9 @@
     "Siti contaminati",
     "potenzialmente contaminati",
     "siti produttivi abbandonati",
-    "Siti per lo smaltimento dei rifiuti"
+    "Siti per lo smaltimento dei rifiuti",
+    "AIA",
+    "IPPC"
    ],
    "licenza": "CC BY 4.0",
    "aggiornamento": "Annuale",
@@ -23685,7 +23961,8 @@
     "EU",
     "RNDT",
     "AIA",
-    "aziende"
+    "aziende",
+    "IPPC"
    ],
    "licenza": "CC BY 4.0",
    "aggiornamento": "Annuale",
@@ -24152,7 +24429,9 @@
     "Recupero",
     "Rifiuti",
     "Acqua",
-    "Azienda"
+    "Azienda",
+    "AIA",
+    "IPPC"
    ],
    "licenza": "CC BY 4.0",
    "aggiornamento": "Mensile",
@@ -24328,7 +24607,8 @@
     "comunicazioni in materia di rifiuti",
     "emissioni in atmosfera in procedura ordinaria",
     "emissioni in atmosfera di carattere generale",
-    "AUA"
+    "AUA",
+    "allevamenti"
    ],
    "licenza": "no limitations to public access; Condizioni sconosciute",
    "aggiornamento": "Quando necessario",
@@ -25711,7 +25991,7 @@
    "licenza": "CC BY 4.0",
    "aggiornamento": "Continuo",
    "metadati_modificati": "2024-09-16T22:00:00.000+0000",
-   "dati_modificati": "2026-12-13T23:00:00.000+0000",
+   "dati_modificati": "2026-12-14T23:00:00.000+0000",
    "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:0cebb371-031c-4d5c-b357-c2c990f8827f",
    "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:0cebb371-031c-4d5c-b357-c2c990f8827f",
    "descrizione": "N.B. Il dataset non è più aggiornato in quanto la competenza sulle aziende soggette a direttiva Seveso è passata al livello nazionale.\n\nI dati rappresentano l’area occupata dagli stabilimenti Seveso iscritti nel registro regionale ai sensi della l.r. 32/92 sulla base delle regole dettate dal d.lgs. 334/1999. Considerato che nel giugno 2015 è stato pubblicato il d.lgs. 105/2015 che abroga il d.lgs. 334/1999 e recepisce la nuova direttiva in tema di prevenzione dei pericoli di incidente rilevante (seveso ter -dir 2012/18/UE), i dati riportati sono da considerare transitori e non definitivi sino al 1 giugno 2016 in cui sarà fornito il nuovo elenco ai sensi del d.lgs. 105/2015. Il presente elenco contiene tuttavia un primo aggiornamento (1 marzo 2016) dei dati pervenuti ai sensi del d.lgs. 105/2015 .\n\nL'area è quella racchiusa nel perimetro della superficie di proprietà del gestore e quindi comprende, oltre agli impianti produttivi, tutte le altre aree dedicate ai servizi accessori. Le informazioni sono inserite e gestite nel SIAR - Sistema Informativo Attività a Rischio di incidente rilevante. Oltre alla georeferenziazione areale, gli stabilimenti sono descritti dalle seguenti informazioni: anagrafica, sede legale, struttura organizzativa, posizione rispetto alla normativa Seveso, attività amministrativa (documenti inviati: Notifica, rapporto di sicurezza, cronoprogramma, aggravio di rischio, ecc.), attività di controllo (verifiche sul sistema di gestione della sicurezza, istruttorie tecniche, verifica prescrizioni e verifiche di sorveglianza), sostanze detenute (stato fisico, quantità, ecc.), ipotesi incidentali (georeferenziazione, area/impianto di produzione, tipologia incidentale, sostanze generanti, frequenza di accadimento, scenari incidentali, aree di danno -distanza elevata letalità, distanza inizio letalità, ecc.-, centro di pericolo) e stato autorizzativo relativamente alla prevenzione incendi.\n\nSono inoltre presenti informazioni sull'esistenza del piano di emergenza dello stabilimento specifico per l'aspetto dei rischi industriali. \n\nL'area di proprietà è dichiarata dai gestori degli stabilimenti ed è caricato nel SIAR dalla Regione Piemonte.\n\nIl dato reso disponibile per il download mette a disposizione il centroide dello stabilimento con alcune informazioni sintetiche legate allo stabilimento.",
@@ -26309,7 +26589,7 @@
    "licenza": "CC BY 4.0",
    "aggiornamento": "Continuo",
    "metadati_modificati": "2024-05-06T22:00:00.000+0000",
-   "dati_modificati": "2026-12-13T23:00:00.000+0000",
+   "dati_modificati": "2026-12-14T23:00:00.000+0000",
    "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:a95f28fe-3645-4ce2-833e-3c52bd14d845",
    "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:a95f28fe-3645-4ce2-833e-3c52bd14d845",
    "descrizione": "I dati relativi alle derivazioni idriche sono contenuti nel sistema informativo delle Risorse idriche (SIRI) nella Componente Derivazioni idriche che contiene i dataset relativi ai punti di prelievo (prese da acque superficiali, pozzi, sorgenti, fontanili e trincee drenanti) e di restituzione.\nL'inserimento e l’aggiornamento dei dati è in carico alle Province, ciascuna per la parte del territorio di propria competenza. La frequenza di aggiornamento è variabile.\nL’accesso al SIRI è riservato alla Pubblica Amministrazione, tuttavia è disponibile un servizio webgis ad accesso libero per la consultazione e lo scarico dei punti di prelievo e di restituzione descritti con un sottoinsieme di dati contenuti nel SIRI.\n\nNel Sistema Conoscenza Ambientali vengono messe a disposizione funzioni di ricerca sia alfanumeriche sia geografiche sulle informazioni esposte dal servizio, una scheda di dettaglio per ogni derivazione. \nLa geometria della derivazione esposta in Sistema Conoscenza Ambientale e nel servizio WMS realizzato è una geometria di sintesi calcolata come baricentro/centroide dell'area in cui sono posizionati i punti di prelievo, di restituzione e le opere di trasposto. Nel servizio WMS sono rese disponibili le sole Derivazioni in stato autorizzato. \nNel servizio ad accesso riservato per gli utenti della PA in Sistema Conoscenza Ambientali sono invece rese disponibili oltre alle derivazioni in stato autorizzato anche le derivazioni in stato \"proposto\" e in stato \"cessato\".\nViene reso disponibile un servizio WFS (vers 2.0) di tipo Complex Feature, per utilizzare questo tipo di servizio si consiglia di utilizzare - ad esempio - il plugin di QGIS: 'WFS 2.0 Client'. Url del WFS 2.0:\nhttps://gisserver.territorio.csi.it/geoserver/decsiraogc_derivazioni/wfs?service=wfs&version=1.1.0&request=getcapabilities",
@@ -26827,7 +27107,9 @@
     "B1 STATO - antroposfera (utilizzo del territorio, beni culturali e paesistici)",
     "A4 PRESSIONE - commercio, produzione di servizi e turismo",
     "A8 PRESSIONE - agenti fisici (radiazioni ionizzanti e non, rumore)",
-    "Landfill of waste sites (Landfill of Waste Directive)"
+    "Landfill of waste sites (Landfill of Waste Directive)",
+    "AIA",
+    "IPPC"
    ],
    "licenza": "CC BY 4.0",
    "aggiornamento": "",
@@ -26873,7 +27155,9 @@
     "AUA",
     "B1 STATO - antroposfera (utilizzo del territorio, beni culturali e paesistici)",
     "A4 PRESSIONE - commercio, produzione di servizi e turismo",
-    "A8 PRESSIONE - agenti fisici (radiazioni ionizzanti e non, rumore)"
+    "A8 PRESSIONE - agenti fisici (radiazioni ionizzanti e non, rumore)",
+    "AIA",
+    "IPPC"
    ],
    "licenza": "CC BY 4.0",
    "aggiornamento": "",
@@ -26965,7 +27249,9 @@
     "AUA",
     "B1 STATO - antroposfera (utilizzo del territorio, beni culturali e paesistici)",
     "A4 PRESSIONE - commercio, produzione di servizi e turismo",
-    "A8 PRESSIONE - agenti fisici (radiazioni ionizzanti e non, rumore)"
+    "A8 PRESSIONE - agenti fisici (radiazioni ionizzanti e non, rumore)",
+    "AIA",
+    "IPPC"
    ],
    "licenza": "CC BY 4.0",
    "aggiornamento": "",
@@ -28692,7 +28978,8 @@
     "EU",
     "opendata",
     "acqua",
-    "Regionale"
+    "Regionale",
+    "allevamenti"
    ],
    "licenza": "CC BY 4.0",
    "aggiornamento": "Quando necessario",
@@ -37026,6 +37313,49 @@
     {
      "formato": "WWW:DOWNLOAD",
      "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/PPR/Praterie_prato-pascoli_cespuglieti.zip"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_piemonte_csw_r_piemon:0d2e20da-8df3-4e93-ba28-8f76c1b68df7",
+   "titolo": "Pratiche Locali Tradizionali di pascolamento (PLT)",
+   "categorie": [
+    "uso_del_suolo"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1700A - DIREZIONE AGRICOLTURA E CIBO",
+   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
+   "temi": [],
+   "tag": [
+    "Utilizzo del territorio",
+    "agricoltura",
+    "Anagrafe Agricola Unica",
+    "PLT",
+    "Bosco",
+    "Pascolamento",
+    "PSR",
+    "Domanda Unica",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Annuale",
+   "metadati_modificati": "",
+   "dati_modificati": "",
+   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:0d2e20da-8df3-4e93-ba28-8f76c1b68df7",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:0d2e20da-8df3-4e93-ba28-8f76c1b68df7",
+   "descrizione": "Rappresentazione grafica delle aree del Piemonte potenzialmente vocate alle pratiche locali tradizionali (PLT) in ambito zootecnico approvate con D.G.R. n. 8 - 6819 del 4 maggio 2023 \"Reg. (UE) 2021/2115. D.M. 660087/2022. Approvazione delle aree del Piemonte potenzialmente vocate alle pratiche locali tradizionali (PLT) in ambito zootecnico e delle disposizioni sulle deroghe di cui alla D.G.R. n. 24-6754 del 17 aprile 2023\".\nNel 2026, le aree sono state aggiornate graficamente pubblicando il dato PLT potenziali 2026, aggiornato sulla base della Nuova Parcella di Riferimento AGEA e decurtate delle superfici non richieste a premio nel biennio 2024-2025 sulla base di quanto indicato nella Circolare Agea 97806 del 30/12/2023",
+   "risorse": [
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.regione.piemonte.it/web/temi/agricoltura"
+    },
+    {
+     "formato": "OGC:WMS",
+     "url": "https://geoservices.csi.it/ms/wms/agrigeo/rp-01/agrigeowms/wms_boschipascolo?service=wms&request=getcapabilities"
+    },
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/AGRICOLTURA/PLT/plt_piemonte.zip"
     }
    ]
   },

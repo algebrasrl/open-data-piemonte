@@ -71,10 +71,19 @@ def classify(ds: dict, rules: dict) -> list[str]:
 
 
 def extra_tags(ds: dict, cfg: dict) -> list[str]:
-    """Tag aggiunti da config (tag_aggiuntivi), cercati in titolo, tag e descrizione."""
-    text = " ".join([ds.get("title", ""), ds.get("description") or ""] + (ds.get("tags") or []))
-    return [tag for tag, pats in cfg.get("tag_aggiuntivi", {}).items()
-            if any(re.search(p, text, re.I) for p in pats)]
+    """Tag aggiunti da config (tag_aggiuntivi). Una lista di pattern si cerca in titolo, tag e
+    descrizione; un oggetto ha 'pattern' (titolo + tag), 'pattern_descrizione' ed 'escludi'."""
+    head = " ".join([ds.get("title", "")] + (ds.get("tags") or []))
+    desc = ds.get("description") or ""
+    found = lambda pats, text: any(re.search(p, text, re.I) for p in pats)
+    out = []
+    for tag, rule in cfg.get("tag_aggiuntivi", {}).items():
+        if isinstance(rule, list):
+            rule = {"pattern": rule, "pattern_descrizione": rule}
+        hit = found(rule.get("pattern", []), head) or found(rule.get("pattern_descrizione", []), desc)
+        if hit and not found(rule.get("escludi", []), head):
+            out.append(tag)
+    return out
 
 
 def split_resource(s: str) -> tuple[str, str]:
