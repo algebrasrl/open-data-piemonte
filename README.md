@@ -143,7 +143,8 @@ comunque cambiare dal pannello "Interazioni" di Kepler.gl.
 
 Accanto ad "Aggiungi", ogni layer ha il pulsante **H3**: aggrega gli elementi sulla
 griglia esagonale [H3 di Uber](https://h3geo.org) (libreria `h3-js` 4.5.0) alla
-risoluzione scelta nel menu (da 5, lato ~10 km, a 10, lato ~76 m; predefinita 7) e la
+risoluzione scelta nel menu (da 5, lato ~10 km, a 10, lato ~76 m, oppure **automatica**,
+la predefinita) e la
 aggiunge alla mappa come layer H3 di Kepler.gl, colorato per numero di elementi.
 Il calcolo avviene nel browser (`portal/site/h3grid.js`), quindi non aumenta i dati
 pubblicati. Ogni cella ha le colonne `h3` (indice), `conteggio` e `media_<campo>` per
@@ -152,11 +153,19 @@ attraversano, i poligoni nelle celle con il centro all'interno (o in quella del
 baricentro se il poligono è più piccolo di una cella). Oltre 200.000 celle la griglia
 viene troncata: in quel caso conviene una risoluzione più bassa.
 
-Sopra l'elenco, **Aggiungi griglia** crea invece una griglia H3 vuota sull'area
-visibile della mappa, alla risoluzione scelta: solo i contorni degli esagoni, con
-l'indice H3 esadecimale di ogni cella (colonna `h3`, visibile passando il cursore in un punto qualsiasi della cella
-e nella tabella dati di Kepler.gl). Si possono aggiungere più griglie a risoluzioni
-diverse; oltre 100.000 celle serve avvicinare la mappa o scendere di risoluzione.
+Con la risoluzione automatica la griglia segue lo zoom: la risoluzione è la più fine
+con il lato dell'esagono di almeno 16 pixel, e quando lo zoom la cambia il layer viene
+ricalcolato (resta lo stesso layer, con la sua configurazione).
+
+Sopra l'elenco, **Aggiungi griglia** crea invece una griglia H3 vuota: solo i contorni
+degli esagoni, con l'indice H3 esadecimale di ogni cella (colonna `h3`, visibile
+passando il cursore in un punto qualsiasi della cella e nella tabella dati di
+Kepler.gl). Con **segue la mappa** (attivo di default) la griglia è una sola e viene
+ricalcolata ogni volta che la mappa si ferma dopo uno spostamento o uno zoom, sull'area
+visibile più un margine; con la risoluzione automatica cambia anche la risoluzione.
+Senza "segue la mappa" la griglia copre solo l'area visibile al momento e se ne possono
+aggiungere più di una. Oltre 100.000 celle serve avvicinare la mappa o scendere di
+risoluzione (la griglia che segue la mappa resta allora quella precedente).
 
 ### Ricerca di indirizzi e luoghi (geocoding)
 

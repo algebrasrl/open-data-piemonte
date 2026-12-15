@@ -132,7 +132,7 @@
   }
 
   // ------------------------------------------------------------ catalogo
-  var state = { q: '', cats: new Set(), onlyMap: true, open: null, loading: new Set(), errors: {}, h3res: 7 };
+  var state = { q: '', cats: new Set(), onlyMap: true, open: null, loading: new Set(), errors: {}, h3res: 'auto', gridFollow: true };
   var catalog = [];
 
   // id del dataset Kepler: "<dataset>#<layer>" per il GeoJSON, "<dataset>#<layer>@h3r<ris>" per la griglia H3
@@ -179,8 +179,17 @@
       Object.assign({}, tooltip, { config: config }))));
   }
 
+  // Layer H3 aggregati con risoluzione automatica: si ricalcolano quando cambia lo zoom.
+  // id del dataset Kepler -> { geojson, res, base } (base = etichetta senza risoluzione)
+  var autoLayers = {};
+
+  function currentAutoRes() {
+    var m = store.getState().keplerGl[MAP_ID].mapState;
+    return H3Grid.autoResolution(m.zoom, m.latitude);
+  }
+
   // Carica un layer sulla mappa: GeoJSON originale (res assente) o aggregato
-  // su griglia H3 alla risoluzione res.
+  // su griglia H3 alla risoluzione res ('auto' = in base allo zoom).
   function addLayer(d, i, res) {
     var l = d.layers[i];
     var id = layerId(d, i, res);
@@ -190,8 +199,11 @@
     fetchGeojson(l)
       .then(function (geojson) {
         if (res) {
-          var agg = H3Grid.aggregate(geojson, res);
-          var label = layerLabel(d, l) + ' – H3 ris. ' + res;
+          var base = layerLabel(d, l);
+          var r = res === 'auto' ? currentAutoRes() : res;
+          var agg = H3Grid.aggregate(geojson, r);
+          var label = base + (res === 'auto' ? ' – H3 automatica (ris. ' + r + ')' : ' – H3 ris. ' + res);
+          if (res === 'auto') autoLayers[id] = { geojson: geojson, res: r, base: base };
           store.dispatch(KeplerGl.wrapTo(MAP_ID, KeplerGl.addDataToMap({
             datasets: { info: { id: id, label: label }, data: agg.data },
             options: { centerMap: true, keepExistingConfig: true },
@@ -266,7 +278,8 @@
     var btn = el('button', {
       class: 'btn' + (res ? ' h3' : '') + (on ? ' off' : ''),
       text: text,
-      title: res ? 'Aggrega gli elementi sulla griglia esagonale H3 (risoluzione ' + res + ')' : '',
+      title: res ? 'Aggrega gli elementi sulla griglia esagonale H3 (' +
+        (res === 'auto' ? 'risoluzione automatica, segue lo zoom' : 'risoluzione ' + res) + ')' : '',
       onclick: function (ev) { ev.stopPropagation(); if (busy) return; on ? removeLayer(d, i, res) : addLayer(d, i, res); }
     });
     if (busy) btn.disabled = true;
@@ -275,13 +288,20 @@
 
   function h3Picker(testo) {
     var sel = el('select', { class: 'h3res', title: 'Risoluzione della griglia H3' });
+    var auto = el('option', { value: 'auto', text: 'automatica (segue lo zoom)' });
+    if (state.h3res === 'auto') auto.selected = true;
+    sel.appendChild(auto);
     H3Grid.RISOLUZIONI.forEach(function (r) {
       var o = el('option', { value: String(r[0]), text: 'ris. ' + r[0] + ' · lato ~' + r[1] });
       if (r[0] === state.h3res) o.selected = true;
       sel.appendChild(o);
     });
     sel.addEventListener('click', function (ev) { ev.stopPropagation(); });
-    sel.addEventListener('change', function (ev) { state.h3res = Number(ev.target.value); render(); renderGrid(); });
+    sel.addEventListener('change', function (ev) {
+      var v = ev.target.value;
+      state.h3res = v === 'auto' ? 'auto' : Number(v);
+      render(); renderGrid(); updateDynamicGrid();
+    });
     return el('label', { class: 'h3pick' }, [el('span', { text: testo || 'Griglia H3 di Uber: ' }), sel]);
   }
 
@@ -300,30 +320,105 @@
     ];
   }
 
+  // Rettangolo visibile allargato di un quarto per lato, così spostando poco la mappa
+  // la griglia c'è già.
+  function gridBounds() {
+    var b = viewBounds(), dx = (b[2] - b[0]) / 4, dy = (b[3] - b[1]) / 4;
+    return [Math.max(-180, b[0] - dx), Math.max(-85, b[1] - dy), Math.min(180, b[2] + dx), Math.min(85, b[3] + dy)];
+  }
+
+  function gridLabel(res, celle) {
+    return 'Griglia H3 ' + (state.h3res === 'auto' ? 'automatica (ris. ' + res + ')' : 'ris. ' + res) +
+      ' – ' + celle.toLocaleString('it-IT') + ' celle';
+  }
+
+  // Griglia che segue la mappa: una sola, ricalcolata a ogni spostamento o zoom.
+  var DYN_ID = 'griglia-h3-mappa';
   var nGriglie = 0;
+
   function addEmptyGrid() {
-    var res = state.h3res;
-    var id = 'griglia-h3-' + (++nGriglie) + '@h3r' + res;
     state.gridError = '';
+    if (state.gridFollow && loadedIds().indexOf(DYN_ID) >= 0) {
+      store.dispatch(KeplerGl.wrapTo(MAP_ID, KeplerGl.removeDataset(DYN_ID)));
+      renderGrid();
+      return;
+    }
+    var res = state.h3res === 'auto' ? currentAutoRes() : state.h3res;
+    var id = state.gridFollow ? DYN_ID : 'griglia-h3-' + (++nGriglie) + '@h3r' + res;
     try {
-      var g = H3Grid.emptyGrid(viewBounds(), res);
-      var label = 'Griglia H3 ris. ' + res + ' (' + g.celle.toLocaleString('it-IT') + ' celle)';
+      var g = H3Grid.emptyGrid(state.gridFollow ? gridBounds() : viewBounds(), res);
+      var label = gridLabel(res, g.celle) + (state.gridFollow ? ' (segue la mappa)' : '');
       store.dispatch(KeplerGl.wrapTo(MAP_ID, KeplerGl.addDataToMap({
         datasets: { info: { id: id, label: label }, data: g.data },
         options: { centerMap: false, keepExistingConfig: true, autoCreateLayers: false },
         config: H3Grid.emptyLayerConfig(id, label)
       })));
+      if (state.gridFollow) dynKey = viewKey();
     } catch (e) {
       state.gridError = String(e.message || e);
     }
     renderGrid();
   }
 
+  function replaceData(id, label, data) {
+    store.dispatch(KeplerGl.wrapTo(MAP_ID, KeplerGl.replaceDataInMap({
+      datasetToReplaceId: id,
+      datasetToUse: { info: { id: id, label: label }, data: data },
+      options: { centerMap: false, keepExistingConfig: true, autoCreateLayers: false }
+    })));
+  }
+
+  function updateDynamicGrid() {
+    if (loadedIds().indexOf(DYN_ID) < 0) return;
+    var res = state.h3res === 'auto' ? currentAutoRes() : state.h3res;
+    try {
+      var g = H3Grid.emptyGrid(gridBounds(), res);
+      replaceData(DYN_ID, gridLabel(res, g.celle) + ' (segue la mappa)', g.data);
+      state.gridError = '';
+    } catch (e) {
+      // troppe celle a questa risoluzione: resta la griglia precedente
+      state.gridError = String(e.message || e);
+    }
+    renderGrid();
+  }
+
+  function updateAutoLayers() {
+    var loaded = loadedIds();
+    var r = currentAutoRes();
+    Object.keys(autoLayers).forEach(function (id) {
+      var a = autoLayers[id];
+      if (loaded.indexOf(id) < 0) { delete autoLayers[id]; return; }
+      if (a.res === r) return;
+      a.res = r;
+      replaceData(id, a.base + ' – H3 automatica (ris. ' + r + ')', H3Grid.aggregate(a.geojson, r).data);
+    });
+  }
+
+  // Ricalcolo quando la mappa si ferma dopo uno spostamento o uno zoom.
+  function viewKey() {
+    var m = store.getState().keplerGl[MAP_ID].mapState;
+    return [m.latitude.toFixed(5), m.longitude.toFixed(5), m.zoom.toFixed(3), m.width, m.height].join('|');
+  }
+  var dynKey = '', viewTimer;
+  store.subscribe(function () {
+    if (!store.getState().keplerGl[MAP_ID]) return;
+    var k = viewKey();
+    if (k === dynKey) return;
+    dynKey = k;
+    clearTimeout(viewTimer);
+    viewTimer = setTimeout(function () { updateDynamicGrid(); updateAutoLayers(); }, 300);
+  });
+
   var gridEl = document.getElementById('h3grid');
   function renderGrid() {
+    var follow = el('input', { type: 'checkbox' });
+    follow.checked = state.gridFollow;
+    follow.addEventListener('change', function (ev) { state.gridFollow = ev.target.checked; renderGrid(); });
+    var dyn = state.gridFollow && loadedIds().indexOf(DYN_ID) >= 0;
     gridEl.replaceChildren.apply(gridEl, [
-      h3Picker('Griglia H3 vuota sull\'area visibile: '),
-      el('button', { class: 'btn h3', text: 'Aggiungi griglia', onclick: addEmptyGrid }),
+      h3Picker('Griglia H3 vuota: '),
+      el('label', { class: 'check' }, [follow, el('span', { text: ' segue la mappa' })]),
+      el('button', { class: 'btn h3' + (dyn ? ' off' : ''), text: dyn ? 'Togli griglia' : 'Aggiungi griglia', onclick: addEmptyGrid }),
       state.gridError ? el('div', { class: 'err', text: state.gridError }) : null
     ].filter(Boolean));
   }
@@ -422,7 +517,7 @@
   var lastLoaded = '';
   store.subscribe(function () {
     var k = loadedIds().join('|');
-    if (k !== lastLoaded) { lastLoaded = k; render(); }
+    if (k !== lastLoaded) { lastLoaded = k; render(); renderGrid(); }
   });
 
   fetch('catalog.json')
