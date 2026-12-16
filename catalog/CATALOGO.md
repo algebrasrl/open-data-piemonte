@@ -1,13 +1,14 @@
 # Catalogo dataset ambientali – Regione Piemonte
 
-Generato il 2026-12-16 da [dati.piemonte.it](https://www.dati.piemonte.it) e dal [catalogo del Geoportale Piemonte](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search) con `scripts/build_catalog.py`. Selezionati 931 dataset su 2640 del catalogo regionale. Un dataset può comparire in più categorie. Non modificare a mano: rigenerarlo con lo script.
+Generato il 2026-12-16 da [dati.piemonte.it](https://www.dati.piemonte.it) e dal [catalogo del Geoportale Piemonte](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search) con `scripts/build_catalog.py`. Selezionati 933 dataset su 2640 del catalogo regionale. Un dataset può comparire in più categorie. Non modificare a mano: rigenerarlo con lo script.
 
 - [Inquinamento (aria, acqua, suolo, rumore, radiazioni)](#inquinamento) – 140 dataset
-- [Impianti produttivi e attività a impatto ambientale](#impianti-produttivi) – 83 dataset
+- [Impianti produttivi e attività a impatto ambientale](#impianti-produttivi) – 84 dataset
 - [Uso, copertura e consumo del suolo](#uso-del-suolo) – 234 dataset
 - [Ambiente, natura e territorio](#ambiente) – 705 dataset
-- [Vulnerabilità e pressioni per l'analisi degli impatti cumulativi (layer K e M della DGR Lombardia 5223/2021)](#impatti-cumulativi) – 67 dataset
+- [Vulnerabilità e pressioni per l'analisi degli impatti cumulativi (layer K e M della DGR Lombardia 5223/2021)](#impatti-cumulativi) – 68 dataset
 - [Confini amministrativi (comuni, province, regione)](#confini-amministrativi) – 3 dataset
+- [Popolazione (griglia ISTAT, recettori)](#popolazione) – 1 dataset
 
 <a id="inquinamento"></a>
 ## Inquinamento (aria, acqua, suolo, rumore, radiazioni)
@@ -202,6 +203,7 @@ Generato il 2026-12-16 da [dati.piemonte.it](https://www.dati.piemonte.it) e dal
 | [BDTRE - Area di scavo o discarica (SC_DIS)](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:801d885f-79ae-4272-ae3f-f756e2cb20f0) | Regione Piemonte | Geoportale Regione Piemonte | OGC:WFS, OGC:WMS |  | Quando necessario |
 | [BDTRE - Aree di pertinenza](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:d884ec7f-a235-49e3-8c83-c78b68acd8b1) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | OGC:WFS, OGC:WMS, WWW:LINK | CC BY 4.0 | Quando necessario |
 | [BDTRE - Binario industriale (BI_IND)](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:d437405e-cb3f-44ea-8c5e-b2235660b101) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | WWW:LINK | no limitations to public access; Condizi | Quando necessario |
+| [BDTRE - Discarica (CV_DIS)](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:ea78ca84-4430-48c8-9ea2-46e57ce116ed) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | WWW:LINK | no limitations to public access; Condizi | Quando necessario |
 | [BDTRE - Localizzazione di manufatto industriale/di trasporto (MN_INT)](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:d0301eab-f0e9-490a-92de-a3d66e28faff) | Regione Piemonte | Geoportale Regione Piemonte | OGC:WFS, OGC:WMS |  | Quando necessario |
 | [BDTRE - Manufatto industriale (MN_IND)](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:d46c5370-0cec-410c-9949-065074d8b2ff) | Regione Piemonte | Geoportale Regione Piemonte | OGC:WFS, OGC:WMS |  | Quando necessario |
 | [BDTRE - Orografia](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:089478bf-1090-48b0-ad2d-25f68561cf91) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | OGC:WFS, OGC:WMS, WWW:LINK | CC BY 4.0 | Quando necessario |
@@ -738,6 +740,7 @@ Generato il 2026-12-16 da [dati.piemonte.it](https://www.dati.piemonte.it) e dal
 | [Piani di prevenzione e gestione delle acque di prima pioggia](https://www.dati.piemonte.it/#/catalogodetail/metroto_open_ckan_ckan2_yucca_sdp_smartdatanet.it_PianiDiPrevenzioneEGestioneDelleAcqueDiPrimaPioggia_16318) | Città metropolitana di Torino | Smart Data Platform (Yucca) | CSV, ODATA | CC BY 4.0 | Mensile |
 | [Piani di prevenzione e gestione delle acque di prima pioggia e di lavaggio delle aree esterne](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/cmto:dc3cd9de-25a6-4510-ac30-75408e2ba7b1) | Città metropolitana di Torino | Geoportale Piemonte (non su dati.piemonte.it) | WWW:DOWNLOAD, WWW:LINK | no limitations to public access; Condizi | Quando necessario |
 | [Piano d'area lago di Candia - Delimitazione del parco](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/cmto:7b45edd5-d789-4312-a2bc-a234482f1a32) | Città metropolitana di Torino | Geoportale Piemonte (non su dati.piemonte.it) | OGC:WMS, WWW:LINK | CC BY 4.0 | Non pianificato |
+| [Piste da sci](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/cmto:e4281277-b2b2-4b05-9c80-cb6be3bde6ed) | Città metropolitana di Torino | Geoportale Piemonte (non su dati.piemonte.it) | WWW:LINK | CC BY 4.0 | Non pianificato |
 | [Pozzi acque minerali e termali (GEOSERVIZIO WMS)](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_cmto:94d90137-c659-4445-b83f-69e0e6c27f7f) | Città metropolitana di Torino | Geoportale Regione Piemonte | OGC:WMS | CC BY 4.0 | Sconosciuto |
 | [Pozzi acque minerali e termali - puntuale](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_cmto:2e2c1d16-7be4-4f95-9a6c-34c222006ce3) | Città metropolitana di Torino | Geoportale Regione Piemonte | OGC:CSW | CC BY 4.0 | Quando necessario |
 | [Pozzi per la ricerca di acque minerali e termali](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_cmto:0b3e2014-e8a2-4ed5-b6db-af99aef7b3d0) | Città metropolitana di Torino | Geoportale Regione Piemonte | WWW:LINK | CC BY 4.0 | Quando necessario |
@@ -1034,7 +1037,6 @@ Generato il 2026-12-16 da [dati.piemonte.it](https://www.dati.piemonte.it) e dal
 | [Piano antincendi boschivi AIB 2026-2030 - Danno potenziale funzionale](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:6abaa9e3-5cc8-41e8-b7dc-fba65fb9485e) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | WWW:DOWNLOAD, WWW:LINK | CC BY 4.0 | Quando necessario |
 | [Piano antincendi boschivi AIB 2026-2030 - Esposizione di interfaccia](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:a12f8023-3309-43e4-9ee9-cbdf66bc54eb) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | WWW:DOWNLOAD, WWW:LINK | CC BY 4.0 | Quando necessario |
 | [Piano antincendi boschivi AIB 2026-2030 - Pericolosità](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:83a15a72-15ca-4dc2-9b72-4a3692a39e4c) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | WWW:DOWNLOAD, WWW:LINK | CC BY 4.0 | Quando necessario |
-| [Piano antincendi boschivi AIB 2026-2030 - Rischio funzionale](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:7e256849-ec9a-49fe-9eb4-100b31cdf7f3) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | WWW:DOWNLOAD, WWW:LINK | CC BY 4.0 | Quando necessario |
 | [Piano antincendi boschivi AIB 2026-2030 - Rischio incendio](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:43d6aff7-0bec-4c3a-9eda-b817a075d898) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | WWW:DOWNLOAD, WWW:LINK | CC BY 4.0 | Quando necessario |
 | [Piano antincendi boschivi AIB 2026-2030 - Rischio interfaccia](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:dda5b87e-c7c8-431d-bee9-06fa179b446a) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | WWW:DOWNLOAD, WWW:LINK | CC BY 4.0 | Quando necessario |
 | [Piano antincendi boschivi AIB 2026-2030 - Tipi di combustibile](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:cf10a566-ab74-413d-8268-cf2ed3940db9) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | WWW:DOWNLOAD, WWW:LINK | CC BY 4.0 | Quando necessario |
@@ -1208,6 +1210,7 @@ Generato il 2026-12-16 da [dati.piemonte.it](https://www.dati.piemonte.it) e dal
 | [Istituti di protezione - alpine e pianura](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_cmto:a503f22b-06f2-4a9a-b4cf-7046316c834e) | Città metropolitana di Torino | Geoportale Regione Piemonte | OGC:WMS, WWW:DOWNLOAD | CC BY 4.0 | Quando necessario |
 | [PTC 2 - Centrali Biomassa](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_cmto:a78bab92-7df8-4512-bc89-7bce8d4f1270) | Città metropolitana di Torino | Geoportale Regione Piemonte | WWW:DOWNLOAD | CC BY 4.0 | Non pianificato |
 | [PTC 2 - Grande distribuzione autorizzata](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_cmto:3f1350b7-15f3-495c-a075-8c007ece3f58) | Città metropolitana di Torino | Geoportale Regione Piemonte | WWW:DOWNLOAD | CC BY 4.0 | Non pianificato |
+| [Popolazione per griglia regolare 1 km² (ISTAT, censimento 2021)](https://www.istat.it/notizia/statistiche-sulla-popolazione-per-griglia-regolare/) | ISTAT | ISTAT – Popolazione per griglia regolare | WWW:LINK, ZIP | CC BY 4.0 | decennale |
 | [Aeroporti - Aree aeroportuali - Storico](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:615abe8b-3ffb-4725-93d2-2a4234dcac0a) | Regione Piemonte | Geoportale Regione Piemonte | WWW:DOWNLOAD | CC BY 4.0 | Quando necessario |
 | [Alberi Monumentali del Piemonte: dati del censimento](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:9410f966-96b4-41ee-8f4c-ccdb60167218) | Regione Piemonte | Geoportale Regione Piemonte | OGC:WFS, OGC:WMS, WWW:LINK | CC BY 4.0 | Annuale |
 | [Aree di produzione dei Prodotti a Denominazione d'Origine Protetta (DOP) e dei prodotti ad Indicazione Geografica Protetta (IGP)](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:201a4664-f8e3-4480-818e-ff2e6c8f23bc) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | OGC:WMS, WWW:DOWNLOAD, WWW:LINK | CC BY 4.0 | Quando necessario |
@@ -1276,3 +1279,10 @@ Generato il 2026-12-16 da [dati.piemonte.it](https://www.dati.piemonte.it) e dal
 | [Confine della Regione Piemonte (ISTAT, 1 gennaio 2026)](https://www.istat.it/it/archivio/222527) | ISTAT | ISTAT – Confini delle unità amministrative | WWW:LINK, ZIP | CC BY 4.0 | annuale |
 | [Confini dei comuni del Piemonte (ISTAT, 1 gennaio 2026)](https://www.istat.it/it/archivio/222527) | ISTAT | ISTAT – Confini delle unità amministrative | WWW:LINK, ZIP | CC BY 4.0 | annuale |
 | [Confini delle province e della Città metropolitana di Torino (ISTAT, 1 gennaio 2026)](https://www.istat.it/it/archivio/222527) | ISTAT | ISTAT – Confini delle unità amministrative | WWW:LINK, ZIP | CC BY 4.0 | annuale |
+
+<a id="popolazione"></a>
+## Popolazione (griglia ISTAT, recettori)
+
+| Dataset | Titolare | Fonte | Formati | Licenza | Aggiornamento |
+|---|---|---|---|---|---|
+| [Popolazione per griglia regolare 1 km² (ISTAT, censimento 2021)](https://www.istat.it/notizia/statistiche-sulla-popolazione-per-griglia-regolare/) | ISTAT | ISTAT – Popolazione per griglia regolare | WWW:LINK, ZIP | CC BY 4.0 | decennale |

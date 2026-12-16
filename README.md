@@ -61,6 +61,20 @@ dallo ZIP; `filtro`: colonna = valore) lette da `scripts/build_portal_data.py`. 
 c'è anche il link alla versione non generalizzata (più dettagliata). Quando l'ISTAT pubblica
 l'anno nuovo basta aggiornare date e URL nel file e rigenerare il catalogo.
 
+### Popolazione su griglia regolare (ISTAT)
+
+`config/popolazione_istat.json` aggiunge la
+[popolazione del censimento 2021 per griglia regolare](https://www.istat.it/notizia/statistiche-sulla-popolazione-per-griglia-regolare/)
+dell'ISTAT: celle di 1 km² della griglia europea Eurostat (EPSG:3035) con popolazione totale,
+sesso, classi di età, paese di nascita, occupati e dimora un anno prima (Regolamento UE
+2018/1799), licenza CC BY 4.0 (note legali ISTAT). Sta nella categoria `popolazione` e serve
+come strato dei recettori nelle analisi di vulnerabilità. Il file ISTAT copre tutta Italia e
+non ha un codice di regione, quindi le opzioni `portale` di questo dataset usano
+`ritaglio`: `scripts/build_portal_data.py` scarica il confine regionale ISTAT generalizzato e
+tiene le celle il cui punto interno cade in Piemonte (25.400 celle, 4.247.836 abitanti).
+`togli` e `rinomina` scartano e rinominano colonne (`T` → `pop_totale`, `Y_GE65` →
+`eta_65_oltre`, ...). Nella scheda ci sono anche il CSV e la nota metodologica.
+
 Tra i titolari ci sono Regione Piemonte, Città metropolitana di Torino, ARPA Piemonte,
 Province e Comuni. La colonna `titolare` permette di filtrare solo i dati regionali.
 
@@ -85,6 +99,7 @@ Un dataset entra nel catalogo se ricade in almeno una categoria (può stare in p
 | `ambiente` | tutti i dataset del tema "Ambiente" del portale, più aree protette, natura, foreste, idrografia, dissesto, paesaggio |
 | `impatti_cumulativi` | i layer di vulnerabilità K e stressor M della DGR Lombardia 5223/2021 coperti da dati del Piemonte, elencati per titolo (vedi [`docs/DGR5223.md`](docs/DGR5223.md)) |
 | `confini_amministrativi` | solo i confini ISTAT di `config/confini_istat.json` (nessuna regola automatica) |
+| `popolazione` | solo la griglia di popolazione ISTAT di `config/popolazione_istat.json` (nessuna regola automatica) |
 
 La classificazione è fatta con espressioni regolari su titolo e tag (vedi
 `config/categorie.json`): può contenere qualche falso positivo o perdere qualche

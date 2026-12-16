@@ -8,7 +8,8 @@
     impianti_produttivi: 'Impianti produttivi',
     inquinamento: 'Inquinamento',
     impatti_cumulativi: 'Impatti cumulativi (DGR 5223)',
-    confini_amministrativi: 'Confini amministrativi'
+    confini_amministrativi: 'Confini amministrativi',
+    popolazione: 'Popolazione'
   };
   var STATI = {
     mappa: 'Sulla mappa',

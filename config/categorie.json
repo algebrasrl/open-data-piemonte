@@ -198,6 +198,7 @@
         "^Ppr - Aree urbanizzate",
         "^Popolazione residente per comune \\[residenti e densit[aà]\\]",
         "^Sezioni di censimento 2011- 1:10000",
+        "^Popolazione per griglia regolare 1 km²",
         "^Ppr - Siti archeologici di rilevanza regionale",
         "^Ppr - Bene ex ",
         "^Aree di produzione dei (vini|Prodotti) a Denominazione",
@@ -229,6 +230,10 @@
     "confini_amministrativi": {
       "titolo": "Confini amministrativi (comuni, province, regione)",
       "_nota": "Nessuna regola: ci entrano solo i dataset che la indicano in 'categorie' (config/confini_istat.json)."
+    },
+    "popolazione": {
+      "titolo": "Popolazione (griglia ISTAT, recettori)",
+      "_nota": "Nessuna regola: ci entrano solo i dataset che la indicano in 'categorie' (config/popolazione_istat.json)."
     }
   },
   "tag_aggiuntivi": {

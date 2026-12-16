@@ -7406,6 +7406,42 @@
    ]
   },
   {
+   "id": "geoportale_piemonte_csw_cmto:e4281277-b2b2-4b05-9c80-cb6be3bde6ed",
+   "titolo": "Piste da sci",
+   "categorie": [
+    "ambiente"
+   ],
+   "titolare": "Città metropolitana di Torino",
+   "organizzazione": "Città metropolitana di Torino",
+   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
+   "temi": [
+    "Ambiente"
+   ],
+   "tag": [
+    "RNDT",
+    "EU",
+    "Piste, sci, impianti, sport invernali, turismo",
+    "Utilizzo del territorio"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Non pianificato",
+   "metadati_modificati": "",
+   "dati_modificati": "",
+   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/cmto:e4281277-b2b2-4b05-9c80-cb6be3bde6ed",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/cmto:e4281277-b2b2-4b05-9c80-cb6be3bde6ed",
+   "descrizione": "Tratti di pendio montano attrezzato per la pratica dello sci, nelle località di Cesana T.se, Claviere, Oulx, Pragelato, Sansicario, Sauze d'Oulx,  Sauze di Cesana, e Sestriere.",
+   "risorse": [
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.cittametropolitana.torino.it"
+    },
+    {
+     "formato": "WWW:LINK",
+     "url": "http://www.cittametropolitana.torino.it/cms/territorio-urbanistica"
+    }
+   ]
+  },
+  {
    "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_cmto:94d90137-c659-4445-b83f-69e0e6c27f7f",
    "titolo": "Pozzi acque minerali e termali (GEOSERVIZIO WMS)",
    "categorie": [
@@ -15639,45 +15675,6 @@
    ]
   },
   {
-   "id": "geoportale_piemonte_csw_r_piemon:7e256849-ec9a-49fe-9eb4-100b31cdf7f3",
-   "titolo": "Piano antincendi boschivi AIB 2026-2030 - Rischio funzionale",
-   "categorie": [
-    "ambiente"
-   ],
-   "titolare": "Regione Piemonte",
-   "organizzazione": "Regione Piemonte",
-   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
-   "temi": [
-    "Ambiente"
-   ],
-   "tag": [
-    "Regionale",
-    "rischio",
-    "incendio"
-   ],
-   "licenza": "CC BY 4.0",
-   "aggiornamento": "Quando necessario",
-   "metadati_modificati": "",
-   "dati_modificati": "",
-   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:7e256849-ec9a-49fe-9eb4-100b31cdf7f3",
-   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:7e256849-ec9a-49fe-9eb4-100b31cdf7f3",
-   "descrizione": "Il rischio funzionale si riferisce agli impatti negativi che il fuoco può avere sugli elementi vulnerabili del territorio, sia culturali che ecologici, e sul loro funzionamento (es. erogazione dei servizi ecosistemici).",
-   "risorse": [
-    {
-     "formato": "WWW:LINK",
-     "url": "https://www.regione.piemonte.it/web/temi/protezione-civile-difesa-suolo-opere-pubbliche/protezione-civile"
-    },
-    {
-     "formato": "WWW:DOWNLOAD",
-     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/IncendiBoschivi/AIB_Rischio_funzionale.zip"
-    },
-    {
-     "formato": "WWW:DOWNLOAD",
-     "url": "https://protciv.igr.piemonte.it/it/map/protciv_incendi/AIB_Rischio_funzionale.zip"
-    }
-   ]
-  },
-  {
    "id": "geoportale_piemonte_csw_r_piemon:43d6aff7-0bec-4c3a-9eda-b817a075d898",
    "titolo": "Piano antincendi boschivi AIB 2026-2030 - Rischio incendio",
    "categorie": [
@@ -20771,6 +20768,80 @@
    ]
   },
   {
+   "id": "istat_griglia_popolazione_2021_piemonte",
+   "titolo": "Popolazione per griglia regolare 1 km² (ISTAT, censimento 2021)",
+   "categorie": [
+    "impatti_cumulativi",
+    "popolazione"
+   ],
+   "titolare": "ISTAT",
+   "organizzazione": "ISTAT",
+   "fonte": "ISTAT – Popolazione per griglia regolare",
+   "temi": [],
+   "tag": [
+    "popolazione",
+    "censimento",
+    "griglia",
+    "GEOSTAT",
+    "Eurostat",
+    "ISTAT",
+    "recettori"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "decennale",
+   "metadati_modificati": "",
+   "dati_modificati": "2021-12-31",
+   "url_portale": "https://www.istat.it/notizia/statistiche-sulla-popolazione-per-griglia-regolare/",
+   "url_sorgente": "https://www.istat.it/notizia/statistiche-sulla-popolazione-per-griglia-regolare/",
+   "descrizione": "Popolazione legale del censimento permanente 2021 distribuita sulla griglia europea di Eurostat con celle di 1 km² (ETRS89-LAEA, EPSG:3035), con le variabili del Regolamento UE 2018/1799: popolazione totale, maschi, femmine, classi di età (meno di 15, 15-64, 65 e oltre), nati in Italia, in altro paese UE e fuori UE, occupati, stessa dimora un anno prima, altra dimora un anno prima in Italia o all'estero. L'ISTAT ha geocodificato la popolazione da indirizzi ed edifici del Registro statistico di base dei luoghi (vedi nota metodologica). Il file originale copre tutta Italia; sulla mappa ci sono solo le celle con il punto interno in Piemonte (confine regionale ISTAT generalizzato). Utile come recettore nelle analisi di vulnerabilità.",
+   "risorse": [
+    {
+     "formato": "ZIP",
+     "url": "https://www.istat.it/wp-content/uploads/2023/07/GrigliaPop2021_Ind_ITA.zip"
+    },
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.istat.it/wp-content/uploads/2023/07/GrigliaPop2021_Ind_ITA_CSV.zip"
+    },
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.istat.it/wp-content/uploads/2023/07/NotaMetodologicaGriglia2021-Ind.pdf"
+    }
+   ],
+   "portale": {
+    "layer": "^GrigliaPop2021_Ind_ITA$",
+    "nome": "Popolazione 2021 (1 km²)",
+    "ritaglio": {
+     "url": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+     "layer": "^Reg\\d{8}_g",
+     "filtro": {
+      "COD_REG": 1
+     }
+    },
+    "togli": [
+     "Shape_Leng",
+     "Shape_Area"
+    ],
+    "rinomina": {
+     "GRD_ID": "id_cella",
+     "CNTR_ID": "paese",
+     "T": "pop_totale",
+     "M": "maschi",
+     "F": "femmine",
+     "Y_LT15": "eta_0_14",
+     "Y1564": "eta_15_64",
+     "Y_GE65": "eta_65_oltre",
+     "NAT": "nati_italia",
+     "EU_OTH": "nati_altro_ue",
+     "OTH": "nati_extra_ue",
+     "EMP": "occupati",
+     "SAME": "stessa_dimora_1_anno",
+     "CHG_IN": "altra_dimora_italia",
+     "CHG_OUT": "altra_dimora_estero"
+    }
+   }
+  },
+  {
    "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:615abe8b-3ffb-4725-93d2-2a4234dcac0a",
    "titolo": "Aeroporti - Aree aeroportuali - Storico",
    "categorie": [
@@ -22727,6 +22798,38 @@
    "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:d437405e-cb3f-44ea-8c5e-b2235660b101",
    "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:d437405e-cb3f-44ea-8c5e-b2235660b101",
    "descrizione": "Appartiene al tema \"Ferrovie\" della BDTRE (Base Dati Territoriale di Riferimento degli Enti) che descrive il trasporto che avviene su binari, qualunque sia la sua specializzazione. Definisce la via di scorrimento di mezzi di sollevamento o piani inclinati con rotaie disposti a fianco di condotte forzate.\n\nComprende tutti gli impianti di tipo industriale di collegamento interno e di trasporto dei materiali di lavorazione in ambito locale.\n\n\n\nIl dato è fruibile singolarmente tramite utilizzo del servizio WFS relativo allo strato prioritario corrispondente tramite la risorsa on-line indicata sul metadato padre (BDTRE - Base Dati Territoriale di Riferimento degli Enti).",
+   "risorse": [
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.regione.piemonte.it/web/temi/ambiente-territorio/territorio/infrastruttura-geografica-cartografia"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_piemonte_csw_r_piemon:ea78ca84-4430-48c8-9ea2-46e57ce116ed",
+   "titolo": "BDTRE - Discarica (CV_DIS)",
+   "categorie": [
+    "impianti_produttivi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1613B - Sistema informativo territoriale e ambientale",
+   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
+   "temi": [],
+   "tag": [
+    "localizzazioni",
+    "db topografici",
+    "BDTRE",
+    "Utilizzo del territorio",
+    "discarica",
+    "classe BDTRE"
+   ],
+   "licenza": "no limitations to public access; Condizioni sconosciute",
+   "aggiornamento": "Quando necessario",
+   "metadati_modificati": "",
+   "dati_modificati": "",
+   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:ea78ca84-4430-48c8-9ea2-46e57ce116ed",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:ea78ca84-4430-48c8-9ea2-46e57ce116ed",
+   "descrizione": "Appartiene al tema \"Cave -discariche\"  della BDTRE (Base Dati Territoriale di Riferimento degli Enti) che descrive le aree che sfruttando il suolo sul quale insistono (cave, minere), si distinguono dalle pertinenze ordinarie per il tipo di attività che vi si svolgono. Definisce un'area adibita a discarica di rifiuti di varia natura.\n\n\n\nIl dato è fruibile singolarmente tramite utilizzo del servizio WFS relativo allo strato prioritario corrispondente tramite la risorsa on-line indicata sul metadato padre (BDTRE - Base Dati Territoriale di Riferimento degli Enti).",
    "risorse": [
     {
      "formato": "WWW:LINK",
