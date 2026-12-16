@@ -22,6 +22,7 @@ import json
 import os
 import subprocess
 import sys
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,6 +30,9 @@ CATALOG = "catalog/datasets.json"
 CONVERTER = "scripts/build_portal_data.py"
 MAX_MODIFICATI = 80  # oltre questo numero il controllo completo lo fa il build su main
 PER_TIPO = 3
+# catalogo del sito pubblicato: il campione preferisce i dataset che lì sono sulla mappa
+PUBBLICATO = os.environ.get("CATALOGO_PUBBLICATO",
+                            "https://algebrasrl.github.io/open-data-piemonte/catalog.json")
 
 DOWNLOAD = {"WWW:DOWNLOAD", "ZIP", "BINARY", "GEOJSON", "SHP", "KML", "GPKG"}
 WFS = {"OGC:WFS", "WFS"}
@@ -65,10 +69,25 @@ def firma(d: dict) -> str:
     return json.dumps([risorse, d.get("portale")], sort_keys=True)
 
 
+def sulla_mappa_pubblicato() -> set[str]:
+    """Id dei dataset sulla mappa nel sito pubblicato (vuoto se non raggiungibile)."""
+    try:
+        req = urllib.request.Request(PUBBLICATO, headers={"User-Agent": "open-data-piemonte-ci"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            cat = json.load(r)["datasets"]
+        return {e["id"] for e in cat if e.get("stato") == "mappa"}
+    except Exception as e:
+        notice("warning", "Catalogo pubblicato non leggibile", f"{PUBBLICATO}: {e}; campione scelto a caso")
+        return set()
+
+
 def campione(datasets: list[dict]) -> list[str]:
-    """Pochi dataset per tipo, sempre gli stessi (ordinati per hash dell'id, così sono vari)."""
+    """Pochi dataset per tipo, sempre gli stessi a parità di catalogo: prima quelli che nel sito
+    pubblicato sono sulla mappa (così un errore indica una regressione e non un sito esterno giù),
+    poi in ordine di hash dell'id, così sono vari."""
+    ok = sulla_mappa_pubblicato()
     per_tipo: dict[str, list[str]] = {}
-    for d in sorted(datasets, key=lambda d: hashlib.sha1(d["id"].encode()).hexdigest()):
+    for d in sorted(datasets, key=lambda d: (d["id"] not in ok, hashlib.sha1(d["id"].encode()).hexdigest())):
         t = tipo(d)
         if t and len(per_tipo.setdefault(t, [])) < (1 if t == "portale" else PER_TIPO):
             per_tipo[t].append(d["id"])
