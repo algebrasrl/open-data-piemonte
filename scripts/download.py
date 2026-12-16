@@ -77,7 +77,7 @@ def fetch(url: str, dest_dir: Path, fmt: str, max_bytes: int | None) -> tuple[Pa
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--categoria", action="append", help="inquinamento, impianti_produttivi, uso_del_suolo, ambiente (ripetibile)")
+    ap.add_argument("--categoria", action="append", help="inquinamento, impianti_produttivi, uso_del_suolo, ambiente, impatti_cumulativi (ripetibile)")
     ap.add_argument("--cerca", help="filtra per testo nel titolo (case-insensitive)")
     ap.add_argument("--formato", action="append", help=f"formati da scaricare (default: {', '.join(sorted(DOWNLOADABLE))})")
     ap.add_argument("--max-mb", type=float, default=200, help="salta i file più grandi (default 200 MB, 0 = nessun limite)")
