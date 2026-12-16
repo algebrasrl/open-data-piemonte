@@ -7,7 +7,8 @@
     uso_del_suolo: 'Uso del suolo',
     impianti_produttivi: 'Impianti produttivi',
     inquinamento: 'Inquinamento',
-    confini_amministrativi: 'Confini amministrativi'
+    confini_amministrativi: 'Confini amministrativi',
+    popolazione: 'Popolazione'
   };
   var STATI = {
     mappa: 'Sulla mappa',

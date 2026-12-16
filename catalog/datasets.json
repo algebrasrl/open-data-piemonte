@@ -1,6 +1,6 @@
 {
- "generato_il": "2026-12-15",
- "totale_catalogo": 2642,
+ "generato_il": "2026-12-16",
+ "totale_catalogo": 2640,
  "datasets": [
   {
    "id": "geoportale_piemonte_csw_arlpa_to:07.09.02-D_2012-01-25-12:00",
@@ -3114,39 +3114,6 @@
     {
      "formato": "ESRI:REST",
      "url": "https://webgis.arpa.piemonte.it/server/rest/services/rischi_naturali/SIVA_catasto/MapServer"
-    }
-   ]
-  },
-  {
-   "id": "aree_protette_alpi_mar_ckan_ckan2_yucca_sdp_smartdatanet.it_Prova1_32763",
-   "titolo": "Prova1",
-   "categorie": [
-    "ambiente"
-   ],
-   "titolare": "Area ....",
-   "organizzazione": "CSI-Piemonte",
-   "fonte": "Smart Data Platform (Yucca)",
-   "temi": [
-    "Ambiente"
-   ],
-   "tag": [
-    "Ambiente"
-   ],
-   "licenza": "CC BY 4.0",
-   "aggiornamento": "Annuale",
-   "metadati_modificati": "2026-02-18T14:55:58.408+0000",
-   "dati_modificati": "2026-02-18T00:00:00.000+0000",
-   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/aree_protette_alpi_mar_ckan_ckan2_yucca_sdp_smartdatanet.it_Prova1_32763",
-   "url_sorgente": "https://userportal.smartdatanet.it/userportal/#/dataexplorer/dataset/aree_protette_alpi_mar/Prova1_32763",
-   "descrizione": "Prova1 diversa",
-   "risorse": [
-    {
-     "formato": "ODATA",
-     "url": "https://api.smartdatanet.it:443/api/Prova1_32763/"
-    },
-    {
-     "formato": "CSV",
-     "url": "https://api.smartdatanet.it:443/api/Prova1_32763/download/32763/all"
     }
    ]
   },
@@ -14376,7 +14343,7 @@
    "licenza": "CC BY 4.0",
    "aggiornamento": "Quotidiano",
    "metadati_modificati": "2024-12-04T23:00:00.000+0000",
-   "dati_modificati": "2026-12-14T23:00:00.000+0000",
+   "dati_modificati": "2026-12-15T23:00:00.000+0000",
    "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:040307ac-86dc-4f67-b6a5-1063107431a7",
    "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:040307ac-86dc-4f67-b6a5-1063107431a7",
    "descrizione": "Il dataset rappresenta le fasi operative relative ai Comuni e agli Enti di Area vasta, ossia la risposta data dall'insieme delle azioni e contromisure messe in atto da Soggetti Istituzionali e non, appartenenti ad un Sistema di Protezione Civile, per fronteggiare gli eventi e contrastarne gli effetti negativi su un territorio.\n\nLe Fasi Operative indicate nei Piani di Protezione Civile sono:\n\n- FASE DI ATTENZIONE\n- FASE DI PREALLARME\n- FASE DI ALLARME\n\nPer ciascuna delle Fasi Operative si definisce il quadro procedurale di riferimento esplicitando per le Amministrazioni interessate:\n\n-\tuna indicazione relativa alla comunicazione tra Enti;\n-\tuna classe di azione principale che riassume la “natura” delle attività svolte nella fase;\n-\tla declinazione dell’azione principale sull’ambito operativo e su quello delle risorse.\n\nLe Fasi Operative sono disposte, dichiarate ed attivate dall’Autorità di Protezione Civile competente per territorio e, seppur collegate ai livelli di allerta, non ne discendono automaticamente e consequenzialmente.\nEsse, infatti, sono strettamente collegate ai dati di monitoraggio e sorveglianza in tempo reale osservati sul territorio ed alla situazione contingente in essere.",
@@ -16253,41 +16220,6 @@
     {
      "formato": "OGC:WMS",
      "url": "https://geomap.reteunitaria.piemonte.it/ws/vtdifsuolo/rp-01/pgrawms/wms_vtdifsuolo_pgra"
-    }
-   ]
-  },
-  {
-   "id": "geoportale_piemonte_csw_r_piemon:23cf548d-9fab-4bab-96db-a10ebfb2d520",
-   "titolo": "PIT Monviso: dati Interreg Aqua III",
-   "categorie": [
-    "ambiente"
-   ],
-   "titolare": "Regione Piemonte",
-   "organizzazione": "Regione Piemonte - A1601D - Biodiversità e aree naturali",
-   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
-   "temi": [
-    "Ambiente"
-   ],
-   "tag": [
-    "Distribuzione delle specie",
-    "Habitat e biotopi",
-    "Siti protetti"
-   ],
-   "licenza": "CC BY 4.0",
-   "aggiornamento": "Sconosciuto",
-   "metadati_modificati": "",
-   "dati_modificati": "",
-   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:23cf548d-9fab-4bab-96db-a10ebfb2d520",
-   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:23cf548d-9fab-4bab-96db-a10ebfb2d520",
-   "descrizione": "PIT Monviso: dati Interreg Aqua III. Dati raccolti nel progetto europeo PIT Monviso - Interreg Aqua III per il censimento di specie e ambienti acquatici. In particolare i dati pubblicati si riferiscono a: siti di riproduzione di anfibi, siti di campionamento di invertebrati acquatici, siti di rilevamento flora e localizzazione risorgive.\n\n\n\nSito ufficiale del progetto: http://www.monviso.eu/index.aspx",
-   "risorse": [
-    {
-     "formato": "WWW:LINK",
-     "url": "http://www.csipiemonte.it"
-    },
-    {
-     "formato": "WWW:LINK",
-     "url": "https://www.parcomonviso.eu/attivita/i-progetti-internazionali/il-progetto-pit-monviso"
     }
    ]
   },
@@ -18953,7 +18885,7 @@
    "licenza": "CC BY 4.0",
    "aggiornamento": "Continuo",
    "metadati_modificati": "2026-11-05T23:00:00.000+0000",
-   "dati_modificati": "2026-12-14T23:00:00.000+0000",
+   "dati_modificati": "2026-12-15T23:00:00.000+0000",
    "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:5202db04-0c5f-4417-b9af-de3949066860",
    "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:5202db04-0c5f-4417-b9af-de3949066860",
    "descrizione": "Rete del Patrimonio Escursionistico del Piemonte (RPE): itinerari. \nLa Regione Piemonte, con la Legge Regionale 12/2010 e il relativo regolamento del 2012, ha istituito la Rete Regionale dei Percorsi Escursionistici (RPE), un fondamentale strumento di pianificazione territoriale sviluppato in collaborazione con Province ed enti locali. La creazione e gestione della rete si basano su un ampio lavoro di coordinamento, con il contributo del Club Alpino Italiano (CAI), e il coordinamento e la validazione dell’istituto per le Piante da Legno e l’Ambiente (IPLA).\nIl sistema informativo RPE (Rete del Patrimonio Escursionistico del Piemonte) è stato sviluppato per centralizzare e semplificare le richieste di accatastamento dei percorsi e la registrazione degli itinerari da parte dei vari enti richiedenti. Attraverso il sistema, è possibile mantenere aggiornate le informazioni sulla rete escursionistica, facilitando la gestione e l’aggiornamento continuo del patrimonio di percorsi e itinerari disponibili.\nL'accesso al sistema è esclusivamente dedicato agli enti e ai tecnici abilitati o delegati.",
@@ -19022,7 +18954,7 @@
    "licenza": "CC BY 4.0",
    "aggiornamento": "Continuo",
    "metadati_modificati": "2026-11-05T23:00:00.000+0000",
-   "dati_modificati": "2026-12-14T23:00:00.000+0000",
+   "dati_modificati": "2026-12-15T23:00:00.000+0000",
    "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:3e4d855e-bf70-4a85-a77a-ea8731ed9fd8",
    "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:3e4d855e-bf70-4a85-a77a-ea8731ed9fd8",
    "descrizione": "Rete del Patrimonio Escursionistico del Piemonte (RPE): segnalazioni RPE pervenute. \n\nLa Regione Piemonte, con la Legge Regionale 12/2010 e il relativo regolamento del 2012, ha istituito la Rete Regionale dei Percorsi Escursionistici (RPE), un fondamentale strumento di pianificazione territoriale sviluppato in collaborazione con Province ed enti locali. La creazione e gestione della rete si basano su un ampio lavoro di coordinamento, con il contributo del Club Alpino Italiano (CAI), e il coordinamento e la validazione dell’istituto per le Piante da Legno e l’Ambiente (IPLA).\nIl sistema informativo RPE (Rete del Patrimonio Escursionistico del Piemonte) è stato sviluppato per centralizzare e semplificare le richieste di accatastamento dei percorsi e la registrazione degli itinerari da parte dei vari enti richiedenti. \nL'accesso al sistema è unicamente dedicato agli enti o ai tecnici abilitati o delegati.\n\n\nIl livello informativo contiene le segnalazioni relative ai percorsi e agli itinerari della Rete Escursionistica del Piemonte corredate da punti foto georiferiti che individuano la problematica, oggetto della segnalazione.",
@@ -23088,7 +23020,7 @@
    "licenza": "CC BY 4.0",
    "aggiornamento": "Continuo",
    "metadati_modificati": "2025-03-05T23:00:00.000+0000",
-   "dati_modificati": "2026-12-14T23:00:00.000+0000",
+   "dati_modificati": "2026-12-15T23:00:00.000+0000",
    "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_arpa_csw_isotc211_geoportale_arpa_piemonte_arlpa_to:16.01.01-D_2015-05-19:13:20",
    "url_sorgente": "https://webgis.arpa.piemonte.it/gpserver_arpa/catalog/search/resource/details.page?uuid=arlpa_to:16.01.01-D_2015-05-19:13:20",
    "descrizione": "L'indagine sulle coperture degli edifici potenzialmente contenenti amianto rientra nel quadro del \"Progetto regionale di protezione, decontaminazione, smaltimento e bonifica dell'ambiente ai fini della difesa dai pericoli derivanti dall'amianto\" 2010-2014.Il progetto è stato avviato sperimentalmente da Arpa Piemonte nel 2012 ed è entrato nella fase operativa ad inizio 2013 attraverso la collaborazione fra la Struttura Sistema Informativo Geografico Ambientale che cura da diversi anni lo sviluppo di metodologie e modelli di telerilevamento e classificazione di immagini aerofotografiche e satellitari, il Polo regionale Amianto e i Dipartimenti provinciali dell'Agenzia. Il progetto di mappatura è basato su tecniche di telerilevamento e GIS (Sistemi Informativi Geografici) e sull'impiego di una metodologia di indagine speditiva, applicabile su area vasta e basata esclusivamente sull'utilizzo di dati già esistenti ed in particolare dei dati derivanti dalla ripresa aerea fotogrammetrica realizzata dalla Regione Piemonte nel 2009-2010 (ortoimmagini con riprese nelle bande del visibile e dell'infrarosso vicino con risoluzione al suolo di 40 cm). \nIn questa fase, la mappatura è stata effettuata utilizzando una serie di criteri, che hanno consentito di selezionare le aree prioritarie e più significative del territorio: in particolare sono stati presi in considerazione i comuni più densamente abitati mentre sono state escluse le zone a quote superiori ai 1000 m, in quanto scarsamente antropizzate e comunque povere di insediamenti industriali rilevanti.A tale scopo sono stati presi in considerazione i comuni piemontesi con più di 10.000 abitanti, in base ai dati del censimento ISTAT 2011.L'area complessiva di indagine ha incluso anche molti altri comuni minori limitrofi a quelli principali. In questa prima fase sono stati indagati 9.200 kmq per 3.200.000 abitanti pari al 75% della popolazione regionale.La metodologia si è orientata sull'utilizzo di tecniche di analisi e di classificazione automatica di tipo \"object oriented\" per estrarre dalle ortofoto un livello di 'possibile presenza di cemento amianto' secondo la risposta spettrale degli oggetti territoriali ed in una successiva elaborazione in ambiente GIS per la definizione puntuale degli edificati implicati.Dall'indagine è derivata una banca dati georeferenziata degli edifici (residenziali, industriali, agricoli e di servizi) con coperture potenzialmente contenenti amianto. A partire dal 2014 i dati derivanti dalla fase di telerilevamento sono stati messi a disposizione dei tecnici dei dipartimenti di Arpa per le successive fasi di verifica in campo, attraverso un'applicazione webgis. Nel mese di febbraio 2018 i dati tabellari pubblicati sono stati integrati delle informazioni sulla tipologia dell'edificio e della quantità stimata di amianto.Nel 2019 è stata avviata un¿attività sperimentale finalizzata allo studio e messa a punto di nuove tecniche di analisi di immagine basate su deep learning con reti neurali per il riconoscimento e la classificazione delle coperture in cemento amianto. La sperimentazione è stata condotta al fine di realizzare la mappatura a scala regionale, estendendo lo studio a tutti i territori non inclusi nella prima area di studio prioritaria (circa 15.000 kmq) e di monitorare nel tempo le trasformazioni delle coperture in amianto già oggetto di verifica con sopralluogo all¿interno dell¿area prioritaria.Per l¿addestramento del modello su base multitemporale sono state utilizzate tutte le ortoimmagini disponibili su scala regionale nel periodo di riferimento ed in particolare le riprese del volo regionale ICE del 2010, le riprese AGEA 2015, 2018 e le più recenti immagini disponibili sul territorio regionale del servizio Google Maps (date variabili 2018-2020, \"Map data  © 2018,2019,2020 Google\").Per approfondire, si rimanda all'articolo pubblicato su Geomedia https://mediageo.it/ojs/index.php/GEOmedia/article/view/1832/1675). La mappatura è in costante aggiornamento da parte dei tecnici Arpa: i punti delle coperture (o porzioni di coperture) identificate tramite telerilevamento sono successivamente verificati in campo e classificati con \"potenziale presenza di amianto\" o come \"bonificati\", sulla base degli esiti del sopralluogo.La fase di verifica ed integrazione dei risultati attraverso fotointerpretazione tradizionale e, ove possibile, attraverso i rilievi in campo ha consentito di definire un geodatabase finale sufficientemente collaudato.\nA giugno 2024, per fornire il quadro regionale più esaustivo possibile sulle coperture potenzialmente contenenti amianto, il dataset si è arricchito dei punti individuati da telerilevamento e tecniche di analisi di immagine basate su deep learning con reti neurali, ma ancora da sottoporre a verifica in situ. Per questi punti, si fa presente che si riferiscono allo stato di fatto del 2018 (anche se alcune aree, già disponibili attraverso il sevizio di Google Map al momento dell'analisi, sono aggiornate al 2020) pertanto alcuni punti potrebbero oggi ricadere su casi successivamente bonificati. Si precisa che la mappatura speditiva dei punti da verificare ricopre l'ambito territoriale dei Comuni sino ad oggi non riguardati da verifiche e sopralluoghi. Inoltre si segnala che le informazioni relative alle coperture verificate si riferiscono alla data del sopralluogo condotto dai tecnici di Arpa Piemonte. Il geodatabase concorre anche alla costituzione del quadro nazionale della mappatura amianto cosiddetto \"Info Amianto PA\" coordinato dal Ministero dell'Ambiente e della Sicurezza Energetica (MITE), per il quale la Regione Piemonte con il supporto dell'Arpa effettuata una consegna annuale sullo stato della mappatura piemontese. Il presente geoservizio è aggiornato quotidianamente, man mano che le attività di verifica e sopralluogo procedono, mentre il dataset disponibile in download è aggiornato settimanalmente.",
@@ -25991,7 +25923,7 @@
    "licenza": "CC BY 4.0",
    "aggiornamento": "Continuo",
    "metadati_modificati": "2024-09-16T22:00:00.000+0000",
-   "dati_modificati": "2026-12-14T23:00:00.000+0000",
+   "dati_modificati": "2026-12-15T23:00:00.000+0000",
    "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:0cebb371-031c-4d5c-b357-c2c990f8827f",
    "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:0cebb371-031c-4d5c-b357-c2c990f8827f",
    "descrizione": "N.B. Il dataset non è più aggiornato in quanto la competenza sulle aziende soggette a direttiva Seveso è passata al livello nazionale.\n\nI dati rappresentano l’area occupata dagli stabilimenti Seveso iscritti nel registro regionale ai sensi della l.r. 32/92 sulla base delle regole dettate dal d.lgs. 334/1999. Considerato che nel giugno 2015 è stato pubblicato il d.lgs. 105/2015 che abroga il d.lgs. 334/1999 e recepisce la nuova direttiva in tema di prevenzione dei pericoli di incidente rilevante (seveso ter -dir 2012/18/UE), i dati riportati sono da considerare transitori e non definitivi sino al 1 giugno 2016 in cui sarà fornito il nuovo elenco ai sensi del d.lgs. 105/2015. Il presente elenco contiene tuttavia un primo aggiornamento (1 marzo 2016) dei dati pervenuti ai sensi del d.lgs. 105/2015 .\n\nL'area è quella racchiusa nel perimetro della superficie di proprietà del gestore e quindi comprende, oltre agli impianti produttivi, tutte le altre aree dedicate ai servizi accessori. Le informazioni sono inserite e gestite nel SIAR - Sistema Informativo Attività a Rischio di incidente rilevante. Oltre alla georeferenziazione areale, gli stabilimenti sono descritti dalle seguenti informazioni: anagrafica, sede legale, struttura organizzativa, posizione rispetto alla normativa Seveso, attività amministrativa (documenti inviati: Notifica, rapporto di sicurezza, cronoprogramma, aggravio di rischio, ecc.), attività di controllo (verifiche sul sistema di gestione della sicurezza, istruttorie tecniche, verifica prescrizioni e verifiche di sorveglianza), sostanze detenute (stato fisico, quantità, ecc.), ipotesi incidentali (georeferenziazione, area/impianto di produzione, tipologia incidentale, sostanze generanti, frequenza di accadimento, scenari incidentali, aree di danno -distanza elevata letalità, distanza inizio letalità, ecc.-, centro di pericolo) e stato autorizzativo relativamente alla prevenzione incendi.\n\nSono inoltre presenti informazioni sull'esistenza del piano di emergenza dello stabilimento specifico per l'aspetto dei rischi industriali. \n\nL'area di proprietà è dichiarata dai gestori degli stabilimenti ed è caricato nel SIAR dalla Regione Piemonte.\n\nIl dato reso disponibile per il download mette a disposizione il centroide dello stabilimento con alcune informazioni sintetiche legate allo stabilimento.",
@@ -26589,7 +26521,7 @@
    "licenza": "CC BY 4.0",
    "aggiornamento": "Continuo",
    "metadati_modificati": "2024-05-06T22:00:00.000+0000",
-   "dati_modificati": "2026-12-14T23:00:00.000+0000",
+   "dati_modificati": "2026-12-15T23:00:00.000+0000",
    "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:a95f28fe-3645-4ce2-833e-3c52bd14d845",
    "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:a95f28fe-3645-4ce2-833e-3c52bd14d845",
    "descrizione": "I dati relativi alle derivazioni idriche sono contenuti nel sistema informativo delle Risorse idriche (SIRI) nella Componente Derivazioni idriche che contiene i dataset relativi ai punti di prelievo (prese da acque superficiali, pozzi, sorgenti, fontanili e trincee drenanti) e di restituzione.\nL'inserimento e l’aggiornamento dei dati è in carico alle Province, ciascuna per la parte del territorio di propria competenza. La frequenza di aggiornamento è variabile.\nL’accesso al SIRI è riservato alla Pubblica Amministrazione, tuttavia è disponibile un servizio webgis ad accesso libero per la consultazione e lo scarico dei punti di prelievo e di restituzione descritti con un sottoinsieme di dati contenuti nel SIRI.\n\nNel Sistema Conoscenza Ambientali vengono messe a disposizione funzioni di ricerca sia alfanumeriche sia geografiche sulle informazioni esposte dal servizio, una scheda di dettaglio per ogni derivazione. \nLa geometria della derivazione esposta in Sistema Conoscenza Ambientale e nel servizio WMS realizzato è una geometria di sintesi calcolata come baricentro/centroide dell'area in cui sono posizionati i punti di prelievo, di restituzione e le opere di trasposto. Nel servizio WMS sono rese disponibili le sole Derivazioni in stato autorizzato. \nNel servizio ad accesso riservato per gli utenti della PA in Sistema Conoscenza Ambientali sono invece rese disponibili oltre alle derivazioni in stato autorizzato anche le derivazioni in stato \"proposto\" e in stato \"cessato\".\nViene reso disponibile un servizio WFS (vers 2.0) di tipo Complex Feature, per utilizzare questo tipo di servizio si consiglia di utilizzare - ad esempio - il plugin di QGIS: 'WFS 2.0 Client'. Url del WFS 2.0:\nhttps://gisserver.territorio.csi.it/geoserver/decsiraogc_derivazioni/wfs?service=wfs&version=1.1.0&request=getcapabilities",
@@ -27759,53 +27691,6 @@
     {
      "formato": "WWW:DOWNLOAD",
      "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/Acqua/stato_quantitativo.zip"
-    }
-   ]
-  },
-  {
-   "id": "geoportale_piemonte_csw_r_piemon:274504fb-2c98-49f6-890c-0ec3f1bfcb58",
-   "titolo": "Pozzi",
-   "categorie": [
-    "inquinamento",
-    "impianti_produttivi",
-    "ambiente"
-   ],
-   "titolare": "Regione Piemonte",
-   "organizzazione": "Regione Piemonte - A1600A - DIREZIONE AMBIENTE, ENERGIA E TERRITORIO",
-   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
-   "temi": [
-    "Ambiente"
-   ],
-   "tag": [
-    "prelievo da pozzo",
-    "derivazioni",
-    "Impianti agricoli e di acquacoltura",
-    "Risorse energetiche",
-    "Produzione e impianti industriali",
-    "A5 PRESSIONE - processi energetici",
-    "A2 PRESSIONE - agricoltura, foreste, allevamento, pesca",
-    "B4 STATO - idrosfera (idrografia, qualita' delle acque, bilancio idrico)",
-    "C4 RISPOSTE - tutela, prevenzione, autorizzazioni e certificazioni ambientali",
-    "A3 PRESSIONE - attivita' produttive nell'industria e nell'artigianato",
-    "RNDT",
-    "EU",
-    "Regionale"
-   ],
-   "licenza": "CC BY 4.0",
-   "aggiornamento": "Continuo",
-   "metadati_modificati": "",
-   "dati_modificati": "",
-   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:274504fb-2c98-49f6-890c-0ec3f1bfcb58",
-   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:274504fb-2c98-49f6-890c-0ec3f1bfcb58",
-   "descrizione": "Il dataset rappresenta i punti di presa da pozzi. \n\nI dati presentati sono una parte di quelli gestiti nel Sistema Informativo delle Risorse Idriche SIRI della Regione Piemonte – Componente delle Derivazioni idriche.\n\nL'inserimento e l’aggiornamento dei dati è in carico delle Province piemontesi che ne sono altresì titolari, ciascuna per la parte del territorio di propria competenza. La frequenza di aggiornamento è variabile nelle diverse Province. \n\nI dati sono consultabili attraverso:\n- Servizio Webgis Sistema Informativo Risorse Idriche\n- Sistema Conoscenze Ambientali\n\n\nServizio Webgis Sistema Informativo Risorse Idriche:\nPer ciascun punto di presa sono rese disponibili le seguenti informazioni: \n\ncodice assegnato ai sensi della L.R. 22/99 - CODICE_ROC; codice rilievo- C_RILIEVO; stato pratica (autorizzato/concesso, istanza) - S_PRATICA; informazioni relative alla localizzazione, in particolare Provincia e Comune -PROVINCIA, COMUNE; tipo di falda captata (Superficiale/Profonda) - C_IDRICO, periodo in cui viene effettuato il prelievo – PERIODO; portata massima e media di concessione -  Q_MAX,  Q_MEDIA; coordinate del punto di presa espressa nel sistema di riferimento UTM WGS84 - UTM_X, UTM_Y.\n\nPer i pozzi ad uso idropotabile la georeferenziazione non è resa disponibile nello scarico dati.",
-   "risorse": [
-    {
-     "formato": "WWW:LINK",
-     "url": "https://www.regione.piemonte.it"
-    },
-    {
-     "formato": "WWW:LINK",
-     "url": "https://servizi.regione.piemonte.it/catalogo/sistema-conoscenze-ambientali"
     }
    ]
   },
@@ -29102,6 +28987,79 @@
      "url": "https://gisserver.territorio.csi.it/geoserver/decsiraogc_zones_prqa_historic/wfs?"
     }
    ]
+  },
+  {
+   "id": "istat_griglia_popolazione_2021_piemonte",
+   "titolo": "Popolazione per griglia regolare 1 km² (ISTAT, censimento 2021)",
+   "categorie": [
+    "popolazione"
+   ],
+   "titolare": "ISTAT",
+   "organizzazione": "ISTAT",
+   "fonte": "ISTAT – Popolazione per griglia regolare",
+   "temi": [],
+   "tag": [
+    "popolazione",
+    "censimento",
+    "griglia",
+    "GEOSTAT",
+    "Eurostat",
+    "ISTAT",
+    "recettori"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "decennale",
+   "metadati_modificati": "",
+   "dati_modificati": "2021-12-31",
+   "url_portale": "https://www.istat.it/notizia/statistiche-sulla-popolazione-per-griglia-regolare/",
+   "url_sorgente": "https://www.istat.it/notizia/statistiche-sulla-popolazione-per-griglia-regolare/",
+   "descrizione": "Popolazione legale del censimento permanente 2021 distribuita sulla griglia europea di Eurostat con celle di 1 km² (ETRS89-LAEA, EPSG:3035), con le variabili del Regolamento UE 2018/1799: popolazione totale, maschi, femmine, classi di età (meno di 15, 15-64, 65 e oltre), nati in Italia, in altro paese UE e fuori UE, occupati, stessa dimora un anno prima, altra dimora un anno prima in Italia o all'estero. L'ISTAT ha geocodificato la popolazione da indirizzi ed edifici del Registro statistico di base dei luoghi (vedi nota metodologica). Il file originale copre tutta Italia; sulla mappa ci sono solo le celle con il punto interno in Piemonte (confine regionale ISTAT generalizzato). Utile come recettore nelle analisi di vulnerabilità.",
+   "risorse": [
+    {
+     "formato": "ZIP",
+     "url": "https://www.istat.it/wp-content/uploads/2023/07/GrigliaPop2021_Ind_ITA.zip"
+    },
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.istat.it/wp-content/uploads/2023/07/GrigliaPop2021_Ind_ITA_CSV.zip"
+    },
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.istat.it/wp-content/uploads/2023/07/NotaMetodologicaGriglia2021-Ind.pdf"
+    }
+   ],
+   "portale": {
+    "layer": "^GrigliaPop2021_Ind_ITA$",
+    "nome": "Popolazione 2021 (1 km²)",
+    "ritaglio": {
+     "url": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+     "layer": "^Reg\\d{8}_g",
+     "filtro": {
+      "COD_REG": 1
+     }
+    },
+    "togli": [
+     "Shape_Leng",
+     "Shape_Area"
+    ],
+    "rinomina": {
+     "GRD_ID": "id_cella",
+     "CNTR_ID": "paese",
+     "T": "pop_totale",
+     "M": "maschi",
+     "F": "femmine",
+     "Y_LT15": "eta_0_14",
+     "Y1564": "eta_15_64",
+     "Y_GE65": "eta_65_oltre",
+     "NAT": "nati_italia",
+     "EU_OTH": "nati_altro_ue",
+     "OTH": "nati_extra_ue",
+     "EMP": "occupati",
+     "SAME": "stessa_dimora_1_anno",
+     "CHG_IN": "altra_dimora_italia",
+     "CHG_OUT": "altra_dimora_estero"
+    }
+   }
   },
   {
    "id": "geoportale_piemonte_csw_arlpa_to:CS_Italia_2023",

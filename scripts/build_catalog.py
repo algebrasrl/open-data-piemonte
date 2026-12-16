@@ -6,7 +6,8 @@ raccoglie anche i metadati del Geoportale della Regione Piemonte e del
 Geoportale di ARPA Piemonte) e aggiunge le schede del catalogo CSW del
 Geoportale che dati.piemonte.it non riprende (quelle senza la parola chiave
 "opendata"), i dataset aggiunti a mano in config/fonti_manuali.json e i
-confini amministrativi ISTAT di config/confini_istat.json.
+confini amministrativi ISTAT di config/confini_istat.json e la popolazione
+ISTAT su griglia di config/popolazione_istat.json.
 Li classifica secondo config/categorie.json e scrive:
   catalog/datasets.json  metadati completi dei dataset selezionati
   catalog/datasets.csv   una riga per dataset
@@ -33,7 +34,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config" / "categorie.json"
 # dataset aggiunti a mano (stessa forma di piemonte_api); possono avere "categorie"
 # (forzate, senza regole) e "portale" (opzioni per scripts/build_portal_data.py)
-MANUAL = [ROOT / "config" / "fonti_manuali.json", ROOT / "config" / "confini_istat.json"]
+MANUAL = [ROOT / "config" / "fonti_manuali.json", ROOT / "config" / "confini_istat.json",
+          ROOT / "config" / "popolazione_istat.json"]
 OUT = ROOT / "catalog"
 PORTAL_DATASET_URL = "https://www.dati.piemonte.it/#/catalogodetail/{id}"
 
@@ -99,6 +101,7 @@ def source_of(ds: dict) -> str:
         geoportale_api.DIALECT: "Geoportale Piemonte (non su dati.piemonte.it)",
         "GEOPORTALE_ARPA_APP": "Geoportale ARPA Piemonte (aggiunto a mano)",
         "ISTAT": "ISTAT – Confini delle unità amministrative",
+        "ISTAT_GRIGLIA": "ISTAT – Popolazione per griglia regolare",
     }.get(ds.get("sourceFormatDialect", ""), ds.get("sourceFormatDialect", ""))
 
 

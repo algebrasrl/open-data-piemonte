@@ -191,13 +191,20 @@ def to_geojson(gdf, out_path: Path, max_bytes: int) -> dict:
     raise Skip(f"layer troppo pesante anche semplificato ({size / 1e6:.0f} MB)")
 
 
-def read_vector_layers(path: Path, max_features: int):
+def read_vector_layers(path: Path, max_features: int, area=None):
+    """Legge i layer del file. Con 'area' (GeoSeries) legge solo il riquadro che la contiene,
+    così max_features non taglia i file che coprono tutta Italia."""
     import pyogrio
     layers = pyogrio.list_layers(path)
     for name, geom in layers:
         if geom is None:
             continue
-        yield name, pyogrio.read_dataframe(path, layer=name, max_features=max_features)
+        bbox = None
+        if area is not None:
+            crs = pyogrio.read_info(path, layer=name).get("crs")
+            if crs:
+                bbox = tuple(area.to_crs(crs).total_bounds)
+        yield name, pyogrio.read_dataframe(path, layer=name, max_features=max_features, bbox=bbox)
 
 
 COORD_PAIRS = [
@@ -320,6 +327,38 @@ def apply_filter(gdf, filtro: dict):
     return gdf
 
 
+def clip_area(ritaglio: dict, tmp: Path, max_bytes: int):
+    """Area di ritaglio (GeoSeries con un poligono) da un altro file, es. il confine regionale ISTAT:
+    {"url": ZIP, "layer": regex sul nome del file, "filtro": {colonna: valore}}."""
+    import pyogrio
+    d = tmp / "ritaglio"
+    d.mkdir()
+    files = extract_all(http_get(ritaglio["url"], d, max_bytes), d)
+    vec = [p for p in files if p.suffix.lower() in VECTOR_EXT and re.search(ritaglio.get("layer", ""), p.stem)]
+    if not vec:
+        raise Skip(f"ritaglio: nel download non c'è il file {ritaglio.get('layer')}")
+    gdf = pyogrio.read_dataframe(vec[0])
+    if ritaglio.get("filtro"):
+        gdf = apply_filter(gdf, ritaglio["filtro"])
+    return gdf.dissolve().geometry
+
+
+def clip_to_area(gdf, area):
+    """Tiene gli elementi il cui punto interno cade nell'area (le celle di confine non si contano due volte)."""
+    area = area.to_crs(gdf.crs)
+    pts = gdf.geometry.representative_point()
+    gdf = gdf[pts.within(area.iloc[0]).values]
+    if gdf.empty:
+        raise Skip("nessun elemento dentro l'area di ritaglio")
+    return gdf
+
+
+def rename_columns(gdf, rinomina: dict):
+    """Rinomina le colonne (nomi originali -> leggibili), ignorando maiuscole/minuscole."""
+    low = {c.lower(): c for c in gdf.columns}
+    return gdf.rename(columns={low[k.lower()]: v for k, v in rinomina.items() if k.lower() in low})
+
+
 # --------------------------------------------------------- un dataset intero
 
 def process_dataset(d: dict, opts: dict) -> dict:
@@ -399,16 +438,24 @@ def process_dataset(d: dict, opts: dict) -> dict:
                         raise Skip("nessun file vettoriale nel download (" +
                                    ", ".join(sorted({p.suffix.lower() or '?' for p in files}))[:80] + ")")
                     errors = []
+                    area = clip_area(portale["ritaglio"], tmp, max_dl) if portale.get("ritaglio") else None
                     for p in vec:
                         if len(layers) >= max_layers:
                             break
                         try:
-                            for name, gdf in read_vector_layers(p, max_features):
+                            for name, gdf in read_vector_layers(p, max_features, area):
                                 if len(layers) >= max_layers:
                                     break
                                 try:
                                     if portale.get("filtro"):
                                         gdf = apply_filter(gdf, portale["filtro"])
+                                    if area is not None:
+                                        gdf = clip_to_area(gdf, area)
+                                    if portale.get("togli"):
+                                        gdf = gdf.drop(columns=[c for c in gdf.columns if c.lower() in
+                                                                {t.lower() for t in portale["togli"]}])
+                                    if portale.get("rinomina"):
+                                        gdf = rename_columns(gdf, portale["rinomina"])
                                     add_layer(portale.get("nome") or name, gdf, kind, url)
                                 except Skip as e:
                                     errors.append(f"{p.name}: {e}")
