@@ -19,6 +19,9 @@ Esempi:
   python3 scripts/build_portal_data.py                 # tutto (lento: scarica centinaia di file)
   python3 scripts/build_portal_data.py --solo-catalogo # solo catalog.json, senza scaricare nulla
   python3 scripts/build_portal_data.py --cerca amianto --categoria inquinamento
+  python3 scripts/build_portal_data.py --riusa https://algebrasrl.github.io/open-data-piemonte/
+      # riprende dal sito pubblicato i dataset con la stessa "firma" (risorse, opzioni
+      # e versione di questo script), riscarica dalle fonti solo gli altri
 """
 from __future__ import annotations
 
@@ -42,7 +45,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -509,6 +512,71 @@ def process_dataset(d: dict, opts: dict) -> dict:
     return {"id": d["id"], "stato": stato, "layers": layers, "tentativi": log}
 
 
+# ------------------------------------------------------------------- riuso
+
+CONVERTER_HASH = hashlib.sha1(Path(__file__).read_bytes()).hexdigest()[:12]
+OPTS_FIRMA = ("max_layer_mb", "max_download_mb", "max_layers", "max_features")
+# stati che si possono riprendere dal sito pubblicato; gli "errore" si ritentano sempre
+RIUSABILI = {"mappa", "raster", "tabellare", "solo_wms", "solo_link"}
+
+
+def firma(d: dict, opts: dict) -> str:
+    """Cambia se cambia qualcosa che influisce sulla conversione del dataset:
+    risorse, opzioni "portale", limiti e il codice di questo script."""
+    risorse = [(r.get("formato"), r.get("url")) for r in d.get("risorse", [])]
+    blob = json.dumps([risorse, d.get("portale"), [opts[k] for k in OPTS_FIRMA], CONVERTER_HASH], sort_keys=True)
+    return hashlib.sha1(blob.encode()).hexdigest()[:16]
+
+
+def fetch_bytes(url: str) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        return r.read()
+
+
+def riusa_pubblicati(base: str, todo: list[dict], opts: dict, workers: int = 16) -> dict[str, dict]:
+    """Copia dal sito pubblicato i layer dei dataset con la stessa firma. Ritorna i risultati riusati;
+    i dataset non riusabili (firma diversa, errore, file non scaricabili) vanno elaborati da capo."""
+    base = base.rstrip("/") + "/"
+    try:
+        pub = {e["id"]: e for e in json.loads(fetch_bytes(base + "catalog.json"))["datasets"]}
+    except Exception as e:
+        print(f"riuso: catalogo pubblicato non leggibile ({e}), elaboro tutto", flush=True)
+        return {}
+    candidati = []
+    for d in todo:
+        e = pub.get(d["id"])
+        if e and e.get("firma") == firma(d, opts) and e.get("stato") in RIUSABILI:
+            candidati.append((d, e))
+
+    def copia(d, e):
+        t0 = time.time()
+        for layer in e.get("layers", []):
+            blob = fetch_bytes(base + layer["file"])
+            if layer["file"].endswith(".gz") and blob[:2] != b"\x1f\x8b":
+                raise ValueError(f"{layer['file']}: non è gzip")
+            dest = OUT / layer["file"]
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(blob)
+        return {"id": d["id"], "stato": e["stato"], "layers": e.get("layers", []), "errore": e.get("errore", ""),
+                "tentativi": [{"tipo": "riuso", "url": base, "esito": "ok", "secondi": round(time.time() - t0, 1)}]}
+
+    out: dict[str, dict] = {}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futs = {pool.submit(copia, d, e): (d, e) for d, e in candidati}
+        for fut in as_completed(futs):
+            d, e = futs[fut]
+            try:
+                out[d["id"]] = fut.result()
+            except Exception as ex:
+                # file mancante o rotto: si riscarica dalla fonte, togliendo eventuali copie parziali
+                for layer in e.get("layers", []):
+                    (OUT / layer["file"]).unlink(missing_ok=True)
+                print(f"riuso fallito per {d['titolo'][:60]}: {ex}", flush=True)
+    print(f"riuso: {len(out)} dataset ripresi da {base}, {len(todo) - len(out)} da elaborare", flush=True)
+    return out
+
+
 # ------------------------------------------------------------------- main
 
 def unreachable_hosts(datasets: list[dict]) -> set[str]:
@@ -556,13 +624,17 @@ def main() -> None:
     ap.add_argument("--categoria", action="append")
     ap.add_argument("--cerca", help="filtra per testo nel titolo")
     ap.add_argument("--limite", type=int, help="elabora al massimo N dataset (per prove)")
+    ap.add_argument("--id-file", type=Path, help="elabora solo i dataset con gli id elencati nel file, uno per riga "
+                    "(usato dalla CI delle pull request, vedi scripts/ci_pr.py)")
     ap.add_argument("--solo-catalogo", action="store_true", help="non scaricare nulla, scrivi solo catalog.json")
     ap.add_argument("--max-layer-mb", type=float, default=40, help="dimensione massima di un GeoJSON (default 40 MB)")
     ap.add_argument("--max-download-mb", type=float, default=400, help="dimensione massima di un download (default 400 MB)")
     ap.add_argument("--max-layers", type=int, default=12, help="layer massimi per dataset (default 12)")
     ap.add_argument("--max-features", type=int, default=300_000, help="elementi massimi per layer (default 300000)")
     ap.add_argument("--processi", type=int, default=4)
+    ap.add_argument("--riusa", metavar="URL", help="indirizzo del sito pubblicato da cui riprendere i dataset invariati")
     args = ap.parse_args()
+    opts = {k: getattr(args, k) for k in OPTS_FIRMA}
 
     all_ds = json.loads(CATALOG.read_text(encoding="utf-8"))["datasets"]
     todo = all_ds
@@ -570,6 +642,9 @@ def main() -> None:
         todo = [d for d in todo if set(args.categoria) & set(d["categorie"])]
     if args.cerca:
         todo = [d for d in todo if args.cerca.lower() in d["titolo"].lower()]
+    if args.id_file:
+        ids = {l.strip() for l in args.id_file.read_text(encoding="utf-8").splitlines() if l.strip()}
+        todo = [d for d in todo if d["id"] in ids]
     if args.limite:
         todo = todo[: args.limite]
 
@@ -580,10 +655,13 @@ def main() -> None:
         if data_dir.exists():
             shutil.rmtree(data_dir)
         data_dir.mkdir(parents=True)
-        opts = {k: getattr(args, k) for k in ("max_layer_mb", "max_download_mb", "max_layers", "max_features")}
-        opts["bad_hosts"] = unreachable_hosts(todo)
+        if args.riusa:
+            results.update(riusa_pubblicati(args.riusa, todo, opts))
+        da_fare = [d for d in todo if d["id"] not in results]
+        n_riusati = len(results)
+        popts = dict(opts, bad_hosts=unreachable_hosts(da_fare))
         with ProcessPoolExecutor(max_workers=args.processi) as pool:
-            futs = {pool.submit(process_dataset, d, opts): d for d in todo}
+            futs = {pool.submit(process_dataset, d, popts): d for d in da_fare}
             for i, fut in enumerate(as_completed(futs), 1):
                 d = futs[fut]
                 try:
@@ -592,7 +670,7 @@ def main() -> None:
                     r = {"id": d["id"], "stato": "errore", "layers": [],
                          "tentativi": [{"tipo": "?", "url": "", "esito": traceback.format_exc(limit=1)[-200:], "secondi": 0}]}
                 results[d["id"]] = r
-                print(f"[{i}/{len(todo)}] {r['stato']:<9} {len(r['layers'])} layer  {d['titolo'][:70]}", flush=True)
+                print(f"[{n_riusati + i}/{len(todo)}] {r['stato']:<9} {len(r['layers'])} layer  {d['titolo'][:70]}", flush=True)
 
     entries = []
     for d in all_ds:
@@ -600,12 +678,13 @@ def main() -> None:
         r = results.get(d["id"])
         if r:
             e.update(stato=r["stato"], layers=r["layers"],
-                     errore="; ".join(a["esito"] for a in r["tentativi"] if a["esito"] != "ok")[:400])
+                     errore=r.get("errore") or "; ".join(a["esito"] for a in r["tentativi"] if a["esito"] != "ok")[:400])
         else:
             res = d.get("risorse", [])
             e.update(stato="solo_wms" if any(x["formato"] in WMS_FORMATS for x in res) and not any(
                 x["formato"] in DOWNLOAD_FORMATS | WFS_FORMATS | {"CSV"} for x in res) else "non_elaborato",
                 layers=[], errore="")
+        e["firma"] = firma(d, opts)
         entries.append(e)
 
     generated = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
