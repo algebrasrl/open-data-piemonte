@@ -104,7 +104,7 @@
   function LogoPortale() {
     return React.createElement('div', { className: 'logo-portale' },
       React.createElement('img', { src: 'img/logo.png', alt: 'Q', height: 28 }),
-      React.createElement('span', null, 'cumber'));
+      React.createElement('span', null, 'CUMBER'));
   }
   function PanelHeaderPortaleFactory() {
     var PanelHeader = KeplerGl.PanelHeaderFactory.apply(null, arguments);
