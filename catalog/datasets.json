@@ -2329,7 +2329,8 @@
    "id": "geoportale_arpa_csw_isotc211_geoportale_arpa_piemonte_arlpa_to:01.01.04-D_2011-06-14-16:09",
    "titolo": "Arpa Piemonte - Reticolo idrografico Direttiva Quadro Acque WFD 60/2000/CE",
    "categorie": [
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
    "organizzazione": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
@@ -2681,7 +2682,8 @@
    "id": "geoportale_arpa_csw_isotc211_geoportale_arpa_piemonte_arlpa_to:06.01.02-D_2011-02-22-14:35",
    "titolo": "Arpa Piemonte - Zone Umide del Piemonte",
    "categorie": [
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
    "organizzazione": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
@@ -4509,7 +4511,8 @@
    "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_cmto:a503f22b-06f2-4a9a-b4cf-7046316c834e",
    "titolo": "Istituti di protezione - alpine e pianura",
    "categorie": [
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Città metropolitana di Torino",
    "organizzazione": "CSI Piemonte",
@@ -10704,7 +10707,8 @@
    "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:9410f966-96b4-41ee-8f4c-ccdb60167218",
    "titolo": "Alberi Monumentali del Piemonte: dati del censimento",
    "categorie": [
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1614A - Foreste",
@@ -11038,7 +11042,8 @@
    "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:4368c018-6b58-4834-b233-c45360cb1206",
    "titolo": "Aree protette e altre aree tutelate",
    "categorie": [
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "CSI Piemonte",
@@ -12293,7 +12298,8 @@
    "id": "geoportale_piemonte_csw_r_piemon:f7617f7e-0e07-4e44-87cf-be262f1a6e47",
    "titolo": "BDTRE - Area estrattiva (CV_AES)",
    "categorie": [
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1613B - Sistema informativo territoriale e ambientale",
@@ -14275,7 +14281,8 @@
    "id": "geoportale_piemonte_csw_r_piemon:tza75r3q-e895-ro47-8321-aee514ep931a",
    "titolo": "Fasce fluviali e aree inondabili vigenti",
    "categorie": [
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Enti variAdB Po - Autorità di Bacino del fiume Po",
@@ -15668,45 +15675,6 @@
    ]
   },
   {
-   "id": "geoportale_piemonte_csw_r_piemon:7e256849-ec9a-49fe-9eb4-100b31cdf7f3",
-   "titolo": "Piano antincendi boschivi AIB 2026-2030 - Rischio funzionale",
-   "categorie": [
-    "ambiente"
-   ],
-   "titolare": "Regione Piemonte",
-   "organizzazione": "Regione Piemonte",
-   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
-   "temi": [
-    "Ambiente"
-   ],
-   "tag": [
-    "Regionale",
-    "rischio",
-    "incendio"
-   ],
-   "licenza": "CC BY 4.0",
-   "aggiornamento": "Quando necessario",
-   "metadati_modificati": "",
-   "dati_modificati": "",
-   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:7e256849-ec9a-49fe-9eb4-100b31cdf7f3",
-   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:7e256849-ec9a-49fe-9eb4-100b31cdf7f3",
-   "descrizione": "Il rischio funzionale si riferisce agli impatti negativi che il fuoco può avere sugli elementi vulnerabili del territorio, sia culturali che ecologici, e sul loro funzionamento (es. erogazione dei servizi ecosistemici).",
-   "risorse": [
-    {
-     "formato": "WWW:LINK",
-     "url": "https://www.regione.piemonte.it/web/temi/protezione-civile-difesa-suolo-opere-pubbliche/protezione-civile"
-    },
-    {
-     "formato": "WWW:DOWNLOAD",
-     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/IncendiBoschivi/AIB_Rischio_funzionale.zip"
-    },
-    {
-     "formato": "WWW:DOWNLOAD",
-     "url": "https://protciv.igr.piemonte.it/it/map/protciv_incendi/AIB_Rischio_funzionale.zip"
-    }
-   ]
-  },
-  {
    "id": "geoportale_piemonte_csw_r_piemon:43d6aff7-0bec-4c3a-9eda-b817a075d898",
    "titolo": "Piano antincendi boschivi AIB 2026-2030 - Rischio incendio",
    "categorie": [
@@ -16224,6 +16192,41 @@
    ]
   },
   {
+   "id": "geoportale_piemonte_csw_r_piemon:23cf548d-9fab-4bab-96db-a10ebfb2d520",
+   "titolo": "PIT Monviso: dati Interreg Aqua III",
+   "categorie": [
+    "ambiente"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1601D - Biodiversità e aree naturali",
+   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
+   "temi": [
+    "Ambiente"
+   ],
+   "tag": [
+    "Distribuzione delle specie",
+    "Habitat e biotopi",
+    "Siti protetti"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Sconosciuto",
+   "metadati_modificati": "",
+   "dati_modificati": "",
+   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:23cf548d-9fab-4bab-96db-a10ebfb2d520",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:23cf548d-9fab-4bab-96db-a10ebfb2d520",
+   "descrizione": "PIT Monviso: dati Interreg Aqua III. Dati raccolti nel progetto europeo PIT Monviso - Interreg Aqua III per il censimento di specie e ambienti acquatici. In particolare i dati pubblicati si riferiscono a: siti di riproduzione di anfibi, siti di campionamento di invertebrati acquatici, siti di rilevamento flora e localizzazione risorgive.\n\n\n\nSito ufficiale del progetto: http://www.monviso.eu/index.aspx",
+   "risorse": [
+    {
+     "formato": "WWW:LINK",
+     "url": "http://www.csipiemonte.it"
+    },
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.parcomonviso.eu/attivita/i-progetti-internazionali/il-progetto-pit-monviso"
+    }
+   ]
+  },
+  {
    "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:f7624f9e-ae11-42b4-a2bf-fce1f9809989",
    "titolo": "Potenziale geotermico a bassa entalpia in Piemonte",
    "categorie": [
@@ -16565,7 +16568,8 @@
    "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:8d899f71-8f73-4221-a3bf-b403330dbab5",
    "titolo": "Ppr - Aree protette (tav. P5)",
    "categorie": [
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1610C - Pianificazione regionale per il governo del territorio",
@@ -17138,7 +17142,8 @@
    "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:4fb63c5b-813b-4c6d-9fed-6ce92df6ca64",
    "titolo": "Ppr - Laghi (tav. P2) (AGGIORNAMENTO 2026)",
    "categorie": [
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1610C - Pianificazione regionale per il governo del territorio",
@@ -17177,7 +17182,8 @@
    "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:b65fc959-dfa5-4edd-991d-b6b9f638ab5b",
    "titolo": "Ppr - Lettera b) fasce lacuali (tav. P2) (AGGIORNAMENTO 2026)",
    "categorie": [
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1610C - Pianificazione regionale per il governo del territorio",
@@ -17218,7 +17224,8 @@
    "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:a2718483-8041-491d-8649-86b2e3f7a006",
    "titolo": "Ppr - Lettera c) corpi idrici (tav. P2) / Sistema idrografico (tav. P4) AGGIORNAMENTO 2026",
    "categorie": [
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1610C - Pianificazione regionale per il governo del territorio",
@@ -17262,7 +17269,8 @@
    "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:b33fd019-65dc-4dad-a426-b104901b9c73",
    "titolo": "Ppr - Lettera c) fasce fluviali (tav. P2 - AGGIORNAMENTO 2026)",
    "categorie": [
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1610C - Pianificazione regionale per il governo del territorio",
@@ -17921,7 +17929,8 @@
    "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:2c888713-43b5-4268-96f7-3be1a772f6ad",
    "titolo": "Ppr - SIC e ZSC (tav. P5)",
    "categorie": [
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1610C - Pianificazione regionale per il governo del territorio",
@@ -18341,7 +18350,8 @@
    "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:9fefb208-5fe7-4993-b3a0-1e23e5bf7c35",
    "titolo": "Ppr - Territori a prevalente copertura boscata (tav. P4)",
    "categorie": [
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1610C - Pianificazione regionale per il governo del territorio",
@@ -18577,7 +18587,8 @@
    "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:817ceda9-717b-4d89-b1af-bd50a5434faa",
    "titolo": "Ppr - ZPS (tav. P5)",
    "categorie": [
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1610C - Pianificazione regionale per il governo del territorio",
@@ -19356,7 +19367,8 @@
    "id": "geoportale_piemonte_csw_r_piemon:baa08f9d-372d-4c15-9568-6225ab48f3cc",
    "titolo": "Rete ecologica regionale - Aree di valore ecologico (AVE)",
    "categorie": [
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Ulteriori Enti - Arpa Piemonte - Dip.to Tematico Valutazioni ambientali",
@@ -19400,7 +19412,8 @@
    "id": "geoportale_piemonte_csw_r_piemon:ddd728ba-030e-442b-8bf2-3129d4d5df68",
    "titolo": "Rete Ecologica regionale - Carta degli habitat e copertura semplificata degli habitat",
    "categorie": [
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Ulteriori Enti - Arpa Piemonte - Dip.to Tematico Valutazioni ambientali",
@@ -19448,7 +19461,8 @@
    "id": "geoportale_piemonte_csw_r_piemon:1229767a-81ad-40ea-a18f-2c10a8d04352",
    "titolo": "Rete ecologica regionale - Carta della connettività ecologica",
    "categorie": [
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Ulteriori Enti - Arpa Piemonte - Dip.to Tematico Valutazioni ambientali",
@@ -20423,7 +20437,8 @@
    "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:16c0124d-3b84-4a91-ab97-4ee1ef1aa940",
    "titolo": "Zone di Protezione Speciale (ZPS)",
    "categorie": [
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "CSI Piemonte",
@@ -20511,7 +20526,8 @@
    "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:b5cd9a2d-68a1-41a1-a1bc-ad6243308bc2",
    "titolo": "ZSC/SIC - Zone Speciali di Conservazione / Siti di Importanza Comunitaria",
    "categorie": [
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "CSI Piemonte",
@@ -20686,6 +20702,1127 @@
    }
   },
   {
+   "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_cmto:a78bab92-7df8-4512-bc89-7bce8d4f1270",
+   "titolo": "PTC 2 - Centrali Biomassa",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Città metropolitana di Torino",
+   "organizzazione": "Città metropolitana di Torino",
+   "fonte": "Geoportale Regione Piemonte",
+   "temi": [
+    "Regioni e Città"
+   ],
+   "tag": [
+    "RNDT",
+    "EU",
+    "opendata",
+    "Energia, impianti, centrali, biomassa",
+    "Piano, Territoriale, Coordinamento, PTC, PTC2"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Non pianificato",
+   "metadati_modificati": "2026-05-10T22:00:00.000+0000",
+   "dati_modificati": "",
+   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_cmto:a78bab92-7df8-4512-bc89-7bce8d4f1270",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/cmto:a78bab92-7df8-4512-bc89-7bce8d4f1270",
+   "descrizione": "Localizzazione degli impianti per la produzione di energia elettrica da biomassa, olii vegetali, biogas e rifiuti",
+   "risorse": [
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.cittametropolitana.torino.it/sites/default/files/pagina/risorse/territorio/dwd/pianificazione-territoriale/ptc2/shape_tavole/tav22/centrali_biomasse.zip"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_cmto:3f1350b7-15f3-495c-a075-8c007ece3f58",
+   "titolo": "PTC 2 - Grande distribuzione autorizzata",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Città metropolitana di Torino",
+   "organizzazione": "Città metropolitana di Torino",
+   "fonte": "Geoportale Regione Piemonte",
+   "temi": [
+    "Governo e Settore Pubblico"
+   ],
+   "tag": [
+    "RNDT",
+    "EU",
+    "opendata",
+    "Strutture, vendita, grande, distribuzione, commercio",
+    "Piano, Territoriale, Coordinamento, PTC, PTC2"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Non pianificato",
+   "metadati_modificati": "2026-05-10T22:00:00.000+0000",
+   "dati_modificati": "",
+   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_cmto:3f1350b7-15f3-495c-a075-8c007ece3f58",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/cmto:3f1350b7-15f3-495c-a075-8c007ece3f58",
+   "descrizione": "Localizzazione delle grandi strutture di vendita esaminate dalla Conferenza dei Servizi ai sensi dell' art. 9 d.lgs. n. 114/98 e L.R. n. 28/99",
+   "risorse": [
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.cittametropolitana.torino.it/sites/default/files/pagina/risorse/territorio/dwd/pianificazione-territoriale/ptc2/shape_tavole/tav22/grande_distribuzione_post114_98.zip"
+    }
+   ]
+  },
+  {
+   "id": "istat_griglia_popolazione_2021_piemonte",
+   "titolo": "Popolazione per griglia regolare 1 km² (ISTAT, censimento 2021)",
+   "categorie": [
+    "impatti_cumulativi",
+    "popolazione"
+   ],
+   "titolare": "ISTAT",
+   "organizzazione": "ISTAT",
+   "fonte": "ISTAT – Popolazione per griglia regolare",
+   "temi": [],
+   "tag": [
+    "popolazione",
+    "censimento",
+    "griglia",
+    "GEOSTAT",
+    "Eurostat",
+    "ISTAT",
+    "recettori"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "decennale",
+   "metadati_modificati": "",
+   "dati_modificati": "2021-12-31",
+   "url_portale": "https://www.istat.it/notizia/statistiche-sulla-popolazione-per-griglia-regolare/",
+   "url_sorgente": "https://www.istat.it/notizia/statistiche-sulla-popolazione-per-griglia-regolare/",
+   "descrizione": "Popolazione legale del censimento permanente 2021 distribuita sulla griglia europea di Eurostat con celle di 1 km² (ETRS89-LAEA, EPSG:3035), con le variabili del Regolamento UE 2018/1799: popolazione totale, maschi, femmine, classi di età (meno di 15, 15-64, 65 e oltre), nati in Italia, in altro paese UE e fuori UE, occupati, stessa dimora un anno prima, altra dimora un anno prima in Italia o all'estero. L'ISTAT ha geocodificato la popolazione da indirizzi ed edifici del Registro statistico di base dei luoghi (vedi nota metodologica). Il file originale copre tutta Italia; sulla mappa ci sono solo le celle con il punto interno in Piemonte (confine regionale ISTAT generalizzato). Utile come recettore nelle analisi di vulnerabilità.",
+   "risorse": [
+    {
+     "formato": "ZIP",
+     "url": "https://www.istat.it/wp-content/uploads/2023/07/GrigliaPop2021_Ind_ITA.zip"
+    },
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.istat.it/wp-content/uploads/2023/07/GrigliaPop2021_Ind_ITA_CSV.zip"
+    },
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.istat.it/wp-content/uploads/2023/07/NotaMetodologicaGriglia2021-Ind.pdf"
+    }
+   ],
+   "portale": {
+    "layer": "^GrigliaPop2021_Ind_ITA$",
+    "nome": "Popolazione 2021 (1 km²)",
+    "ritaglio": {
+     "url": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+     "layer": "^Reg\\d{8}_g",
+     "filtro": {
+      "COD_REG": 1
+     }
+    },
+    "togli": [
+     "Shape_Leng",
+     "Shape_Area"
+    ],
+    "rinomina": {
+     "GRD_ID": "id_cella",
+     "CNTR_ID": "paese",
+     "T": "pop_totale",
+     "M": "maschi",
+     "F": "femmine",
+     "Y_LT15": "eta_0_14",
+     "Y1564": "eta_15_64",
+     "Y_GE65": "eta_65_oltre",
+     "NAT": "nati_italia",
+     "EU_OTH": "nati_altro_ue",
+     "OTH": "nati_extra_ue",
+     "EMP": "occupati",
+     "SAME": "stessa_dimora_1_anno",
+     "CHG_IN": "altra_dimora_italia",
+     "CHG_OUT": "altra_dimora_estero"
+    }
+   }
+  },
+  {
+   "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:615abe8b-3ffb-4725-93d2-2a4234dcac0a",
+   "titolo": "Aeroporti - Aree aeroportuali - Storico",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "CSI Piemonte",
+   "fonte": "Geoportale Regione Piemonte",
+   "temi": [
+    "Trasporti",
+    "Regioni e Città"
+   ],
+   "tag": [
+    "RNDT",
+    "EU",
+    "opendata",
+    "trasporti",
+    "infrastrutture",
+    "aeroporto",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Quando necessario",
+   "metadati_modificati": "2024-10-24T22:00:00.000+0000",
+   "dati_modificati": "",
+   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:615abe8b-3ffb-4725-93d2-2a4234dcac0a",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:615abe8b-3ffb-4725-93d2-2a4234dcac0a",
+   "descrizione": "Delimitazione delle aree aeroportuali distinte in piste e strutture aeroportuali.",
+   "risorse": [
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/Aeroporti/AEROPORTI.zip"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_piemonte_csw_r_piemon:201a4664-f8e3-4480-818e-ff2e6c8f23bc",
+   "titolo": "Aree di produzione dei Prodotti a Denominazione d'Origine Protetta (DOP) e dei prodotti ad Indicazione Geografica Protetta (IGP)",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1700A - DIREZIONE AGRICOLTURA E CIBO",
+   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
+   "temi": [],
+   "tag": [
+    "Utilizzo del territorio",
+    "RNDT",
+    "EU",
+    "DOP",
+    "IGP",
+    "Prodotti di qualità",
+    "Prodotti agroalimentari",
+    "denominazione d'origine protetta",
+    "indicazione geografica protetta",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Quando necessario",
+   "metadati_modificati": "",
+   "dati_modificati": "",
+   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:201a4664-f8e3-4480-818e-ff2e6c8f23bc",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:201a4664-f8e3-4480-818e-ff2e6c8f23bc",
+   "descrizione": "Il dato rappresenta le aree di produzione dei prodotti agroalimentari a Denominazione d'Origine Protetta e ad Indicazione Geografica Protetta, acquisite in base alla descrizione delle zone di produzione riportate nei rispettivi disciplinari di produzione.",
+   "risorse": [
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.regione.piemonte.it/web/temi/agricoltura"
+    },
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/AGRICOLTURA/Aree_produzione_DOP_IGP_HNV/aree_produzione_prodotti_igp_dop.zip"
+    },
+    {
+     "formato": "OGC:WMS",
+     "url": "https://geoservices.csi.it/ms/wms/agrigeo/rp-01/agrigeowms/wms_areedopigp?service=wms&request=GetCapabilities"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_piemonte_csw_r_piemon:bb722e24-ed1e-4b00-8fb0-6a205fbbda67",
+   "titolo": "Aree di produzione dei vini a Denominazione di Origine Controllata (DOC) e a Denominazione di Origine Controllata e Garantita (DOCG)",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1700A - DIREZIONE AGRICOLTURA E CIBO",
+   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
+   "temi": [],
+   "tag": [
+    "Utilizzo del territorio",
+    "RNDT",
+    "EU",
+    "DOP",
+    "DOC",
+    "DOCG",
+    "Prodotti di qualità",
+    "Denominazione di origine controllata",
+    "Denominazione di origine controllata a garantita",
+    "Denominazione di origine protetta",
+    "Vino",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Quando necessario",
+   "metadati_modificati": "",
+   "dati_modificati": "",
+   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:bb722e24-ed1e-4b00-8fb0-6a205fbbda67",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:bb722e24-ed1e-4b00-8fb0-6a205fbbda67",
+   "descrizione": "Il dato rappresenta le aree all'interno delle quali, coltivando uno dei vitigni ammessi dai rispettivi disciplinari di produzione, è possibile produrre vini ai quali viene riconosciuta la Denominazione di Origine Protetta.\nTra i vini a Denominazione di Origine Protetta, si possono distinguere:\n- vini DOCG, Denominazione di origine controllata e garantita, vini con \"particolare pregio qualitativo\" ottenuti da uve coltivate in una zona viticola particolarmente vocata il cui nome viene utilizzato per designare un prodotto rinomato e di qualità.\n- vini DOC, Denominazione di origine controllata, vini prodotti in zone delimitate, solitamente di piccole e medie dimensioni, indicate con il loro nome geografico.",
+   "risorse": [
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.regione.piemonte.it/web/temi/agricoltura"
+    },
+    {
+     "formato": "OGC:WMS",
+     "url": "https://geoservices.csi.it/ms/wms/agrigeo/rp-01/agrigeowms/wms_areevinidowms?service=wms&request=GetCapabilities"
+    },
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/AGRICOLTURA/Aree_vini_DOC_DOCG/aree_produzione_vini.zip"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_piemonte_csw_r_piemon:14c2d292-53e6-4086-938b-b6f28b13ab72",
+   "titolo": "BDTRE -  Area a servizio aeroportuale (SV_AER)",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1613B - Sistema informativo territoriale e ambientale",
+   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
+   "temi": [],
+   "tag": [
+    "localizzazioni",
+    "db topografici",
+    "BDTRE",
+    "Utilizzo del territorio",
+    "classe BDTRE"
+   ],
+   "licenza": "no limitations to public access; Condizioni sconosciute",
+   "aggiornamento": "Quando necessario",
+   "metadati_modificati": "",
+   "dati_modificati": "",
+   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:14c2d292-53e6-4086-938b-b6f28b13ab72",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:14c2d292-53e6-4086-938b-b6f28b13ab72",
+   "descrizione": "Appartiene al tema \"Servizi per il trasporto\"  della BDTRE (Base Dati Territoriale di Riferimento degli Enti) che raccoglie le aree adibite ai servizi per ogni classe di trasporto, che si trovano a ridosso dei percorsi di mobilità specifica. Sono le aree di pertinenza dell'aeroporto necessarie per il decollo/atterraggio dei velivoli, le vie di comunicazioni con lo scalo merci e passeggeri, il deposito, la ricettività ecc\n\nIl dato è fruibile singolarmente tramite utilizzo del servizio WFS relativo allo strato prioritario corrispondente tramite la risorsa on-line indicata sul metadato padre (BDTRE - Base Dati Territoriale di Riferimento degli Enti).",
+   "risorse": [
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.regione.piemonte.it/web/temi/ambiente-territorio/territorio/infrastruttura-geografica-cartografia"
+    },
+    {
+     "formato": "WWW:LINK",
+     "url": "http://N.A."
+    }
+   ]
+  },
+  {
+   "id": "geoportale_piemonte_csw_r_piemon:d48748bb-9d35-4fa8-85eb-dda8122f6de6",
+   "titolo": "BDTRE - Tratto stradale (TR_STR)",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte",
+   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
+   "temi": [],
+   "tag": [
+    "grafo",
+    "trasporti",
+    "viabilità",
+    "Reti di trasporto",
+    "infrastrutture",
+    "RNDT",
+    "EU",
+    "localizzazioni",
+    "db topografici",
+    "BDTRE",
+    "GDF",
+    "classe BDTRE",
+    "Regionale"
+   ],
+   "licenza": "no limitations to public access; Condizioni sconosciute",
+   "aggiornamento": "Quando necessario",
+   "metadati_modificati": "",
+   "dati_modificati": "",
+   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:d48748bb-9d35-4fa8-85eb-dda8122f6de6",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:d48748bb-9d35-4fa8-85eb-dda8122f6de6",
+   "descrizione": "Appartiene al tema \"Strade\".Si identifica la \"strada\" come l'area ad uso pubblico destinata alla circolazione dei pedoni, dei veicoli e degli animali. Nel tema sono descritte le aree di mobilità sia principale che secondaria e la corrispondente rappresentazione a grafo. Definisce il percorso ottenuto per sintesi, secondo le regole del GDF livello2, di uno o più elementi stradali e che connette due intersezioni. Corrisponde all'elemento chiamato \"road\" nello standard GDF.\n\nIl dato attualmente non è manutenuto. L'ultima versione aggiornata è relativa al giugno 2015.\n\n\n\nIl dato è fruibile singolarmente tramite utilizzo del servizio WFS relativo allo strato prioritario corrispondente tramite la risorsa on-line indicata sul metadato padre (BDTRE - Base Dati Territoriale di Riferimento degli Enti).",
+   "risorse": [
+    {
+     "formato": "WWW:LINK",
+     "url": "http://www.csipiemonte.it"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_piemonte_csw_r_piemon:16bd7380-906d-4b50-86b9-ce3da614b565",
+   "titolo": "Popolazione residente per comune [residenti e densità]",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1600A - DIREZIONE AMBIENTE, ENERGIA E TERRITORIO",
+   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
+   "temi": [],
+   "tag": [
+    "Distribuzione della popolazione — demografia",
+    "popolazione umana",
+    "densità della popolazione",
+    "comune",
+    "censimento",
+    "EU",
+    "residenti",
+    "ISTAT",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Annuale",
+   "metadati_modificati": "",
+   "dati_modificati": "",
+   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:16bd7380-906d-4b50-86b9-ce3da614b565",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:16bd7380-906d-4b50-86b9-ce3da614b565",
+   "descrizione": "Dati della popolazione residente per anno e per Comune e realtiva densità per il territorio della Regione Piemonte",
+   "risorse": []
+  },
+  {
+   "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:0aa3a914-7710-49e7-b0d1-36d808c3f1eb",
+   "titolo": "Ppr - Autostrade e strade statali, regionali e provinciali (tav. P4)",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1610C - Pianificazione regionale per il governo del territorio",
+   "fonte": "Geoportale Regione Piemonte",
+   "temi": [
+    "Regioni e Città",
+    "Governo e Settore Pubblico"
+   ],
+   "tag": [
+    "RNDT",
+    "EU",
+    "autostrade",
+    "strade",
+    "statali",
+    "regionali",
+    "provinciali",
+    "ppr",
+    "opendata",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Quando necessario",
+   "metadati_modificati": "2020-12-03T23:00:00.000+0000",
+   "dati_modificati": "",
+   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:0aa3a914-7710-49e7-b0d1-36d808c3f1eb",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:0aa3a914-7710-49e7-b0d1-36d808c3f1eb",
+   "descrizione": "Il dato, lineare, individua le autostrade e le strade statali, regionali e provinciali del Piemonte; deriva dallo shape file del grafo della viabilità del CSI ed è stato modificato dal Settore Territorio e Paesaggio selezionando soltanto le autostrade e le strade statali, regionali e provinciali ed apportando alcune modifiche",
+   "risorse": [
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/PPR/grafo_viabilita_mar2010.zip"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:76dc7a8d-5152-45a1-ba6e-55e999b6fe05",
+   "titolo": "Ppr - Bene ex D.lgs. 42/2004 artt. 138-141 (tav. P2 - AGGIORNAMENTO 2026)",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1610C - Pianificazione regionale per il governo del territorio",
+   "fonte": "Geoportale Regione Piemonte",
+   "temi": [
+    "Regioni e Città",
+    "Governo e Settore Pubblico"
+   ],
+   "tag": [
+    "RNDT",
+    "EU",
+    "beni",
+    "D.lgs. 42/2004",
+    "articoli 138-141",
+    "tenimenti",
+    "ppr",
+    "opendata",
+    "Schierano",
+    "Villa",
+    "Passerano Marmorito",
+    "Isola d'Asti",
+    "Momburgo",
+    "Alpe Vercio",
+    "Mauriziano",
+    "Govone",
+    "Mondovì",
+    "Case grotta",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Quando necessario",
+   "metadati_modificati": "2026-10-25T23:00:00.000+0000",
+   "dati_modificati": "",
+   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:76dc7a8d-5152-45a1-ba6e-55e999b6fe05",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:76dc7a8d-5152-45a1-ba6e-55e999b6fe05",
+   "descrizione": "Il dato, areale, rappresenta i beni individuati ai sensi del D.lgs. 42/2004 artt. dal 138 al 141. I perimetri sono stati individuati in relazione ad elementi fisico-geografici e confini amministrativi sulla cartografia ufficiale regionale in scala 1:10.000 o sulla base catastale fino alla scala 1:1.000.\nIl dato costituisce un aggiornamento di quello presente nella tavola P2 del Ppr, poiché comprende anche i nuovi beni istituiti dopo l'approvazione del Piano.",
+   "risorse": [
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/PPR/Bene_ex_Dlgs_42_2004_artt_138-141.zip"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:34f73b85-a2ec-453f-8765-814dbc0d872a",
+   "titolo": "Ppr - Bene ex DD.MM. 1/8/1985 (tav. P2 - AGGIORNAMENTO 2021)",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1610C - Pianificazione regionale per il governo del territorio",
+   "fonte": "Geoportale Regione Piemonte",
+   "temi": [
+    "Regioni e Città",
+    "Governo e Settore Pubblico"
+   ],
+   "tag": [
+    "RNDT",
+    "EU",
+    "decreti",
+    "galassini",
+    "beni",
+    "1/8/1985",
+    "ppr",
+    "opendata",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Quando necessario",
+   "metadati_modificati": "2021-08-12T22:00:00.000+0000",
+   "dati_modificati": "",
+   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:34f73b85-a2ec-453f-8765-814dbc0d872a",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:34f73b85-a2ec-453f-8765-814dbc0d872a",
+   "descrizione": "Il dato, areale, rappresenta i beni individuati ai sensi della L. 1497/1939, del D.M. 21/9/1984 e del D.L. 312/1985 con DD.MM. 1/8/1985. Sulla base della descrizione contenuta nel provvedimento di ciascun bene e con il supporto della cartografia storica di riferimento, i beni sono stati individuati sulla cartografia ufficiale regionale in scala 1:10.000 o superiori o sulla base catastale fino alla scala 1:1.000, indicando, per ogni tratto di perimetro, il criterio utilizzato, specificato in apposita scheda tecnica e rappresentato su una tavola istruttoria.\n\nIl dato costituisce l'aggiornamento di quello presente nella tavola P2 del Ppr approvato nel 2017, poiché riporta la perimetrazione corretta del Bene B039, modificata con DGR n. 4-3617 del 30/07/2021.",
+   "risorse": [
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/PPR/Bene_ex_DDMM_1_8_1985.zip"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:53d7561e-b2c9-49ee-8c45-f780c4bd5a11",
+   "titolo": "Ppr - Bene ex L. 1497/1939 (linee - tav. P2)",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1610C - Pianificazione regionale per il governo del territorio",
+   "fonte": "Geoportale Regione Piemonte",
+   "temi": [
+    "Regioni e Città",
+    "Governo e Settore Pubblico"
+   ],
+   "tag": [
+    "RNDT",
+    "EU",
+    "decreti",
+    "beni",
+    "vincoli",
+    "legge 1497/39",
+    "ppr",
+    "opendata",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Quando necessario",
+   "metadati_modificati": "2020-12-03T23:00:00.000+0000",
+   "dati_modificati": "",
+   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:53d7561e-b2c9-49ee-8c45-f780c4bd5a11",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:53d7561e-b2c9-49ee-8c45-f780c4bd5a11",
+   "descrizione": "Il dato, lineare, rappresenta i beni individuati ai sensi della L. 778/1922 e 1497/1939. Sulla base della descrizione contenuta nel provvedimento di ciascun bene e con il supporto della cartografia storica di riferimento, i beni sono stati individuati sulla cartografia ufficiale regionale in scala 1:10.000 o superiori o sulla base catastale fino alla scala 1:1.000",
+   "risorse": [
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/PPR/Bene_ex_L_1497_39_linee.zip"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:7e15d517-73d1-4d41-aecf-d1a197bb3ef6",
+   "titolo": "Ppr - Bene ex L. 1497/1939 (poligoni - tav. P2)",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1610C - Pianificazione regionale per il governo del territorio",
+   "fonte": "Geoportale Regione Piemonte",
+   "temi": [
+    "Regioni e Città",
+    "Governo e Settore Pubblico"
+   ],
+   "tag": [
+    "RNDT",
+    "EU",
+    "decreti",
+    "beni",
+    "vincoli",
+    "legge 1497/39",
+    "ppr",
+    "opendata",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Quando necessario",
+   "metadati_modificati": "2020-12-03T23:00:00.000+0000",
+   "dati_modificati": "",
+   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:7e15d517-73d1-4d41-aecf-d1a197bb3ef6",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:7e15d517-73d1-4d41-aecf-d1a197bb3ef6",
+   "descrizione": "Il dato, areale, rappresenta i beni individuati ai sensi della L. 778/1922 e 1497/1939. Sulla base della descrizione contenuta nel provvedimento di ciascun bene e con il supporto della cartografia storica di riferimento, i beni sono stati individuati sulla cartografia ufficiale regionale in scala 1:10.000 o superiori o sulla base catastale fino alla scala 1:1.000, indicando, per ogni tratto di perimetro, il criterio utilizzato, specificato in apposita scheda tecnica e rappresentato su una tavola istruttoria.",
+   "risorse": [
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/PPR/Bene_ex_L_1497_39_poligoni.zip"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:4c64dec6-755b-413b-8e47-f32babe83f53",
+   "titolo": "Ppr - Bene ex L. 1497/1939 (punti - tav. P2)",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1610C - Pianificazione regionale per il governo del territorio",
+   "fonte": "Geoportale Regione Piemonte",
+   "temi": [
+    "Regioni e Città",
+    "Governo e Settore Pubblico"
+   ],
+   "tag": [
+    "RNDT",
+    "EU",
+    "decreti",
+    "beni",
+    "vincoli",
+    "legge 1497/39",
+    "ppr",
+    "opendata",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Quando necessario",
+   "metadati_modificati": "2020-12-03T23:00:00.000+0000",
+   "dati_modificati": "",
+   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:4c64dec6-755b-413b-8e47-f32babe83f53",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:4c64dec6-755b-413b-8e47-f32babe83f53",
+   "descrizione": "Il dato, puntuale, rappresenta i beni individuati ai sensi della L. 778/1922 e 1497/1939. Sulla base della descrizione contenuta nel provvedimento di ciascun bene e con il supporto della cartografia storica di riferimento, i beni sono stati individuati sulla cartografia ufficiale regionale in scala 1:10.000 o superiori o sulla base catastale fino alla scala 1:1.000",
+   "risorse": [
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/PPR/Bene_ex_L_1497_39_punti.zip"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:53181599-7ee8-4ad8-a8b8-143a41fa1725",
+   "titolo": "Ppr - Lettera d) montagna (tav. P2)",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1610C - Pianificazione regionale per il governo del territorio",
+   "fonte": "Geoportale Regione Piemonte",
+   "temi": [
+    "Regioni e Città",
+    "Governo e Settore Pubblico"
+   ],
+   "tag": [
+    "RNDT",
+    "EU",
+    "ppr",
+    "montagna",
+    "lettera d)",
+    "opendata",
+    "Siti protetti",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Quando necessario",
+   "metadati_modificati": "2021-12-08T23:00:00.000+0000",
+   "dati_modificati": "",
+   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:53181599-7ee8-4ad8-a8b8-143a41fa1725",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:53181599-7ee8-4ad8-a8b8-143a41fa1725",
+   "descrizione": "Il dato, areale, rappresenta le aree situate alla quota superiore alla curva di livello, definita dalla cartografia ufficiale regionale in scala 1:10.000, di 1600 m s.l.m. per la catena alpina e di 1200 m s.l.m. per la catena appenninica",
+   "risorse": [
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/PPR/lettera_d_montagna.zip"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:59e0c654-1268-419d-95c3-c5c80dc2e4bf",
+   "titolo": "Ppr - Lettera m) zone di interesse archeologico (tav. P2)",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1610C - Pianificazione regionale per il governo del territorio",
+   "fonte": "Geoportale Regione Piemonte",
+   "temi": [
+    "Popolazione e Società",
+    "Regioni e Città",
+    "Governo e Settore Pubblico"
+   ],
+   "tag": [
+    "RNDT",
+    "EU",
+    "zone archeologiche",
+    "lettera m",
+    "galasso",
+    "ppr",
+    "opendata",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Quando necessario",
+   "metadati_modificati": "2020-12-03T23:00:00.000+0000",
+   "dati_modificati": "",
+   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:59e0c654-1268-419d-95c3-c5c80dc2e4bf",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:59e0c654-1268-419d-95c3-c5c80dc2e4bf",
+   "descrizione": "Il dato, areale, individua gli ambiti territoriali in cui ricadono Beni archeologici puntuali o areali, emergenti, oggetto di scavo, ancora sepolti o reinterrati, il cui carattere deriva dall'intrinseco legame tra i resti archeologici e il loro contesto paesaggistico di giacenza e quindi dalla compresenza di valori culturali e paesaggistici. Ai fini dell'individuazione delle zone di interesse archeologico si è proceduto alla ricognizione e all'esame delle aree archeologiche presenti sul territorio piemontese già oggetto di specifica tutela ai sensi degli articoli 10 e 45 del D.lgs. n. 42/2004; si riconosce pertanto valenza paesaggistica a tutte le aree di interesse archeologico oggetto di specifico provvedimento ai sensi dell'articolo 10 del D.lgs. n. 42/2004. Si includono inoltre nelle zone di interesse archeologico quelle aree soggette a prescrizioni di tutela indiretta ai sensi dell'articolo 45 del D.lgs. n. 42/2004, alle quali si riconosce valenza paesaggistica determinata dagli elementi archeologici presenti, entrati a far parte del paesaggio.",
+   "risorse": [
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/PPR/Lettera_m_zone_archeologiche.zip"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:e2f00855-6655-4acf-8a3d-14f0b8b300e0",
+   "titolo": "Ppr - Siti archeologici di rilevanza regionale (tav. P5)",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1610C - Pianificazione regionale per il governo del territorio",
+   "fonte": "Geoportale Regione Piemonte",
+   "temi": [
+    "Regioni e Città",
+    "Governo e Settore Pubblico"
+   ],
+   "tag": [
+    "siti",
+    "archeologici",
+    "rilevanza",
+    "regionale",
+    "ppr",
+    "opendata",
+    "RNDT",
+    "EU",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Quando necessario",
+   "metadati_modificati": "2020-12-03T23:00:00.000+0000",
+   "dati_modificati": "",
+   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:e2f00855-6655-4acf-8a3d-14f0b8b300e0",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:e2f00855-6655-4acf-8a3d-14f0b8b300e0",
+   "descrizione": "Il dato, puntuale, individua i principali ambiti territoriali in cui ricadono Beni archeologici, il cui carattere deriva dall'intrinseco legame tra i resti archeologici e il loro contesto paesaggistico di giacenza e quindi dalla compresenza di valori culturali e paesaggistici",
+   "risorse": [
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/PPR/Siti_archeologici_di_rilevanza_regionale.zip"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:90053e4a-6752-4839-b15d-428c716ac507",
+   "titolo": "RETE DISTRIBUTIVA Commerciale",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A2009C - Commercio e terziario - Tutela dei consumatori",
+   "fonte": "Geoportale Regione Piemonte",
+   "temi": [
+    "Economia e Finanza",
+    "Regioni e Città"
+   ],
+   "tag": [
+    "aree commerciali",
+    "mercati",
+    "centri commerciali",
+    "medie strutture",
+    "grandi strutture",
+    "posteggi isolati",
+    "Addensamenti deboli",
+    "opendata",
+    "RNDT",
+    "EU",
+    "comune minore",
+    "comune intermedio",
+    "comune minore",
+    "programmazione commerciale",
+    "comune sub-polo",
+    "commercio",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Semestrale",
+   "metadati_modificati": "2026-05-05T22:00:00.000+0000",
+   "dati_modificati": "2026-11-05T23:00:00.000+0000",
+   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:90053e4a-6752-4839-b15d-428c716ac507",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:90053e4a-6752-4839-b15d-428c716ac507",
+   "descrizione": "Localizzazione puntuale ed areale delle Reti Distributive del Commercio. \n\nPartendo dall' individuazione delle aree autorizzate (ai sensi della L56-art26) definite come \"Autorizzazioni art.26\" e delle Autorizzazioni definite come \"Autorizzazioni GSV\" (Autorizzazione alle Grandi Superfici di Vendita), volte a rappresentare come entità areali le aree a vario titolo autorizzate, (con le suddivisioni merceologiche presenti), sono state implementate localizzandole le entità \"Centri Commerciali\", per giungere al livello puntuale delle \"Medie e Grandi Strutture di vendita\". \n\nViene anche rappresentato un livello informativo areale di aggregazione  che rappresenta le aree a \"Vocazione Commerciale Attive ed Operanti\", al fine di rappresentare la massima concentrazione di attività commerciali addensate. \n\nPer ultimo, anche il commercio su area pubblica ( mercati e posteggi isolati) sono rappresentati e collegati ai dati dell'Osservatorio Regionale del Commercio.\n\nI dati della componente geografica sono stati puntualmente localizzati al fine di collegare le informazioni alfanumeriche di sintesi con la pubblicazione del WMS disponibile dal Geoportale.\n\nLa frequenza di aggiornamento dei dati alfanumerici è calendarizzata in funzione della pubblicazione annuale della pubblicazione descrittiva mentre la frequenza di aggiornamento è stata inizialmente impostata ogni semestre ed è a cura anche degli stessi titolari del dato.\n\nAnalogamente le mappe collegabili sono depositate nel repositiry del geoportale con le stesse cadenze temporali sopraesposte.",
+   "risorse": [
+    {
+     "formato": "OGC:WMS",
+     "url": "https://geomap.reteunitaria.piemonte.it/ws/geocomm/rp-01/geocommwms/wms_rete_distributiva?service=WMS&version=1.3&request=getCapabilities"
+    },
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/Commercio/rete_distributiva.zip"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:224de2ac-023e-441c-9ae0-ea493b217a8e",
+   "titolo": "RIPRESA AEREA ICE 2009-2011 - DTM 5",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1613B - Sistema informativo territoriale e ambientale",
+   "fonte": "Geoportale Regione Piemonte",
+   "temi": [
+    "Regioni e Città"
+   ],
+   "tag": [
+    "RNDT",
+    "EU",
+    "opendata",
+    "DTM",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Non pianificato",
+   "metadati_modificati": "2026-02-18T23:00:00.000+0000",
+   "dati_modificati": "",
+   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:224de2ac-023e-441c-9ae0-ea493b217a8e",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:224de2ac-023e-441c-9ae0-ea493b217a8e",
+   "descrizione": "Il DTM copre tutto il territorio regionale ed è stato acquisito con metodologia uniforme (LIDAR) in standard di livello 4. La risoluzione della griglia (passo) è di 5 m, con una precisione in quota di ±0.30 m (±0.60 m nelle aree di minor precisione, corrispondenti alle aree boscate e densamente urbanizzate).",
+   "risorse": [
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.geoportale.piemonte.it/visregpigo/?action-type=dwl&url=https://geomap.reteunitaria.piemonte.it/ws/taims/rp-01/taimsscaricogp/wms_scaricogp?service=WMS&version=1.3&request=getCapabilities&title=Scarico-Ripresa%20Aerea%20ICE%202009-2011%20-DTM5&layer=scDTM5ICE"
+    },
+    {
+     "formato": "OGC:WCS",
+     "url": "https://geomap.reteunitaria.piemonte.it/ws/taims/rp-01/taimsdtmwcs/wcs_ice_2009_2011_dtm?"
+    },
+    {
+     "formato": "OGC:WMS",
+     "url": "https://geomap.reteunitaria.piemonte.it/ws/taims/rp-01/taimsdtmwms/wms_ice_2009_2011_dtm?"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_piemonte_csw_r_piemon:34793d8d-0647-4066-a70e-3176050438aa",
+   "titolo": "Sezioni di censimento 2011- 1:10000 - Regione Piemonte",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1613B - Sistema informativo territoriale e ambientale",
+   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
+   "temi": [],
+   "tag": [
+    "RNDT",
+    "EU",
+    "limiti",
+    "sezioni di censimento",
+    "Unità amministrative",
+    "censimento",
+    "BDTRE",
+    "utilizzo del territorio",
+    "cartografia",
+    "popolazione",
+    "sezione",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Non pianificato",
+   "metadati_modificati": "",
+   "dati_modificati": "",
+   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:34793d8d-0647-4066-a70e-3176050438aa",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:34793d8d-0647-4066-a70e-3176050438aa",
+   "descrizione": "Unità statistiche delle sezioni utilizzate nel 15° Censimento della Popolazione e delle\n\nAbitazioni - 2011. Delimitazioni delle sezioni censuarie desunte dai dati geografici del sistema\n\ndelle basi territoriali ISTAT.\n\nIl dataset contiene inoltre l'indicazione della popolazione distinta tra maschi e femmine e della tipologia di località (centro abitato, nucleo abitato, località produttive, case sparse)\n\nRielaborazione da dati ISTAT",
+   "risorse": []
+  },
+  {
+   "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:caa23b9b-ea82-4dca-a838-732b1b948f0e",
+   "titolo": "TRAFFICO GIORNALIERO MEDIO E ALTRI DATI SVR 2024 SU ELEMENTO STRADALE BDTRE",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "CSI Piemonte",
+   "fonte": "Geoportale Regione Piemonte",
+   "temi": [
+    "Trasporti"
+   ],
+   "tag": [
+    "viabilità",
+    "grafo",
+    "trasporti",
+    "PTA-Destination",
+    "infrastrutture",
+    "RNDT",
+    "EU",
+    "opendata",
+    "traffico giornaliero medio",
+    "TGM",
+    "Regionale",
+    "SVR",
+    "supervisore traffico regionale",
+    "congestione stradale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Annuale",
+   "metadati_modificati": "2025-12-16T23:00:00.000+0000",
+   "dati_modificati": "2026-05-22T22:00:00.000+0000",
+   "url_portale": "https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:caa23b9b-ea82-4dca-a838-732b1b948f0e",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:caa23b9b-ea82-4dca-a838-732b1b948f0e",
+   "descrizione": "Dati di traffico e altri attributi trasportistici della rete stradale piemontese per arco del grafo stradale regionale (elemento stradale del grafo della viabilità GDF1) della Base Dati Territoriale di Riferimento degli Enti (BDTRE).  \n\n=========================\n\nATTENZIONE!!\n\n\n\nCome dettagliato nella scheda Modello_SVR.pdf contenuta nel materiale in scarico, i dati di TGM e velocità media rappresentati sul grafo regionale, sono calcolati a partire dalle stime dei modelli di traffico del sistema Supervisore Regionale che, considerata l'offerta stradale della regione e gli spostamenti origine-destinazione su gomma, stima, attraverso specifici algoritmi di assegnazione, i flussi di traffico e le velocità medie agli archi della rete di riferimento. Tali stime di base, vengono corrette dalle misure di traffico provenienti della rete sensoristica regionale, dove presenti: quanto più gli archi della rete sono in prossimità di una stazione di misura del traffico, tanto più le stime sono aderenti alla realtà.\n\nNel 2020 i modelli di traffico del sistema Supervisore Regionale sono stati oggetto di una revisione complessiva: in particolare, sono stati aggiornati il grafo stradale di riferimento, che include ora le modifiche alla viabilità introdotte negli ultimi anni, e le matrici origine-destinazione, che comprendono informazioni più recenti sugli spostamenti, PRECEDENTI AL PERIODO DI EMERGENZA SANITARIA.\n\nPertanto, viste le recenti revisioni sui modelli di traffico, SI SCONSIGLIA di utilizzare i presenti dati per effettuare confronti fra il TGM stimato nel 2020 e quello degli anni precedenti, in quanto una parte delle differenze potrebbe essere causata non da effettive variazioni di traffico, ma da adeguamenti modellistici.\n\nSi segnala inoltre che il modello di domanda utilizzato per le stime di traffico del 2020 descrive una situazione standard, non tiene cioè conto delle variazioni della domanda di mobilità strettamente legate al periodo emergenziale per la diffusione del COVID-19. Solo per gli archi della rete in prossimità delle stazioni di misura sono riscontrabili le variazioni alla mobilità veicolare rilevate durante i momenti più critici della pandemia.\n\n =========================\n\nAlcuni degli attributi sono derivati, tramite procedure di \"proiezione geometrica\", dal Grafo Supervisore Regionale del traffico (SVR) gestito da 5T srl per conto di Regione Piemonte. \n\nAggiornamento 2024, periodicità annuale.\n\nDescrizione degli attributi\n\nGli attributi del grafo BDTRE sono:\n\nuuid text, identificativo univoco dell’elemento\n\nfk_metaope integer, id che rimanda alle informazioni dei metadati operativi successivi\n\ndata_acq text, data di acquisizione del dato (metadato operativo)\n\ndata_agg text, data di aggiornamento del dato (metadato operativo)\n\ndata_fin text, data di fine validità del dato (metadato operativo)\n\nente_for text, ente fornitore del dato (metadato operativo)\n\nente_prod text, ente produttore del dato (metadato operativo)\n\nmodo_prod text,\tmodalità di produzione del dato (metadato operativo)\n\nsc_acq text, scala di acquisizione del dato (metadato operativo)\n\nel_str_ty text, descrizione tipo strada\n\ncod_el_str_ty text, codice tipo strada\n\nel_str_cf text, descrizione classifica tecnico-funzionale \n\ncod_el_str_cf text, codice classifica tecnico-funzionale\n\nel_str_sta text, descrizione stato\n\ncod_el_str_sta text, codice stato\n\nel_str_fon text, descrizione fondo\n\ncod_el_str_fon text, codice fondo\n\nel_str_cl text, descrizione classe di larghezza\n\ncod_el_str_cl text, codice classe di larghezza\n\nel_str_sed text, descrizione sede stradale \n\ncod_el_str_sed text, codice sede stradale\n\nel_str_liv text, descrizione livello\n\ncod_el_str_liv text, codice livello\n\nel_str_nc integer, numero corsie\n\nel_str_frc character varying(80), descrizione Functional Road Class\n\ncod_el_str_frc character varying(20), codice Functional Road Class\n\nfk_l2 integer, id del toponimo stradale\n\nfk_l3 integer, id dell’estesa amministrativa\n\nes_amm_nom text, nome estesa amministrativa\n\ntp_str_nom text, toponimo stradale\n\ntp_str_loc text, località/frazione\n\ntp_str_aln text, altro nome via\n\nlength_el_str numeric (1000,500), lunghezza in metri dell’elemento\n\nistat_comu text, codice istat del comune di appartenenza\n\ngeometry (Geometry,32632), geometria\n\n\n\nGli attributi che provengono dal Supervisore Traffico Regionale (SVR) sono:\n\nhier_svr integer, Classe funzionale dell’arco\n\npatr_svr text, Patrimonialità dell’arco (A=autostradale, S=statale, R=regionale, P=provinciale, C=comunale)\n\nnlan_svr integer, Numero di corsie dell’arco \n\ncapa_sum integer, Capacità complessiva dell'arco stradale. Espresso in veicoli/ora. Derivato come somma dei valori delle due direzioni  \n\nsped_med integer, Velocità a flusso nullo, cioè valori di velocità di percorrenza sull’arco stradale a rete scarica nelle due direzioni. Espresso in km/h.  \n\naspd_a double precision, Velocità di percorrenza media giornaliera nell’anno di riferimento sull’arco in direzione a. Espresso in km/h. \n\naspd_b double precision, Velocità di percorrenza media giornaliera nell’anno di riferimento sull’arco in direzione b. Espresso in km/h. \n\naspd_max double precision, Velocità di percorrenza media giornaliera nell’anno di riferimento sull’arco nelle due direzioni. Espresso in km/h.\n\naspd_med double precision (da cancellare dal tracciato record)\n\nmont integer, montuosità dell'arco (1=superiore a 600 m; 0=inferiore a 600 m)\n\nurb integer, ambito urbano o extraurbano dell'arco (1=urbano, 0=extraurbano)\n\n\n\n\n\nAltri attributi SVR riguardano: \n\n\n\nTraffico Giornaliero Medio (TGM) o (Daily) Mean FloW (mfw): numero di veicoli che mediamente transitano giornalmente sull’arco stradale nell’anno di riferimento. Espresso in numero di veicoli/giorno. \n\nIl dato è distinto per tipologia di mezzi, leggeri (mfwl) o pesanti (mfwp) e per direzione di marcia (definite \"a\" e \"b\") e come somma dei due sensi di marcia. \n\nNella categoria “leggeri” sono compresi tutti i veicoli fino a 3.5 t e 9 passeggeri, in quella “mezzi pesanti” i veicoli con massa superiore. \n\nIn dettaglio: \n\nmfwl_dir_a integer, Traffico giornaliero medio Leggeri in direzione a \n\nmfwl_dir_b integer, Traffico giornaliero medio Leggeri sull’arco in direzione b \n\nmfwl_sum integer, Traffico giornaliero medio Leggeri sull’arco in entrambe le direzioni \n\nmfwp_dir_a integer, Traffico giornaliero medio Pesanti sull’arco in direzione a \n\nmfwp_dir_b integer, Traffico giornaliero medio Pesanti sull’arco in direzione b \n\nmfwp_sum integer, Traffico giornaliero medio Pesanti sull’arco in entrambe le direzioni \n\nmfw_sum integer, Traffico giornaliero medio Totale veicoli sull’arco in entrambe le direzioni\n\n\n\n\n\nStato del Traffico relativo all’ora di punta del mattino: condizioni di deflusso del traffico su un arco stradale tra le 8 e le 9 del giorno feriale convenzionalmente nel mese di novembre dell’anno di riferimento, espresso come valore dell’Indice di Congestione (cong_m) e attribuito a uno specifico livello di traffico (traf_m)\n\nIn dettaglio: \n\ntraf_m_a character varying (20), valore secco sullo stato del traffico, in base ai range di IC sotto indicati\n\ntraf_m_b character varying (20), valore secco sullo stato del traffico, in base ai range di IC sotto indicati\n\ntraf_m_max character varying (20), valore secco sullo stato del traffico, in base ai range di IC sotto indicati\n\ncong_m_a double precision, valore puntuale dell’indice di congestione in direzione a  \n\ncong_m_b double precision, valore puntuale dell’indice di congestione in direzione b\n\ncong_m_max  double precision, valore puntuale dell’indice di congestione nelle due direzioni \n\n\n\nStato del Traffico relativo all’ora di punta del pomeriggio: condizioni di deflusso del traffico su un arco stradale, tra le 17 e le 18 del giorno feriale convenzionalmente nel mese di novembre dell’anno di riferimento, espresso come valore dell’Indice di Congestione (cong_p_m) e attribuito a uno specifico livello di traffico (traf_p)\n\nIn dettaglio: \n\ntraf_p_a character varying (20), valore secco sullo stato del traffico, in base ai range di IC sotto indicati\n\ntraf_p_b character varying (20), valore secco sullo stato del traffico, in base ai range di IC sotto indicati\n\ntraf_p_max character varying (20), valore secco sullo stato del traffico, in base ai range di IC sotto indicati\n\ncong_p_a double precision, valore puntuale dell’indice di congestione in direzione a  \n\ncong_p_b double precision, valore puntuale dell’indice di congestione in direzione b\n\ncong_p_max double precision, valore puntuale dell’indice di congestione nelle due direzioni\n\n\n\nPer Indice di Congestione (IC) si intende il rapporto tra la velocità media di percorrenza nel periodo di riferimento e la velocità a flusso nullo sul medesimo arco stradale. In particolare, i livelli (range) considerati sono i seguenti:\n\n•\tlibero (IC >= 0.91)\n\n•\tintenso (IC tra 0.91 e 0.77)\n\n•\trallentato (IC tra 0.77 e 0.50)\n\n•\tcoda (IC <= 0.50)\n\n\n\nDescrizione della vestizione dei layer \n\nLo stato del traffico è rappresentato con colori e spessori relativi al valore più critico dello stato del traffico nelle due direzioni e in corrispondenza di ogni arco sono riportati entrambi i valori dell’indice di congestione delle due direzioni (dir a e dir b, senza indicare quale sia la dir a e la dir b).",
+   "risorse": [
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/TRASPORTI/DatiSVR2024_su_ElementoStradaleBDTRE.zip"
+    },
+    {
+     "formato": "OGC:WMS",
+     "url": "https://geoservices.csi.it/ms/wms/iss/rp-01/isstgmwms/wms_tgm_2024?"
+    },
+    {
+     "formato": "OGC:WFS",
+     "url": "https://geoservices.csi.it/ms/wfs/iss/rp-01/isstgmwfs/wfs_tgm_2024?"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_piemonte_csw_r_piemon:339dd221-5b1d-447f-8c80-cda3fa4fce4e",
+   "titolo": "Vini – indicazione dell’idoneità alla D.O. su mosaicatura catastale di riferimento regionale 2021",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1700A - DIREZIONE AGRICOLTURA E CIBO",
+   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
+   "temi": [],
+   "tag": [
+    "Utilizzo del territorio",
+    "Impianti agricoli e di acquacoltura",
+    "agricoltura",
+    "catasto dei terreni",
+    "viticoltura",
+    "Anagrafe Agricola",
+    "Vitigni",
+    "Vini",
+    "Denominazione di Origine",
+    "D.O.",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Annuale",
+   "metadati_modificati": "",
+   "dati_modificati": "",
+   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:339dd221-5b1d-447f-8c80-cda3fa4fce4e",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:339dd221-5b1d-447f-8c80-cda3fa4fce4e",
+   "descrizione": "Destinazione produttiva delle viti, relativamente a unità vitate con coltivazione di uva per la produzione potenziale di vino a denominazione di origine, rappresentate su mosaicatura catastale di riferimento regionale.\nLe tipologie di vino sono state raggruppate sulla base dei primi quattro codici della classificazione Mipaaf vino del Ministero delle Politiche Alimentari e Forestali.",
+   "risorse": [
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.regione.piemonte.it/web/temi/agricoltura"
+    },
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/AGRICOLTURA/ViniVitigni/IDONEITA_PRODUZIONE_VINO_DO_2021-EPSG32632-GPKG.zip"
+    },
+    {
+     "formato": "OGC:WMS",
+     "url": "https://geoservices.csi.it/ms/wms/agrigeo/rp-01/agrigeowms/wms_carta_vini?"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_piemonte_csw_r_piemon:2d7a4c64-79d9-435b-b738-602232c910db",
+   "titolo": "Vini – indicazione dell’idoneità alla D.O. su mosaicatura catastale di riferimento regionale 2022",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1700A - DIREZIONE AGRICOLTURA E CIBO",
+   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
+   "temi": [],
+   "tag": [
+    "Utilizzo del territorio",
+    "Impianti agricoli e di acquacoltura",
+    "catasto dei terreni",
+    "agricoltura",
+    "viticoltura",
+    "Anagrafe Agricola",
+    "Vitigni",
+    "Vini",
+    "Denominazione di Origine",
+    "D.O.",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Annuale",
+   "metadati_modificati": "",
+   "dati_modificati": "",
+   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:2d7a4c64-79d9-435b-b738-602232c910db",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:2d7a4c64-79d9-435b-b738-602232c910db",
+   "descrizione": "Destinazione produttiva delle viti, relativamente a unità vitate con coltivazione di uva per la produzione potenziale di vino a denominazione di origine, rappresentate su mosaicatura catastale di riferimento regionale.\nLe tipologie di vino sono state raggruppate sulla base dei primi quattro codici della classificazione Mipaaf vino del Ministero delle Politiche Alimentari e Forestali.",
+   "risorse": [
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.regione.piemonte.it/web/temi/agricoltura"
+    },
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/AGRICOLTURA/ViniVitigni/IDONEITA_PRODUZIONE_VINO_DO_2022-EPSG32632-GPKG.zip"
+    },
+    {
+     "formato": "OGC:WMS",
+     "url": "https://geoservices.csi.it/ms/wms/agrigeo/rp-01/agrigeowms/wms_carta_vini_2022?"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_piemonte_csw_r_piemon:dd6ced79-d4e0-46e2-b925-7fc5abad5d63",
+   "titolo": "Vini – indicazione dell’idoneità alla D.O. su mosaicatura catastale di riferimento regionale 2023",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1700A - DIREZIONE AGRICOLTURA E CIBO",
+   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
+   "temi": [],
+   "tag": [
+    "Utilizzo del territorio",
+    "Impianti agricoli e di acquacoltura",
+    "catasto dei terreni",
+    "agricoltura",
+    "viticoltura",
+    "Anagrafe Agricola",
+    "Vitigni",
+    "Vini",
+    "Denominazione di Origine",
+    "D.O.",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Annuale",
+   "metadati_modificati": "",
+   "dati_modificati": "",
+   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:dd6ced79-d4e0-46e2-b925-7fc5abad5d63",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:dd6ced79-d4e0-46e2-b925-7fc5abad5d63",
+   "descrizione": "Destinazione produttiva delle viti, relativamente a unità vitate con coltivazione di uva per la produzione potenziale di vino a denominazione di origine, rappresentate su mosaicatura catastale di riferimento regionale.\nLe tipologie di vino sono state raggruppate sulla base dei primi quattro codici della classificazione Mipaaf vino del Ministero delle Politiche Alimentari e Forestali.",
+   "risorse": [
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.regione.piemonte.it/web/temi/agricoltura"
+    },
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/AGRICOLTURA/ViniVitigni/IDONEITA_PRODUZIONE_VINO_DO_2023-EPSG32632-GPKG.zip"
+    },
+    {
+     "formato": "OGC:WMS",
+     "url": "https://geoservices.csi.it/ms/wms/agrigeo/rp-01/agrigeowms/wms_carta_vini_2023?"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_piemonte_csw_r_piemon:199104d1-ea7e-4d4c-ac65-0e380cc2a59d",
+   "titolo": "Vini – indicazione dell’idoneità alla D.O. su mosaicatura catastale di riferimento regionale 2024",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1700A - DIREZIONE AGRICOLTURA E CIBO",
+   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
+   "temi": [],
+   "tag": [
+    "Utilizzo del territorio",
+    "Impianti agricoli e di acquacoltura",
+    "catasto dei terreni",
+    "agricoltura",
+    "viticoltura",
+    "Anagrafe Agricola",
+    "Vitigni",
+    "Vini",
+    "Denominazione di Origine",
+    "D.O.",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Annuale",
+   "metadati_modificati": "",
+   "dati_modificati": "",
+   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:199104d1-ea7e-4d4c-ac65-0e380cc2a59d",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:199104d1-ea7e-4d4c-ac65-0e380cc2a59d",
+   "descrizione": "Destinazione produttiva delle viti, relativamente a unità vitate con coltivazione di uva per la produzione potenziale di vino a denominazione di origine, rappresentate su mosaicatura catastale di riferimento regionale.\nLe tipologie di vino sono state raggruppate sulla base dei primi quattro codici della classificazione Mipaaf vino del Ministero delle Politiche Alimentari e Forestali.",
+   "risorse": [
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.regione.piemonte.it/web/temi/agricoltura"
+    },
+    {
+     "formato": "OGC:WMS",
+     "url": "https://geoservices.csi.it/ms/wms/agrigeo/rp-01/agrigeowms/wms_carta_vini_2024?"
+    },
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/AGRICOLTURA/ViniVitigni/IDONEITA_PRODUZIONE_VINO_DO_2024-EPSG32632-GPKG.zip"
+    }
+   ]
+  },
+  {
+   "id": "geoportale_piemonte_csw_r_piemon:55618be0-ff8c-4090-aff8-40efc3a48af6",
+   "titolo": "Vini – indicazione dell’idoneità alla D.O. su mosaicatura catastale di riferimento regionale 2025",
+   "categorie": [
+    "impatti_cumulativi"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1700A - DIREZIONE AGRICOLTURA E CIBO",
+   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
+   "temi": [],
+   "tag": [
+    "Impianti agricoli e di acquacoltura",
+    "Utilizzo del territorio",
+    "catasto dei terreni",
+    "viticoltura",
+    "agricoltura",
+    "Anagrafe Agricola",
+    "Vitigni",
+    "Vini",
+    "Denominazione di Origine",
+    "D.O.",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Annuale",
+   "metadati_modificati": "",
+   "dati_modificati": "",
+   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:55618be0-ff8c-4090-aff8-40efc3a48af6",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:55618be0-ff8c-4090-aff8-40efc3a48af6",
+   "descrizione": "Destinazione produttiva delle viti, relativamente a unità vitate con coltivazione di uva per la produzione potenziale di vino a denominazione di origine, rappresentate su mosaicatura catastale di riferimento regionale.\nLe tipologie di vino sono state raggruppate sulla base dei primi quattro codici della classificazione Mipaaf vino del Ministero delle Politiche Alimentari e Forestali.",
+   "risorse": [
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.regione.piemonte.it/web/temi/agricoltura"
+    },
+    {
+     "formato": "OGC:WMS",
+     "url": "https://geoservices.csi.it/ms/wms/agrigeo/rp-01/agrigeowms/wms_carta_vini_2025?"
+    },
+    {
+     "formato": "WWW:DOWNLOAD",
+     "url": "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/AGRICOLTURA/ViniVitigni/IDONEITA_PRODUZIONE_VINO_DO_2025-EPSG32632-GPKG.zip"
+    }
+   ]
+  },
+  {
    "id": "geoportale_piemonte_csw_arlpa_to:07.02.05-D_2011-06-27:15:23",
    "titolo": "Arpa Piemonte - Carta Litologico Giacimentologica",
    "categorie": [
@@ -20735,7 +21872,8 @@
    "id": "geoportale_piemonte_csw_arlpa_to:09.05.02-D_2013-12-17-14:45",
    "titolo": "Arpa Piemonte - localizzazione degli impianti di digestione anaerobica (biogas)",
    "categorie": [
-    "impianti_produttivi"
+    "impianti_produttivi",
+    "impatti_cumulativi"
    ],
    "titolare": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
    "organizzazione": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
@@ -21867,7 +23005,8 @@
    "titolo": "Impianti soggetti ad autorizzazione ambientale",
    "categorie": [
     "impianti_produttivi",
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1613B - Sistema informativo territoriale e ambientale",
@@ -21954,7 +23093,8 @@
    "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:8a0b6bcb-ec5b-469a-9bca-372c6dc03484",
    "titolo": "PRAE - Piano Regionale delle Attività Estrattive",
    "categorie": [
-    "impianti_produttivi"
+    "impianti_produttivi",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "CSI Piemonte",
@@ -22465,7 +23605,8 @@
    "categorie": [
     "inquinamento",
     "impianti_produttivi",
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
    "organizzazione": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
@@ -23877,7 +25018,8 @@
    "categorie": [
     "inquinamento",
     "impianti_produttivi",
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
    "organizzazione": "Agenzia Regionale per la Protezione dell'Ambiente del Piemonte",
@@ -25848,7 +26990,8 @@
    "categorie": [
     "inquinamento",
     "impianti_produttivi",
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "CSI-Piemonte",
@@ -26722,7 +27865,8 @@
    "titolo": "Idrogeologia - Piezometria della falda superficiale",
    "categorie": [
     "inquinamento",
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1600A - DIREZIONE AMBIENTE, ENERGIA E TERRITORIO",
@@ -26762,7 +27906,8 @@
    "titolo": "Idrogeologia - Soggiacenza della falda superficiale",
    "categorie": [
     "inquinamento",
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1600A - DIREZIONE AMBIENTE, ENERGIA E TERRITORIO",
@@ -26925,7 +28070,8 @@
    "categorie": [
     "inquinamento",
     "impianti_produttivi",
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1613B - Sistema informativo territoriale e ambientale",
@@ -27018,7 +28164,8 @@
    "categorie": [
     "inquinamento",
     "impianti_produttivi",
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1603C - Pianificazione della gestione dei rifiuti e del servizio idrico integrato",
@@ -27067,7 +28214,8 @@
    "categorie": [
     "inquinamento",
     "impianti_produttivi",
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1603C - Pianificazione della gestione dei rifiuti e del servizio idrico integrato",
@@ -27115,7 +28263,8 @@
    "categorie": [
     "inquinamento",
     "impianti_produttivi",
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1603C - Pianificazione della gestione dei rifiuti e del servizio idrico integrato",
@@ -27161,7 +28310,8 @@
    "categorie": [
     "inquinamento",
     "impianti_produttivi",
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1603C - Pianificazione della gestione dei rifiuti e del servizio idrico integrato",
@@ -27695,6 +28845,53 @@
    ]
   },
   {
+   "id": "geoportale_piemonte_csw_r_piemon:274504fb-2c98-49f6-890c-0ec3f1bfcb58",
+   "titolo": "Pozzi",
+   "categorie": [
+    "inquinamento",
+    "impianti_produttivi",
+    "ambiente"
+   ],
+   "titolare": "Regione Piemonte",
+   "organizzazione": "Regione Piemonte - A1600A - DIREZIONE AMBIENTE, ENERGIA E TERRITORIO",
+   "fonte": "Geoportale Piemonte (non su dati.piemonte.it)",
+   "temi": [
+    "Ambiente"
+   ],
+   "tag": [
+    "prelievo da pozzo",
+    "derivazioni",
+    "Impianti agricoli e di acquacoltura",
+    "Risorse energetiche",
+    "Produzione e impianti industriali",
+    "A5 PRESSIONE - processi energetici",
+    "A2 PRESSIONE - agricoltura, foreste, allevamento, pesca",
+    "B4 STATO - idrosfera (idrografia, qualita' delle acque, bilancio idrico)",
+    "C4 RISPOSTE - tutela, prevenzione, autorizzazioni e certificazioni ambientali",
+    "A3 PRESSIONE - attivita' produttive nell'industria e nell'artigianato",
+    "RNDT",
+    "EU",
+    "Regionale"
+   ],
+   "licenza": "CC BY 4.0",
+   "aggiornamento": "Continuo",
+   "metadati_modificati": "",
+   "dati_modificati": "",
+   "url_portale": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:274504fb-2c98-49f6-890c-0ec3f1bfcb58",
+   "url_sorgente": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:274504fb-2c98-49f6-890c-0ec3f1bfcb58",
+   "descrizione": "Il dataset rappresenta i punti di presa da pozzi. \n\nI dati presentati sono una parte di quelli gestiti nel Sistema Informativo delle Risorse Idriche SIRI della Regione Piemonte – Componente delle Derivazioni idriche.\n\nL'inserimento e l’aggiornamento dei dati è in carico delle Province piemontesi che ne sono altresì titolari, ciascuna per la parte del territorio di propria competenza. La frequenza di aggiornamento è variabile nelle diverse Province. \n\nI dati sono consultabili attraverso:\n- Servizio Webgis Sistema Informativo Risorse Idriche\n- Sistema Conoscenze Ambientali\n\n\nServizio Webgis Sistema Informativo Risorse Idriche:\nPer ciascun punto di presa sono rese disponibili le seguenti informazioni: \n\ncodice assegnato ai sensi della L.R. 22/99 - CODICE_ROC; codice rilievo- C_RILIEVO; stato pratica (autorizzato/concesso, istanza) - S_PRATICA; informazioni relative alla localizzazione, in particolare Provincia e Comune -PROVINCIA, COMUNE; tipo di falda captata (Superficiale/Profonda) - C_IDRICO, periodo in cui viene effettuato il prelievo – PERIODO; portata massima e media di concessione -  Q_MAX,  Q_MEDIA; coordinate del punto di presa espressa nel sistema di riferimento UTM WGS84 - UTM_X, UTM_Y.\n\nPer i pozzi ad uso idropotabile la georeferenziazione non è resa disponibile nello scarico dati.",
+   "risorse": [
+    {
+     "formato": "WWW:LINK",
+     "url": "https://www.regione.piemonte.it"
+    },
+    {
+     "formato": "WWW:LINK",
+     "url": "https://servizi.regione.piemonte.it/catalogo/sistema-conoscenze-ambientali"
+    }
+   ]
+  },
+  {
    "id": "geoportale_piemonte_csw_r_piemon:62b3474a-e324-413a-8cac-6d90df2fd07d",
    "titolo": "Prese da acque superficiali",
    "categorie": [
@@ -27895,7 +29092,8 @@
    "categorie": [
     "inquinamento",
     "impianti_produttivi",
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1602C - Qualità dell’aria e innovazione tecnologica per l’ambiente",
@@ -28171,7 +29369,8 @@
    "titolo": "Reticolo idrografico ai sensi della Direttiva Europea sulle Acque 2000/60/CE (WFD)",
    "categorie": [
     "inquinamento",
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1600A - DIREZIONE AMBIENTE, ENERGIA E TERRITORIO",
@@ -28224,7 +29423,8 @@
    "categorie": [
     "inquinamento",
     "impianti_produttivi",
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1600A - DIREZIONE AMBIENTE, ENERGIA E TERRITORIO",
@@ -28889,7 +30089,8 @@
    "titolo": "Zonizzazione Qualità dell'Aria Vigente (DGR n. 24-903 del 30/12/2019)",
    "categorie": [
     "inquinamento",
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1602C - Qualità dell’aria e innovazione tecnologica per l’ambiente",
@@ -28987,79 +30188,6 @@
      "url": "https://gisserver.territorio.csi.it/geoserver/decsiraogc_zones_prqa_historic/wfs?"
     }
    ]
-  },
-  {
-   "id": "istat_griglia_popolazione_2021_piemonte",
-   "titolo": "Popolazione per griglia regolare 1 km² (ISTAT, censimento 2021)",
-   "categorie": [
-    "popolazione"
-   ],
-   "titolare": "ISTAT",
-   "organizzazione": "ISTAT",
-   "fonte": "ISTAT – Popolazione per griglia regolare",
-   "temi": [],
-   "tag": [
-    "popolazione",
-    "censimento",
-    "griglia",
-    "GEOSTAT",
-    "Eurostat",
-    "ISTAT",
-    "recettori"
-   ],
-   "licenza": "CC BY 4.0",
-   "aggiornamento": "decennale",
-   "metadati_modificati": "",
-   "dati_modificati": "2021-12-31",
-   "url_portale": "https://www.istat.it/notizia/statistiche-sulla-popolazione-per-griglia-regolare/",
-   "url_sorgente": "https://www.istat.it/notizia/statistiche-sulla-popolazione-per-griglia-regolare/",
-   "descrizione": "Popolazione legale del censimento permanente 2021 distribuita sulla griglia europea di Eurostat con celle di 1 km² (ETRS89-LAEA, EPSG:3035), con le variabili del Regolamento UE 2018/1799: popolazione totale, maschi, femmine, classi di età (meno di 15, 15-64, 65 e oltre), nati in Italia, in altro paese UE e fuori UE, occupati, stessa dimora un anno prima, altra dimora un anno prima in Italia o all'estero. L'ISTAT ha geocodificato la popolazione da indirizzi ed edifici del Registro statistico di base dei luoghi (vedi nota metodologica). Il file originale copre tutta Italia; sulla mappa ci sono solo le celle con il punto interno in Piemonte (confine regionale ISTAT generalizzato). Utile come recettore nelle analisi di vulnerabilità.",
-   "risorse": [
-    {
-     "formato": "ZIP",
-     "url": "https://www.istat.it/wp-content/uploads/2023/07/GrigliaPop2021_Ind_ITA.zip"
-    },
-    {
-     "formato": "WWW:LINK",
-     "url": "https://www.istat.it/wp-content/uploads/2023/07/GrigliaPop2021_Ind_ITA_CSV.zip"
-    },
-    {
-     "formato": "WWW:LINK",
-     "url": "https://www.istat.it/wp-content/uploads/2023/07/NotaMetodologicaGriglia2021-Ind.pdf"
-    }
-   ],
-   "portale": {
-    "layer": "^GrigliaPop2021_Ind_ITA$",
-    "nome": "Popolazione 2021 (1 km²)",
-    "ritaglio": {
-     "url": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
-     "layer": "^Reg\\d{8}_g",
-     "filtro": {
-      "COD_REG": 1
-     }
-    },
-    "togli": [
-     "Shape_Leng",
-     "Shape_Area"
-    ],
-    "rinomina": {
-     "GRD_ID": "id_cella",
-     "CNTR_ID": "paese",
-     "T": "pop_totale",
-     "M": "maschi",
-     "F": "femmine",
-     "Y_LT15": "eta_0_14",
-     "Y1564": "eta_15_64",
-     "Y_GE65": "eta_65_oltre",
-     "NAT": "nati_italia",
-     "EU_OTH": "nati_altro_ue",
-     "OTH": "nati_extra_ue",
-     "EMP": "occupati",
-     "SAME": "stessa_dimora_1_anno",
-     "CHG_IN": "altra_dimora_italia",
-     "CHG_OUT": "altra_dimora_estero"
-    }
-   }
   },
   {
    "id": "geoportale_piemonte_csw_arlpa_to:CS_Italia_2023",
@@ -36092,7 +37220,8 @@
    "titolo": "Carta forestale regionale (edizione 2024)",
    "categorie": [
     "uso_del_suolo",
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1614A - Foreste",
@@ -36139,7 +37268,8 @@
    "titolo": "Carta forestale regionale (edizione 2025)",
    "categorie": [
     "uso_del_suolo",
-    "ambiente"
+    "ambiente",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1614A - Foreste",
@@ -36700,7 +37830,8 @@
    "id": "geoportale_piemonte_csw_r_piemon:35df8a16-5d89-461f-a0f2-abc2180713d2",
    "titolo": "Land Cover Piemonte: Classificazione di uso e copertura del suolo",
    "categorie": [
-    "uso_del_suolo"
+    "uso_del_suolo",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1600A - DIREZIONE AMBIENTE, ENERGIA E TERRITORIO",
@@ -37158,7 +38289,8 @@
    "id": "geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:3c0607ff-a651-42a6-ba8a-c8ec8c312f47",
    "titolo": "Ppr - Aree urbanizzate, di espansione e relative pertinenze (tav. P5)",
    "categorie": [
-    "uso_del_suolo"
+    "uso_del_suolo",
+    "impatti_cumulativi"
    ],
    "titolare": "Regione Piemonte",
    "organizzazione": "Regione Piemonte - A1610C - Pianificazione regionale per il governo del territorio",

@@ -97,6 +97,7 @@ Un dataset entra nel catalogo se ricade in almeno una categoria (può stare in p
 | `impianti_produttivi` | AIA/IPPC, AUA, emissioni autorizzate, stabilimenti Seveso, discariche, attività estrattive (PRAE), derivazioni, allevamenti e impianti di biogas |
 | `uso_del_suolo` | uso/copertura/consumo di suolo, land cover, carte dei suoli e forestali, aree urbanizzate |
 | `ambiente` | tutti i dataset del tema "Ambiente" del portale, più aree protette, natura, foreste, idrografia, dissesto, paesaggio |
+| `impatti_cumulativi` | i layer di vulnerabilità K e stressor M della DGR Lombardia 5223/2021 coperti da dati del Piemonte, elencati per titolo (vedi [`docs/DGR5223.md`](docs/DGR5223.md)) |
 | `confini_amministrativi` | solo i confini ISTAT di `config/confini_istat.json` (nessuna regola automatica) |
 | `popolazione` | solo la griglia di popolazione ISTAT di `config/popolazione_istat.json` (nessuna regola automatica) |
 

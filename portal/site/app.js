@@ -7,6 +7,7 @@
     uso_del_suolo: 'Uso del suolo',
     impianti_produttivi: 'Impianti produttivi',
     inquinamento: 'Inquinamento',
+    impatti_cumulativi: 'Impatti cumulativi (DGR 5223)',
     confini_amministrativi: 'Confini amministrativi',
     popolazione: 'Popolazione'
   };
