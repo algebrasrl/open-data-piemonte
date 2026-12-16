@@ -99,16 +99,11 @@
   });
 
   // ------------------------------------------------------------ logo
-  // Il logo Kepler.gl in alto nel pannello laterale è sostituito con il nostro
-  // (img/logo.png, bianco su trasparente) tramite injectComponents.
-  function LogoPortale() {
-    return React.createElement('div', { className: 'logo-portale' },
-      React.createElement('img', { src: 'img/logo.png', alt: 'Q', height: 28 }),
-      React.createElement('span', null, 'CUMBER'));
-  }
+  // Il logo Kepler.gl in alto nel pannello laterale è tolto (logoComponent null,
+  // via injectComponents): il logo QCUMBER è già nell'intestazione del catalogo.
   function PanelHeaderPortaleFactory() {
     var PanelHeader = KeplerGl.PanelHeaderFactory.apply(null, arguments);
-    PanelHeader.defaultProps = Object.assign({}, PanelHeader.defaultProps, { logoComponent: LogoPortale });
+    PanelHeader.defaultProps = Object.assign({}, PanelHeader.defaultProps, { logoComponent: null });
     return PanelHeader;
   }
   PanelHeaderPortaleFactory.deps = KeplerGl.PanelHeaderFactory.deps;

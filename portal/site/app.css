@@ -108,12 +108,9 @@ input[type=checkbox] { accent-color: var(--verde); }
 .geo-attr { padding: 5px 10px; font-size: 10.5px; color: #777; }
 .geo-attr a { color: var(--verde-scuro); }
 
-/* logo del portale al posto di quello di Kepler.gl (pannello della mappa) */
-.logo-portale { display: flex; align-items: center; gap: 2px; height: 28px; }
-.logo-portale span { color: #fff; font-size: 20px; font-weight: 500; letter-spacing: 0.5px; }
-.logo-portale img { height: 28px; width: auto; display: block; }
-
 /* pulsante "Share" di Kepler sull'intestazione verde: chiaro per il contrasto */
 .side-panel__panel-header__right > div:first-child { color: #d4f2ec; }
 .side-panel__panel-header__right > div:first-child * { color: inherit; }
 .side-panel__panel-header__right > div:first-child:hover { color: #fff; }
+/* senza logo Kepler, "Share" resta allineato a destra */
+#kepler-root .side-panel__panel-header__top { justify-content: flex-end; }
