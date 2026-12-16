@@ -99,22 +99,40 @@
   });
 
   // ------------------------------------------------------------ logo
-  // Il logo Kepler.gl in alto nel pannello laterale è sostituito con il nostro
-  // (img/logo.png, bianco su trasparente) tramite injectComponents.
-  function LogoPortale() {
-    return React.createElement('div', { className: 'logo-portale' },
-      React.createElement('img', { src: 'img/logo.png', alt: 'Q', height: 28 }),
-      React.createElement('span', null, 'CUMBER'));
-  }
+  // Il logo Kepler.gl in alto nel pannello laterale è tolto (logoComponent null,
+  // via injectComponents): il logo QCUMBER è già nell'intestazione del catalogo.
   function PanelHeaderPortaleFactory() {
     var PanelHeader = KeplerGl.PanelHeaderFactory.apply(null, arguments);
-    PanelHeader.defaultProps = Object.assign({}, PanelHeader.defaultProps, { logoComponent: LogoPortale });
+    PanelHeader.defaultProps = Object.assign({}, PanelHeader.defaultProps, { logoComponent: null });
     return PanelHeader;
   }
   PanelHeaderPortaleFactory.deps = KeplerGl.PanelHeaderFactory.deps;
   var KeplerGlPortale = KeplerGl.injectComponents([
     [KeplerGl.PanelHeaderFactory, PanelHeaderPortaleFactory]
   ]);
+
+  // Tema Kepler.gl con i colori di q-cumber.org (accounts.q-cumber.org):
+  // verde acqua #00BEA4, verde scuro #00917D, bianco; font Roboto. Si parte dal
+  // tema scuro di Kepler e si cambiano solo questi valori.
+  var VERDE = '#00BEA4';
+  var VERDE_SCURO = '#00917D';
+  var TEMA_QCUMBER = {
+    fontFamily: 'Roboto, Lato, Arial, sans-serif',
+    btnFontFamily: 'Roboto, Lato, Arial, sans-serif',
+    activeColor: VERDE,
+    activeColorHover: VERDE_SCURO,
+    primaryBtnBgd: VERDE,
+    primaryBtnBgdHover: VERDE_SCURO,
+    switchTrackBgdActive: VERDE,
+    checkboxBoxBgdChecked: VERDE,
+    sliderBarColor: VERDE,
+    sidePanelHeaderBg: VERDE_SCURO,
+    // icone, "Share" e schede sull'intestazione verde: chiare per il contrasto
+    panelHeaderIcon: '#d4f2ec',
+    panelHeaderIconHover: '#FFFFFF',
+    panelTabColor: '#d4f2ec',
+    borderRadius: '4px'
+  };
 
   var mapEl = document.getElementById('map');
 
@@ -130,6 +148,7 @@
     return React.createElement(KeplerGlPortale, {
       id: MAP_ID,
       mapboxApiAccessToken: '',
+      theme: TEMA_QCUMBER,
       width: size[0].width,
       height: size[0].height
     });
