@@ -556,6 +556,8 @@ def main() -> None:
     ap.add_argument("--categoria", action="append")
     ap.add_argument("--cerca", help="filtra per testo nel titolo")
     ap.add_argument("--limite", type=int, help="elabora al massimo N dataset (per prove)")
+    ap.add_argument("--id-file", type=Path, help="elabora solo i dataset con gli id elencati nel file, uno per riga "
+                    "(usato dalla CI delle pull request, vedi scripts/ci_pr.py)")
     ap.add_argument("--solo-catalogo", action="store_true", help="non scaricare nulla, scrivi solo catalog.json")
     ap.add_argument("--max-layer-mb", type=float, default=40, help="dimensione massima di un GeoJSON (default 40 MB)")
     ap.add_argument("--max-download-mb", type=float, default=400, help="dimensione massima di un download (default 400 MB)")
@@ -570,6 +572,9 @@ def main() -> None:
         todo = [d for d in todo if set(args.categoria) & set(d["categorie"])]
     if args.cerca:
         todo = [d for d in todo if args.cerca.lower() in d["titolo"].lower()]
+    if args.id_file:
+        ids = {l.strip() for l in args.id_file.read_text(encoding="utf-8").splitlines() if l.strip()}
+        todo = [d for d in todo if d["id"] in ids]
     if args.limite:
         todo = todo[: args.limite]
 

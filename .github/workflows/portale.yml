@@ -9,10 +9,13 @@ on:
       - "scripts/build_portal*.py"
       - ".github/workflows/portale.yml"
   pull_request:
+    # "labeled": aggiungendo l'etichetta build-completo si rilancia il build con tutti i dataset
+    types: [opened, synchronize, reopened, labeled]
     paths:
       - "catalog/**"
       - "portal/site/**"
       - "scripts/build_portal*.py"
+      - "scripts/ci_pr.py"
       - ".github/workflows/portale.yml"
   workflow_dispatch:
   schedule:
@@ -29,8 +32,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 150
+    env:
+      # Sulle PR si elaborano solo i dataset toccati (più un campione se cambia il
+      # convertitore), salvo etichetta build-completo. Su main, cron e lanci manuali: tutto.
+      BUILD_PARZIALE: ${{ github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'build-completo') }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # sulle PR HEAD è il merge con la base: HEAD^1 è la base per il confronto
+          fetch-depth: 2
 
       - uses: actions/setup-python@v5
         with:
@@ -39,8 +49,26 @@ jobs:
       - name: Dipendenze Python
         run: pip install geopandas pyogrio pyproj shapely pandas
 
-      - name: Scarica e converte i dataset in GeoJSON
+      - name: Librerie JavaScript (cache)
+        uses: actions/cache@v4
+        with:
+          path: portal/.vendor-cache
+          key: vendor-${{ hashFiles('scripts/build_portal.py') }}
+
+      - name: Scarica e converte i dataset in GeoJSON (tutti)
+        if: env.BUILD_PARZIALE != 'true'
         run: python3 scripts/build_portal_data.py --processi 6
+
+      - name: Scarica e converte i dataset in GeoJSON (solo quelli della PR)
+        if: env.BUILD_PARZIALE == 'true'
+        run: |
+          python3 scripts/ci_pr.py seleziona HEAD^1 "$RUNNER_TEMP/ids.txt"
+          if [ -s "$RUNNER_TEMP/ids.txt" ]; then
+            python3 scripts/build_portal_data.py --processi 6 --id-file "$RUNNER_TEMP/ids.txt"
+            python3 scripts/ci_pr.py verifica "$RUNNER_TEMP/ids.txt"
+          else
+            python3 scripts/build_portal_data.py --solo-catalogo
+          fi
 
       - name: Assembla il sito
         run: |
@@ -58,6 +86,7 @@ jobs:
           if-no-files-found: ignore
 
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: portal/dist
 
