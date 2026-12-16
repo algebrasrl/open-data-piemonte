@@ -103,8 +103,8 @@
   // (img/logo.png, bianco su trasparente) tramite injectComponents.
   function LogoPortale() {
     return React.createElement('div', { className: 'logo-portale' },
-      React.createElement('img', { src: 'img/logo.png', alt: '', height: 28 }),
-      React.createElement('span', null, 'QCumber'));
+      React.createElement('img', { src: 'img/logo.png', alt: 'Q', height: 28 }),
+      React.createElement('span', null, 'cumber'));
   }
   function PanelHeaderPortaleFactory() {
     var PanelHeader = KeplerGl.PanelHeaderFactory.apply(null, arguments);
