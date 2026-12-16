@@ -103,7 +103,8 @@
   // (img/logo.png, bianco su trasparente) tramite injectComponents.
   function LogoPortale() {
     return React.createElement('div', { className: 'logo-portale' },
-      React.createElement('img', { src: 'img/logo.png', alt: 'Open data Piemonte', height: 28 }));
+      React.createElement('img', { src: 'img/logo.png', alt: '', height: 28 }),
+      React.createElement('span', null, 'QCumber'));
   }
   function PanelHeaderPortaleFactory() {
     var PanelHeader = KeplerGl.PanelHeaderFactory.apply(null, arguments);
