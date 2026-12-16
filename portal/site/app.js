@@ -98,6 +98,24 @@
     });
   });
 
+  // ------------------------------------------------------------ logo
+  // Il logo Kepler.gl in alto nel pannello laterale è sostituito con il nostro
+  // (img/logo.png, bianco su trasparente) tramite injectComponents.
+  function LogoPortale() {
+    return React.createElement('div', { className: 'logo-portale' },
+      React.createElement('img', { src: 'img/logo.png', alt: 'Q', height: 28 }),
+      React.createElement('span', null, 'CUMBER'));
+  }
+  function PanelHeaderPortaleFactory() {
+    var PanelHeader = KeplerGl.PanelHeaderFactory.apply(null, arguments);
+    PanelHeader.defaultProps = Object.assign({}, PanelHeader.defaultProps, { logoComponent: LogoPortale });
+    return PanelHeader;
+  }
+  PanelHeaderPortaleFactory.deps = KeplerGl.PanelHeaderFactory.deps;
+  var KeplerGlPortale = KeplerGl.injectComponents([
+    [KeplerGl.PanelHeaderFactory, PanelHeaderPortaleFactory]
+  ]);
+
   var mapEl = document.getElementById('map');
 
   function MapApp() {
@@ -109,7 +127,7 @@
       ro.observe(mapEl);
       return function () { ro.disconnect(); };
     }, []);
-    return React.createElement(KeplerGl.KeplerGl, {
+    return React.createElement(KeplerGlPortale, {
       id: MAP_ID,
       mapboxApiAccessToken: '',
       width: size[0].width,

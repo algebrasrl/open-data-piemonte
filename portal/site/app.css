@@ -99,3 +99,8 @@ html, body { margin: 0; height: 100%; font-family: system-ui, -apple-system, "Se
 .geo-msg.err { color: #c62828; }
 .geo-attr { padding: 5px 10px; font-size: 10.5px; color: #777; }
 .geo-attr a { color: #1565c0; }
+
+/* logo del portale al posto di quello di Kepler.gl (pannello della mappa) */
+.logo-portale { display: flex; align-items: center; gap: 2px; height: 28px; }
+.logo-portale span { color: #fff; font-size: 20px; font-weight: 500; letter-spacing: 0.5px; }
+.logo-portale img { height: 28px; width: auto; display: block; }
