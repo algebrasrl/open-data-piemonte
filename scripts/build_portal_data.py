@@ -516,8 +516,18 @@ def process_dataset(d: dict, opts: dict) -> dict:
 
 CONVERTER_HASH = hashlib.sha1(Path(__file__).read_bytes()).hexdigest()[:12]
 OPTS_FIRMA = ("max_layer_mb", "max_download_mb", "max_layers", "max_features")
-# stati che si possono riprendere dal sito pubblicato; gli "errore" si ritentano sempre
+# stati che si possono riprendere dal sito pubblicato
 RIUSABILI = {"mappa", "raster", "tabellare", "solo_wms", "solo_link"}
+# errori forse passeggeri (rete, server giù): quei dataset si ritentano a ogni build.
+# Gli altri errori (pagina web invece di file, 404, PDF, file troppo grande, ...) dipendono
+# dalla fonte e si riprendono come sono: li ritenta il build completo del cron mensile.
+ERRORI_PASSEGGERI = re.compile(r"rete:|HTTP 5\d\d|HTTP 429|Timeout|timed out|Connection|RemoteDisconnected", re.I)
+
+
+def riusabile(e: dict) -> bool:
+    if e.get("stato") in RIUSABILI:
+        return True
+    return e.get("stato") == "errore" and not ERRORI_PASSEGGERI.search(e.get("errore") or "")
 
 
 def firma(d: dict, opts: dict) -> str:
@@ -546,7 +556,7 @@ def riusa_pubblicati(base: str, todo: list[dict], opts: dict, workers: int = 16)
     candidati = []
     for d in todo:
         e = pub.get(d["id"])
-        if e and e.get("firma") == firma(d, opts) and e.get("stato") in RIUSABILI:
+        if e and e.get("firma") == firma(d, opts) and riusabile(e):
             candidati.append((d, e))
 
     def copia(d, e):
@@ -583,20 +593,20 @@ def unreachable_hosts(datasets: list[dict]) -> set[str]:
     """Host che non accettano connessioni (2 tentativi da 20 s): evita centinaia di timeout."""
     hosts = {urllib.parse.urlparse(r["url"]).netloc for d in datasets for r in d.get("risorse", [])
              if r.get("url", "").startswith(("http://", "https://"))}
-    bad = set()
-    for h in sorted(hosts):
+
+    def raggiungibile(h: str) -> bool:
         p = urllib.parse.urlparse("//" + h)
-        port = p.port or 443
-        ok = False
         for _ in range(2):
             try:
-                with socket.create_connection((p.hostname, port), timeout=20):
-                    ok = True
-                    break
+                with socket.create_connection((p.hostname, p.port or 443), timeout=20):
+                    return True
             except OSError:
                 time.sleep(2)
-        if not ok:
-            bad.add(h)
+        return False
+
+    # in parallelo: ogni host irraggiungibile costa ~44 s, uno dopo l'altro erano minuti
+    with ThreadPoolExecutor(max_workers=32) as pool:
+        bad = {h for h, ok in zip(sorted(hosts), pool.map(raggiungibile, sorted(hosts))) if not ok}
     if bad:
         print("host non raggiungibili:", ", ".join(sorted(bad)), flush=True)
     return bad
