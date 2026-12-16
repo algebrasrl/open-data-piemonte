@@ -1,12 +1,13 @@
 # Catalogo dataset ambientali – Regione Piemonte
 
-Generato il 2026-12-15 da [dati.piemonte.it](https://www.dati.piemonte.it) e dal [catalogo del Geoportale Piemonte](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search) con `scripts/build_catalog.py`. Selezionati 908 dataset su 2642 del catalogo regionale. Un dataset può comparire in più categorie. Non modificare a mano: rigenerarlo con lo script.
+Generato il 2026-12-16 da [dati.piemonte.it](https://www.dati.piemonte.it) e dal [catalogo del Geoportale Piemonte](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search) con `scripts/build_catalog.py`. Selezionati 906 dataset su 2640 del catalogo regionale. Un dataset può comparire in più categorie. Non modificare a mano: rigenerarlo con lo script.
 
-- [Inquinamento (aria, acqua, suolo, rumore, radiazioni)](#inquinamento) – 140 dataset
-- [Impianti produttivi e attività a impatto ambientale](#impianti-produttivi) – 84 dataset
+- [Inquinamento (aria, acqua, suolo, rumore, radiazioni)](#inquinamento) – 139 dataset
+- [Impianti produttivi e attività a impatto ambientale](#impianti-produttivi) – 83 dataset
 - [Uso, copertura e consumo del suolo](#uso-del-suolo) – 234 dataset
-- [Ambiente, natura e territorio](#ambiente) – 707 dataset
+- [Ambiente, natura e territorio](#ambiente) – 704 dataset
 - [Confini amministrativi (comuni, province, regione)](#confini-amministrativi) – 3 dataset
+- [Popolazione (griglia ISTAT, recettori)](#popolazione) – 1 dataset
 
 <a id="inquinamento"></a>
 ## Inquinamento (aria, acqua, suolo, rumore, radiazioni)
@@ -125,7 +126,6 @@ Generato il 2026-12-15 da [dati.piemonte.it](https://www.dati.piemonte.it) e dal
 | [Monitoraggio dati dimensionali impianti di depurazione delle acque reflue urbane > 2000 a.e. (semplificato)](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:dc51962b-1f1b-414d-a099-2dc00ab53c68) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | OGC:WFS, OGC:WMS, WWW:LINK | CC BY 4.0 | Annuale |
 | [Monitoraggio impianti di depurazione delle acque reflue urbane con abitanti equivalenti > 2000](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:98bd072f-d850-49b6-a43e-10ed39ee57fe) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | OGC:WFS, OGC:WMS, WWW:LINK | CC BY 4.0 | Annuale |
 | [Piano di Tutela delle Acque - Stato quantitativo acque sotterranee ex d.lgs. 152/99](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:370242c1-6dde-4d36-8416-6cfd16e16504) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | WWW:DOWNLOAD, WWW:LINK | no limitations to public access; Condizi | Quando necessario |
-| [Pozzi](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:274504fb-2c98-49f6-890c-0ec3f1bfcb58) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | WWW:LINK | CC BY 4.0 | Continuo |
 | [Prese da acque superficiali](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:62b3474a-e324-413a-8cac-6d90df2fd07d) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | WWW:LINK | CC BY 4.0 | Continuo |
 | [Produzione rifiuti urbani a livello comunale dal 2006 al 2016](https://www.dati.piemonte.it/#/catalogodetail/regpie_ckan_ckan2_yucca_sdp_smartdatanet.it_Rifiuti_2006_2016_16180) | Regione Piemonte | Smart Data Platform (Yucca) | CSV, ODATA | CC BY 4.0 | Mai |
 | [Produzione rifiuti urbani a livello comunale dal 2017](https://www.dati.piemonte.it/#/catalogodetail/regpie_ckan_ckan2_yucca_sdp_smartdatanet.it_Rifiuti_dal_2017_16181) | Regione Piemonte | Smart Data Platform (Yucca) | CSV, ODATA | CC BY 4.0 | Annuale |
@@ -221,7 +221,6 @@ Generato il 2026-12-15 da [dati.piemonte.it](https://www.dati.piemonte.it) e dal
 | [Misuratori di portata](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:17ee95d5-74ee-4e34-bde6-b7daae377f1c) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | WWW:LINK | no limitations to public access; Riserva | Quando necessario |
 | [Monitoraggio dati dimensionali impianti di depurazione delle acque reflue urbane > 2000 a.e. (semplificato)](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:dc51962b-1f1b-414d-a099-2dc00ab53c68) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | OGC:WFS, OGC:WMS, WWW:LINK | CC BY 4.0 | Annuale |
 | [Monitoraggio impianti di depurazione delle acque reflue urbane con abitanti equivalenti > 2000](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:98bd072f-d850-49b6-a43e-10ed39ee57fe) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | OGC:WFS, OGC:WMS, WWW:LINK | CC BY 4.0 | Annuale |
-| [Pozzi](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:274504fb-2c98-49f6-890c-0ec3f1bfcb58) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | WWW:LINK | CC BY 4.0 | Continuo |
 | [Ppr - Aree e impianti della produzione industriale ed energetica di interesse storico (tav. P4)](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:c25a7493-1149-407e-ac9f-caed989f3640) | Regione Piemonte | Geoportale Regione Piemonte | WWW:DOWNLOAD | CC BY 4.0 | Quando necessario |
 | [PRAE - Piano Regionale delle Attività Estrattive](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:8a0b6bcb-ec5b-469a-9bca-372c6dc03484) | Regione Piemonte | Geoportale Regione Piemonte | WWW:DOWNLOAD | CC BY 4.0 | Non pianificato |
 | [PRAE - Piano Regionale delle Attività Estrattive (Tavola_01_C1)](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:1e9f48fb-3ce7-490a-b706-9b9a906433b4) | Regione Piemonte | Geoportale Regione Piemonte | OGC:WMS | CC BY 4.0 | Non pianificato |
@@ -590,7 +589,6 @@ Generato il 2026-12-15 da [dati.piemonte.it](https://www.dati.piemonte.it) e dal
 | [Precipitazioni e portate - serie storica dal 2005](https://webgis.arpa.piemonte.it/agportal/home/item.html?id=a03cb6dbd2984aeb813d6efdff87302c) | Agenzia Regionale per la Protezione dell'Ambiente del Piemonte | Geoportale ARPA Piemonte (aggiunto a mano) | ESRI:REST, OGC:WMS | CC BY 4.0 |  |
 | [Regione Piemonte/ARPA Piemonte - Piano paesaggistico regionale del Piemonte](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/arlpa_to:14.06.01-D_2015-07-13-15:49) | Agenzia Regionale per la Protezione dell'Ambiente del Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | WWW:LINK | Nessuna Limitazione al Pubblico Accesso; | Non pianificato |
 | [SIVA - Sistema Informativo Valanghe - CATASTO](https://webgis.arpa.piemonte.it/agportal/home/item.html?id=8a016fb0c38b408ea6e63a631a19012f) | Agenzia Regionale per la Protezione dell'Ambiente del Piemonte | Geoportale ARPA Piemonte (aggiunto a mano) | ESRI:REST, OGC:WMS, WWW:DOWNLOAD | CC BY 4.0 |  |
-| [Prova1](https://www.dati.piemonte.it/#/catalogodetail/aree_protette_alpi_mar_ckan_ckan2_yucca_sdp_smartdatanet.it_Prova1_32763) | Area .... | Smart Data Platform (Yucca) | CSV, ODATA | CC BY 4.0 | Annuale |
 | [Anagrafe delle attività che producono emissioni in atmosfera  autorizzate ai sensi dell'ex art.272 del D.Lgs. 152/2006 e s.m.i. (autorizzazione di carattere generale)](https://www.dati.piemonte.it/#/catalogodetail/metroto_open_ckan_ckan2_yucca_sdp_smartdatanet.it_Int_atm_avg_16320) | Città metropolitana di Torino | Smart Data Platform (Yucca) | CSV, ODATA | CC BY 4.0 | Mensile |
 | [Anagrafe delle attività che producono emissioni in atmosfera autorizzate ai sensi dell'ex art.269 del D.Lgs. 152/2006 e s.m.i. (autorizzazione ordinaria)](https://www.dati.piemonte.it/#/catalogodetail/metroto_open_ckan_ckan2_yucca_sdp_smartdatanet.it_AttivitCheProduconoEmissioniInAtmosfera_16319) | Città metropolitana di Torino | Smart Data Platform (Yucca) | CSV, ODATA | CC BY 4.0 | Mensile |
 | [Anagrafe delle attività di recupero dei rifiuti](https://www.dati.piemonte.it/#/catalogodetail/metroto_open_ckan_ckan2_yucca_sdp_smartdatanet.it_Int_rec_16316) | Città metropolitana di Torino | Smart Data Platform (Yucca) | CSV, ODATA | CC BY 4.0 | Mensile |
@@ -1051,9 +1049,7 @@ Generato il 2026-12-15 da [dati.piemonte.it](https://www.dati.piemonte.it) e dal
 | [Piano Gestione Rischio Alluvioni - PGRA  - Scenari di rischio - edizione 2021](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:7efbca7b-2239-4e13-8f73-93092edd82fa) | Regione Piemonte | Geoportale Regione Piemonte | OGC:WMS | CC BY 4.0 | Quando necessario |
 | [Piano Gestione Rischio Alluvioni - PGRA - edizione 2021](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:408e8ca1-1913-4a32-813e-75873669a432) | Regione Piemonte | Geoportale Regione Piemonte | OGC:WMS | CC BY 4.0 | Quando necessario |
 | [Piano Gestione Rischio Alluvioni - PGRA - Pericolosità - ultimo aggiornamento](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:b8cfb6b5-4595-4bf0-b1a7-34a06e2bb4a9) | Regione Piemonte | Geoportale Regione Piemonte | OGC:WMS, WWW:DOWNLOAD | CC BY 4.0 | Quando necessario |
-| [PIT Monviso: dati Interreg Aqua III](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:23cf548d-9fab-4bab-96db-a10ebfb2d520) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | WWW:LINK | CC BY 4.0 | Sconosciuto |
 | [Potenziale geotermico a bassa entalpia in Piemonte](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:f7624f9e-ae11-42b4-a2bf-fce1f9809989) | Regione Piemonte | Geoportale Regione Piemonte | WWW:DOWNLOAD | CC BY 4.0 | Quando necessario |
-| [Pozzi](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:274504fb-2c98-49f6-890c-0ec3f1bfcb58) | Regione Piemonte | Geoportale Piemonte (non su dati.piemonte.it) | WWW:LINK | CC BY 4.0 | Continuo |
 | [Ppr - Accessi alle aree naturali (tav. P5)](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:0e2a5aec-d108-4c0d-86f3-30129b6fd4d0) | Regione Piemonte | Geoportale Regione Piemonte | WWW:DOWNLOAD | CC BY 4.0 | Quando necessario |
 | [Ppr - Altri siti di interesse naturalistico (tav. P5)](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:157fb527-c63a-46fe-94c6-71e06e339c38) | Regione Piemonte | Geoportale Regione Piemonte | WWW:DOWNLOAD | CC BY 4.0 | Quando necessario |
 | [Ppr - Ambiti di paesaggio (tavv. P3-P6)](https://www.dati.piemonte.it/#/catalogodetail/geoportale_regione_csw_isotc211_geoportale_regione_piemonte_r_piemon:af0adafc-7759-46ea-870b-26c11158093c) | Regione Piemonte | Geoportale Regione Piemonte | WWW:DOWNLOAD | CC BY 4.0 | Quando necessario |
@@ -1205,3 +1201,10 @@ Generato il 2026-12-15 da [dati.piemonte.it](https://www.dati.piemonte.it) e dal
 | [Confine della Regione Piemonte (ISTAT, 1 gennaio 2026)](https://www.istat.it/it/archivio/222527) | ISTAT | ISTAT – Confini delle unità amministrative | WWW:LINK, ZIP | CC BY 4.0 | annuale |
 | [Confini dei comuni del Piemonte (ISTAT, 1 gennaio 2026)](https://www.istat.it/it/archivio/222527) | ISTAT | ISTAT – Confini delle unità amministrative | WWW:LINK, ZIP | CC BY 4.0 | annuale |
 | [Confini delle province e della Città metropolitana di Torino (ISTAT, 1 gennaio 2026)](https://www.istat.it/it/archivio/222527) | ISTAT | ISTAT – Confini delle unità amministrative | WWW:LINK, ZIP | CC BY 4.0 | annuale |
+
+<a id="popolazione"></a>
+## Popolazione (griglia ISTAT, recettori)
+
+| Dataset | Titolare | Fonte | Formati | Licenza | Aggiornamento |
+|---|---|---|---|---|---|
+| [Popolazione per griglia regolare 1 km² (ISTAT, censimento 2021)](https://www.istat.it/notizia/statistiche-sulla-popolazione-per-griglia-regolare/) | ISTAT | ISTAT – Popolazione per griglia regolare | WWW:LINK, ZIP | CC BY 4.0 | decennale |

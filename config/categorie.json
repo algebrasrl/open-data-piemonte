@@ -178,6 +178,10 @@
     "confini_amministrativi": {
       "titolo": "Confini amministrativi (comuni, province, regione)",
       "_nota": "Nessuna regola: ci entrano solo i dataset che la indicano in 'categorie' (config/confini_istat.json)."
+    },
+    "popolazione": {
+      "titolo": "Popolazione (griglia ISTAT, recettori)",
+      "_nota": "Nessuna regola: ci entrano solo i dataset che la indicano in 'categorie' (config/popolazione_istat.json)."
     }
   },
   "tag_aggiuntivi": {
